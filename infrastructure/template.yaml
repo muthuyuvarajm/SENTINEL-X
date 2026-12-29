@@ -1,0 +1,283 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Sentinel X — Identity-Aware Autonomous Cloud Threat Detection & Investigation
+  (KAIROS 2027 AWS-First Blueprint: EventBridge, Lambda, API Gateway, 8 DynamoDB Tables,
+  Encrypted S3 Evidence Bucket, Cognito Auth, KMS Key, CloudWatch Logs)
+
+Parameters:
+  EnvironmentName:
+    Type: String
+    Default: dev
+    AllowedValues: [dev, staging, prod]
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 30
+    MemorySize: 512
+    Tracing: Active
+    Environment:
+      Variables:
+        EVIDENCE_BUCKET: !Ref EvidenceBucket
+        IDENTITIES_TABLE: !Ref IdentitiesTable
+        EVENTS_TABLE: !Ref EventsTable
+        FINDINGS_TABLE: !Ref FindingsTable
+        INCIDENTS_TABLE: !Ref IncidentsTable
+        GRAPH_EDGES_TABLE: !Ref GraphEdgesTable
+        HONEY_IDENTITIES_TABLE: !Ref HoneyIdentitiesTable
+        RESPONSES_TABLE: !Ref ResponsesTable
+        USERS_TABLE: !Ref UsersTable
+        BEDROCK_ENABLED: 'false'
+
+Resources:
+  SentinelXKmsKey:
+    Type: AWS::KMS::Key
+    Properties:
+      Description: KMS encryption key for Sentinel X DynamoDB tables and S3 evidence objects
+      EnableKeyRotation: true
+      KeyPolicy:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: EnableRootPermissions
+            Effect: Allow
+            Principal:
+              AWS: !Sub arn:aws:iam::${AWS::AccountId}:root
+            Action: kms:*
+            Resource: '*'
+
+  EvidenceBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub sentinel-x-evidence-${EnvironmentName}-${AWS::AccountId}
+      VersioningConfiguration:
+        Status: Enabled
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: aws:kms
+              KMSMasterKeyID: !GetAtt SentinelXKmsKey.Arn
+      LifecycleConfiguration:
+        Rules:
+          - Id: ArchiveOldEvidence
+            Status: Enabled
+            ExpirationInDays: 90
+
+  AnalystUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub sentinel-x-analysts-${EnvironmentName}
+      AutoVerifiedAttributes: [email]
+      UsernameAttributes: [email]
+      MfaConfiguration: OPTIONAL
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+
+  AnalystUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: sentinel-x-web
+      UserPoolId: !Ref AnalystUserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+
+  SentinelXApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowHeaders: [Content-Type, Authorization, X-Request-Id]
+        AllowMethods: [GET, POST, PUT, OPTIONS]
+        AllowOrigins:
+          - https://localhost:3000
+      Auth:
+        Authorizers:
+          CognitoJwtAuthorizer:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub https://cognito-idp.${AWS::Region}.amazonaws.com/${AnalystUserPool}
+              audience: [!Ref AnalystUserPoolClient]
+        DefaultAuthorizer: CognitoJwtAuthorizer
+
+  UsersTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub sentinel-x-users-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true, SSEType: KMS, KMSMasterKeyId: !Ref SentinelXKmsKey }
+      AttributeDefinitions:
+        - { AttributeName: userId, AttributeType: S }
+        - { AttributeName: email, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: EmailIndex
+          KeySchema: [{ AttributeName: email, KeyType: HASH }]
+          Projection: { ProjectionType: ALL }
+
+  IdentitiesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub sentinel-x-identities-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true, SSEType: KMS, KMSMasterKeyId: !Ref SentinelXKmsKey }
+      AttributeDefinitions:
+        - { AttributeName: identityId, AttributeType: S }
+        - { AttributeName: riskBand, AttributeType: S }
+        - { AttributeName: riskScore, AttributeType: N }
+      KeySchema:
+        - { AttributeName: identityId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: RiskScoreIndex
+          KeySchema:
+            - { AttributeName: riskBand, KeyType: HASH }
+            - { AttributeName: riskScore, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  EventsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub sentinel-x-events-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true, SSEType: KMS, KMSMasterKeyId: !Ref SentinelXKmsKey }
+      TimeToLiveSpecification: { AttributeName: ttl, Enabled: true }
+      AttributeDefinitions:
+        - { AttributeName: eventId, AttributeType: S }
+        - { AttributeName: identityId, AttributeType: S }
+        - { AttributeName: eventTime, AttributeType: S }
+      KeySchema:
+        - { AttributeName: eventId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: IdentityTimeIndex
+          KeySchema:
+            - { AttributeName: identityId, KeyType: HASH }
+            - { AttributeName: eventTime, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  FindingsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub sentinel-x-findings-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true, SSEType: KMS, KMSMasterKeyId: !Ref SentinelXKmsKey }
+      AttributeDefinitions:
+        - { AttributeName: findingId, AttributeType: S }
+        - { AttributeName: incidentId, AttributeType: S }
+        - { AttributeName: createdAt, AttributeType: S }
+      KeySchema:
+        - { AttributeName: findingId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: IncidentFindingsIndex
+          KeySchema:
+            - { AttributeName: incidentId, KeyType: HASH }
+            - { AttributeName: createdAt, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  IncidentsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub sentinel-x-incidents-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true, SSEType: KMS, KMSMasterKeyId: !Ref SentinelXKmsKey }
+      AttributeDefinitions:
+        - { AttributeName: incidentId, AttributeType: S }
+        - { AttributeName: status, AttributeType: S }
+        - { AttributeName: updatedAt, AttributeType: S }
+      KeySchema:
+        - { AttributeName: incidentId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: StatusUpdatedIndex
+          KeySchema:
+            - { AttributeName: status, KeyType: HASH }
+            - { AttributeName: updatedAt, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  GraphEdgesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub sentinel-x-graph-edges-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true, SSEType: KMS, KMSMasterKeyId: !Ref SentinelXKmsKey }
+      AttributeDefinitions:
+        - { AttributeName: incidentId, AttributeType: S }
+        - { AttributeName: edgeId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: incidentId, KeyType: HASH }
+        - { AttributeName: edgeId, KeyType: RANGE }
+
+  HoneyIdentitiesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub sentinel-x-honey-identities-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true, SSEType: KMS, KMSMasterKeyId: !Ref SentinelXKmsKey }
+      AttributeDefinitions:
+        - { AttributeName: honeyId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: honeyId, KeyType: HASH }
+
+  ResponsesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub sentinel-x-responses-${EnvironmentName}
+      BillingMode: PAY_PER_REQUEST
+      SSESpecification: { SSEEnabled: true, SSEType: KMS, KMSMasterKeyId: !Ref SentinelXKmsKey }
+      AttributeDefinitions:
+        - { AttributeName: responseId, AttributeType: S }
+        - { AttributeName: status, AttributeType: S }
+        - { AttributeName: createdAt, AttributeType: S }
+      KeySchema:
+        - { AttributeName: responseId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: StatusQueueIndex
+          KeySchema:
+            - { AttributeName: status, KeyType: HASH }
+            - { AttributeName: createdAt, KeyType: RANGE }
+          Projection: { ProjectionType: ALL }
+
+  EventProcessorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub sentinel-x-event-processor-${EnvironmentName}
+      CodeUri: ../
+      Handler: dist/lambda/eventProcessor.handler
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref IdentitiesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref EventsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref FindingsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref IncidentsTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref GraphEdgesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref HoneyIdentitiesTable }
+        - DynamoDBCrudPolicy: { TableName: !Ref ResponsesTable }
+        - S3WritePolicy: { BucketName: !Ref EvidenceBucket }
+        - KMSDecryptPolicy: { KeyId: !Ref SentinelXKmsKey }
+      Events:
+        CloudTrailRule:
+          Type: EventBridgeRule
+          Properties:
+            Pattern:
+              source:
+                - aws.iam
+                - aws.sts
+                - aws.s3
+                - aws.kms
+                - aws.secretsmanager
+
+Outputs:
+  ApiEndpoint:
+    Value: !Sub https://${SentinelXApi}.execute-api.${AWS::Region}.amazonaws.com
+  EvidenceBucketName:
+    Value: !Ref EvidenceBucket
+  UserPoolId:
+    Value: !Ref AnalystUserPool

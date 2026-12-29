@@ -1,0 +1,3441 @@
+{
+  "schemaVersion": 1,
+  "users": [
+    {
+      "id": "usr-analyst-01",
+      "email": "soc-lead@sentinelx.local",
+      "name": "Arjun Menon",
+      "role": "admin",
+      "createdAt": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "usr-analyst-02",
+      "email": "tier2-analyst@sentinelx.local",
+      "name": "Priya Nair",
+      "role": "analyst",
+      "createdAt": "2026-12-05T00:00:00.000Z"
+    }
+  ],
+  "identities": [
+    {
+      "id": "id-payment-service",
+      "name": "payment-service-role",
+      "arn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "type": "iam_role",
+      "environment": "production-sim",
+      "accountId": "111122223333",
+      "ownerTeam": "Payments Platform",
+      "criticality": "critical",
+      "currentPermissions": [
+        "s3:GetObject",
+        "s3:ListBucket",
+        "dynamodb:Query",
+        "iam:*",
+        "secretsmanager:GetSecretValue"
+      ],
+      "currentBaselineVersion": 1,
+      "baseline": {
+        "version": 1,
+        "createdAt": "2026-12-29T17:53:57.518Z",
+        "sampleCount": 10,
+        "meanDailyEvents": 2,
+        "stdDailyEvents": 0,
+        "meanBurstEvents": 1,
+        "stdBurstEvents": 0,
+        "allowedActions": [
+          "s3:GetObject"
+        ],
+        "allowedResources": [
+          "arn:aws:s3:::payments-settlement-ledger/*"
+        ],
+        "allowedRegions": [
+          "ap-south-1"
+        ],
+        "allowedSourceIps": [
+          "10.12.4.18"
+        ],
+        "activeHoursUtc": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "hourlyDistribution": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baselinePermissions": [
+          "dynamodb:Query",
+          "s3:GetObject",
+          "s3:ListBucket"
+        ],
+        "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+      },
+      "baselineHistory": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-29T17:53:57.518Z",
+          "sampleCount": 10,
+          "meanDailyEvents": 2,
+          "stdDailyEvents": 0,
+          "meanBurstEvents": 1,
+          "stdBurstEvents": 0,
+          "allowedActions": [
+            "s3:GetObject"
+          ],
+          "allowedResources": [
+            "arn:aws:s3:::payments-settlement-ledger/*"
+          ],
+          "allowedRegions": [
+            "ap-south-1"
+          ],
+          "allowedSourceIps": [
+            "10.12.4.18"
+          ],
+          "activeHoursUtc": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ],
+          "hourlyDistribution": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "baselinePermissions": [
+            "dynamodb:Query",
+            "s3:GetObject",
+            "s3:ListBucket"
+          ],
+          "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+        }
+      ],
+      "riskScore": 99,
+      "severity": "critical",
+      "lastActivityAt": "2026-12-29T17:57:12.550Z",
+      "eventCount": 15,
+      "openFindingCount": 8,
+      "status": "elevated",
+      "isSimulated": true,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-29T17:57:12.550Z"
+    },
+    {
+      "id": "id-ledger-batch",
+      "name": "ledger-batch-worker",
+      "arn": "arn:aws:iam::111122223333:role/ledger-batch-worker",
+      "type": "ecs_task",
+      "environment": "production-sim",
+      "accountId": "111122223333",
+      "ownerTeam": "Core Finance",
+      "criticality": "high",
+      "currentPermissions": [
+        "dynamodb:Query",
+        "dynamodb:PutItem",
+        "s3:PutObject"
+      ],
+      "currentBaselineVersion": 1,
+      "baseline": {
+        "version": 1,
+        "createdAt": "2026-12-29T17:53:57.518Z",
+        "sampleCount": 10,
+        "meanDailyEvents": 2,
+        "stdDailyEvents": 0,
+        "meanBurstEvents": 1,
+        "stdBurstEvents": 0,
+        "allowedActions": [
+          "dynamodb:Query"
+        ],
+        "allowedResources": [
+          "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+        ],
+        "allowedRegions": [
+          "ap-south-1"
+        ],
+        "allowedSourceIps": [
+          "10.12.8.42"
+        ],
+        "activeHoursUtc": [
+          6,
+          7,
+          12,
+          18,
+          19
+        ],
+        "hourlyDistribution": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baselinePermissions": [
+          "dynamodb:PutItem",
+          "dynamodb:Query",
+          "s3:PutObject"
+        ],
+        "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+      },
+      "baselineHistory": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-29T17:53:57.518Z",
+          "sampleCount": 10,
+          "meanDailyEvents": 2,
+          "stdDailyEvents": 0,
+          "meanBurstEvents": 1,
+          "stdBurstEvents": 0,
+          "allowedActions": [
+            "dynamodb:Query"
+          ],
+          "allowedResources": [
+            "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+          ],
+          "allowedRegions": [
+            "ap-south-1"
+          ],
+          "allowedSourceIps": [
+            "10.12.8.42"
+          ],
+          "activeHoursUtc": [
+            6,
+            7,
+            12,
+            18,
+            19
+          ],
+          "hourlyDistribution": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "baselinePermissions": [
+            "dynamodb:PutItem",
+            "dynamodb:Query",
+            "s3:PutObject"
+          ],
+          "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+        }
+      ],
+      "riskScore": 10,
+      "severity": "low",
+      "lastActivityAt": "2026-12-24T19:44:12.000Z",
+      "eventCount": 10,
+      "openFindingCount": 0,
+      "status": "healthy",
+      "isSimulated": true,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-24T19:44:12.000Z"
+    },
+    {
+      "id": "id-checkout-lambda",
+      "name": "checkout-api-lambda",
+      "arn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+      "type": "lambda_role",
+      "environment": "production-sim",
+      "accountId": "111122223333",
+      "ownerTeam": "Commerce Edge",
+      "criticality": "high",
+      "currentPermissions": [
+        "dynamodb:GetItem",
+        "sqs:SendMessage"
+      ],
+      "currentBaselineVersion": 1,
+      "baseline": {
+        "version": 1,
+        "createdAt": "2026-12-29T17:53:57.518Z",
+        "sampleCount": 10,
+        "meanDailyEvents": 2,
+        "stdDailyEvents": 0,
+        "meanBurstEvents": 1,
+        "stdBurstEvents": 0,
+        "allowedActions": [
+          "sqs:SendMessage"
+        ],
+        "allowedResources": [
+          "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+        ],
+        "allowedRegions": [
+          "ap-south-1"
+        ],
+        "allowedSourceIps": [
+          "10.12.5.91"
+        ],
+        "activeHoursUtc": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "hourlyDistribution": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baselinePermissions": [
+          "dynamodb:GetItem",
+          "sqs:SendMessage"
+        ],
+        "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+      },
+      "baselineHistory": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-29T17:53:57.518Z",
+          "sampleCount": 10,
+          "meanDailyEvents": 2,
+          "stdDailyEvents": 0,
+          "meanBurstEvents": 1,
+          "stdBurstEvents": 0,
+          "allowedActions": [
+            "sqs:SendMessage"
+          ],
+          "allowedResources": [
+            "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+          ],
+          "allowedRegions": [
+            "ap-south-1"
+          ],
+          "allowedSourceIps": [
+            "10.12.5.91"
+          ],
+          "activeHoursUtc": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ],
+          "hourlyDistribution": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "baselinePermissions": [
+            "dynamodb:GetItem",
+            "sqs:SendMessage"
+          ],
+          "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+        }
+      ],
+      "riskScore": 10,
+      "severity": "low",
+      "lastActivityAt": "2026-12-24T18:44:12.000Z",
+      "eventCount": 10,
+      "openFindingCount": 0,
+      "status": "healthy",
+      "isSimulated": true,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-24T18:44:12.000Z"
+    },
+    {
+      "id": "id-analytics-etl",
+      "name": "analytics-etl-role",
+      "arn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+      "type": "iam_role",
+      "environment": "analytics-sim",
+      "accountId": "111122223333",
+      "ownerTeam": "Data Engineering",
+      "criticality": "medium",
+      "currentPermissions": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "glue:GetTable"
+      ],
+      "currentBaselineVersion": 1,
+      "baseline": {
+        "version": 1,
+        "createdAt": "2026-12-29T17:53:57.518Z",
+        "sampleCount": 10,
+        "meanDailyEvents": 2,
+        "stdDailyEvents": 0,
+        "meanBurstEvents": 1,
+        "stdBurstEvents": 0,
+        "allowedActions": [
+          "s3:GetObject"
+        ],
+        "allowedResources": [
+          "arn:aws:s3:::analytics-warehouse-curated/*"
+        ],
+        "allowedRegions": [
+          "ap-south-1"
+        ],
+        "allowedSourceIps": [
+          "10.24.2.15"
+        ],
+        "activeHoursUtc": [
+          1,
+          2,
+          3,
+          13,
+          14
+        ],
+        "hourlyDistribution": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baselinePermissions": [
+          "glue:GetTable",
+          "s3:GetObject",
+          "s3:PutObject"
+        ],
+        "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+      },
+      "baselineHistory": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-29T17:53:57.518Z",
+          "sampleCount": 10,
+          "meanDailyEvents": 2,
+          "stdDailyEvents": 0,
+          "meanBurstEvents": 1,
+          "stdBurstEvents": 0,
+          "allowedActions": [
+            "s3:GetObject"
+          ],
+          "allowedResources": [
+            "arn:aws:s3:::analytics-warehouse-curated/*"
+          ],
+          "allowedRegions": [
+            "ap-south-1"
+          ],
+          "allowedSourceIps": [
+            "10.24.2.15"
+          ],
+          "activeHoursUtc": [
+            1,
+            2,
+            3,
+            13,
+            14
+          ],
+          "hourlyDistribution": [
+            0,
+            2,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "baselinePermissions": [
+            "glue:GetTable",
+            "s3:GetObject",
+            "s3:PutObject"
+          ],
+          "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+        }
+      ],
+      "riskScore": 10,
+      "severity": "low",
+      "lastActivityAt": "2026-12-24T14:44:12.000Z",
+      "eventCount": 10,
+      "openFindingCount": 0,
+      "status": "healthy",
+      "isSimulated": true,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-24T14:44:12.000Z"
+    },
+    {
+      "id": "id-backup-sync",
+      "name": "backup-sync-agent",
+      "arn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+      "type": "service_user",
+      "environment": "production-sim",
+      "accountId": "111122223333",
+      "ownerTeam": "Platform SRE",
+      "criticality": "high",
+      "currentPermissions": [
+        "s3:PutObject",
+        "s3:ListBucket"
+      ],
+      "currentBaselineVersion": 1,
+      "baseline": {
+        "version": 1,
+        "createdAt": "2026-12-29T17:53:57.518Z",
+        "sampleCount": 10,
+        "meanDailyEvents": 2,
+        "stdDailyEvents": 0,
+        "meanBurstEvents": 1,
+        "stdBurstEvents": 0,
+        "allowedActions": [
+          "s3:PutObject"
+        ],
+        "allowedResources": [
+          "arn:aws:s3:::dr-backups-encrypted/*"
+        ],
+        "allowedRegions": [
+          "ap-south-1"
+        ],
+        "allowedSourceIps": [
+          "10.12.2.7"
+        ],
+        "activeHoursUtc": [
+          0,
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "hourlyDistribution": [
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "baselinePermissions": [
+          "s3:ListBucket",
+          "s3:PutObject"
+        ],
+        "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+      },
+      "baselineHistory": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-29T17:53:57.518Z",
+          "sampleCount": 10,
+          "meanDailyEvents": 2,
+          "stdDailyEvents": 0,
+          "meanBurstEvents": 1,
+          "stdBurstEvents": 0,
+          "allowedActions": [
+            "s3:PutObject"
+          ],
+          "allowedResources": [
+            "arn:aws:s3:::dr-backups-encrypted/*"
+          ],
+          "allowedRegions": [
+            "ap-south-1"
+          ],
+          "allowedSourceIps": [
+            "10.12.2.7"
+          ],
+          "activeHoursUtc": [
+            0,
+            4,
+            8,
+            12,
+            16,
+            20
+          ],
+          "hourlyDistribution": [
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          "baselinePermissions": [
+            "s3:ListBucket",
+            "s3:PutObject"
+          ],
+          "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+        }
+      ],
+      "riskScore": 10,
+      "severity": "low",
+      "lastActivityAt": "2026-12-24T12:44:12.000Z",
+      "eventCount": 10,
+      "openFindingCount": 0,
+      "status": "healthy",
+      "isSimulated": true,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-24T12:44:12.000Z"
+    },
+    {
+      "id": "id-ci-deploy",
+      "name": "ci-deploy-runner",
+      "arn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+      "type": "ci_runner",
+      "environment": "staging-sim",
+      "accountId": "111122223333",
+      "ownerTeam": "Release Engineering",
+      "criticality": "high",
+      "currentPermissions": [
+        "ecr:GetAuthorizationToken",
+        "lambda:UpdateFunctionCode"
+      ],
+      "currentBaselineVersion": 1,
+      "baseline": {
+        "version": 1,
+        "createdAt": "2026-12-29T17:53:57.518Z",
+        "sampleCount": 10,
+        "meanDailyEvents": 2,
+        "stdDailyEvents": 0,
+        "meanBurstEvents": 1,
+        "stdBurstEvents": 0,
+        "allowedActions": [
+          "lambda:UpdateFunctionCode"
+        ],
+        "allowedResources": [
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202600.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202601.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202602.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202603.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202604.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202605.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202606.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202607.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202608.json",
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202609.json"
+        ],
+        "allowedRegions": [
+          "ap-south-1"
+        ],
+        "allowedSourceIps": [
+          "10.30.1.55"
+        ],
+        "activeHoursUtc": [
+          9,
+          10,
+          11,
+          14,
+          15,
+          16
+        ],
+        "hourlyDistribution": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baselinePermissions": [
+          "ecr:GetAuthorizationToken",
+          "lambda:UpdateFunctionCode"
+        ],
+        "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+      },
+      "baselineHistory": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-29T17:53:57.518Z",
+          "sampleCount": 10,
+          "meanDailyEvents": 2,
+          "stdDailyEvents": 0,
+          "meanBurstEvents": 1,
+          "stdBurstEvents": 0,
+          "allowedActions": [
+            "lambda:UpdateFunctionCode"
+          ],
+          "allowedResources": [
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202600.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202601.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202602.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202603.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202604.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202605.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202606.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202607.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202608.json",
+            "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202609.json"
+          ],
+          "allowedRegions": [
+            "ap-south-1"
+          ],
+          "allowedSourceIps": [
+            "10.30.1.55"
+          ],
+          "activeHoursUtc": [
+            9,
+            10,
+            11,
+            14,
+            15,
+            16
+          ],
+          "hourlyDistribution": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            2,
+            2,
+            0,
+            0,
+            2,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "baselinePermissions": [
+            "ecr:GetAuthorizationToken",
+            "lambda:UpdateFunctionCode"
+          ],
+          "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+        }
+      ],
+      "riskScore": 10,
+      "severity": "low",
+      "lastActivityAt": "2026-12-24T14:44:12.000Z",
+      "eventCount": 10,
+      "openFindingCount": 0,
+      "status": "healthy",
+      "isSimulated": true,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-24T14:44:12.000Z"
+    },
+    {
+      "id": "id-inventory-read",
+      "name": "inventory-read-role",
+      "arn": "arn:aws:iam::111122223333:role/inventory-read-role",
+      "type": "lambda_role",
+      "environment": "production-sim",
+      "accountId": "111122223333",
+      "ownerTeam": "Supply Chain",
+      "criticality": "medium",
+      "currentPermissions": [
+        "dynamodb:GetItem",
+        "dynamodb:Query"
+      ],
+      "currentBaselineVersion": 1,
+      "baseline": {
+        "version": 1,
+        "createdAt": "2026-12-29T17:53:57.518Z",
+        "sampleCount": 10,
+        "meanDailyEvents": 2,
+        "stdDailyEvents": 0,
+        "meanBurstEvents": 1,
+        "stdBurstEvents": 0,
+        "allowedActions": [
+          "dynamodb:GetItem"
+        ],
+        "allowedResources": [
+          "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+        ],
+        "allowedRegions": [
+          "ap-south-1"
+        ],
+        "allowedSourceIps": [
+          "10.12.6.30"
+        ],
+        "activeHoursUtc": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "hourlyDistribution": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baselinePermissions": [
+          "dynamodb:GetItem",
+          "dynamodb:Query"
+        ],
+        "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+      },
+      "baselineHistory": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-29T17:53:57.518Z",
+          "sampleCount": 10,
+          "meanDailyEvents": 2,
+          "stdDailyEvents": 0,
+          "meanBurstEvents": 1,
+          "stdBurstEvents": 0,
+          "allowedActions": [
+            "dynamodb:GetItem"
+          ],
+          "allowedResources": [
+            "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+          ],
+          "allowedRegions": [
+            "ap-south-1"
+          ],
+          "allowedSourceIps": [
+            "10.12.6.30"
+          ],
+          "activeHoursUtc": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "hourlyDistribution": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "baselinePermissions": [
+            "dynamodb:GetItem",
+            "dynamodb:Query"
+          ],
+          "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+        }
+      ],
+      "riskScore": 10,
+      "severity": "low",
+      "lastActivityAt": "2026-12-24T08:44:12.000Z",
+      "eventCount": 10,
+      "openFindingCount": 0,
+      "status": "healthy",
+      "isSimulated": true,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-24T08:44:12.000Z"
+    },
+    {
+      "id": "id-billing-export",
+      "name": "billing-export-role",
+      "arn": "arn:aws:iam::111122223333:role/billing-export-role",
+      "type": "iam_role",
+      "environment": "analytics-sim",
+      "accountId": "111122223333",
+      "ownerTeam": "FinOps",
+      "criticality": "medium",
+      "currentPermissions": [
+        "s3:PutObject",
+        "ce:GetCostAndUsage"
+      ],
+      "currentBaselineVersion": 1,
+      "baseline": {
+        "version": 1,
+        "createdAt": "2026-12-29T17:53:57.518Z",
+        "sampleCount": 10,
+        "meanDailyEvents": 2,
+        "stdDailyEvents": 0,
+        "meanBurstEvents": 1,
+        "stdBurstEvents": 0,
+        "allowedActions": [
+          "s3:PutObject"
+        ],
+        "allowedResources": [
+          "arn:aws:s3:::finops-monthly-reports/*"
+        ],
+        "allowedRegions": [
+          "us-east-1"
+        ],
+        "allowedSourceIps": [
+          "10.24.9.11"
+        ],
+        "activeHoursUtc": [
+          7,
+          8,
+          9
+        ],
+        "hourlyDistribution": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          3,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "baselinePermissions": [
+          "ce:GetCostAndUsage",
+          "s3:PutObject"
+        ],
+        "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+      },
+      "baselineHistory": [
+        {
+          "version": 1,
+          "createdAt": "2026-12-29T17:53:57.518Z",
+          "sampleCount": 10,
+          "meanDailyEvents": 2,
+          "stdDailyEvents": 0,
+          "meanBurstEvents": 1,
+          "stdBurstEvents": 0,
+          "allowedActions": [
+            "s3:PutObject"
+          ],
+          "allowedResources": [
+            "arn:aws:s3:::finops-monthly-reports/*"
+          ],
+          "allowedRegions": [
+            "us-east-1"
+          ],
+          "allowedSourceIps": [
+            "10.24.9.11"
+          ],
+          "activeHoursUtc": [
+            7,
+            8,
+            9
+          ],
+          "hourlyDistribution": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            3,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "baselinePermissions": [
+            "ce:GetCostAndUsage",
+            "s3:PutObject"
+          ],
+          "note": "Initial Identity DNA fingerprint learned from 10 synthetic baseline events."
+        }
+      ],
+      "riskScore": 10,
+      "severity": "low",
+      "lastActivityAt": "2026-12-24T07:44:12.000Z",
+      "eventCount": 10,
+      "openFindingCount": 0,
+      "status": "healthy",
+      "isSimulated": true,
+      "createdAt": "2026-12-01T00:00:00.000Z",
+      "updatedAt": "2026-12-24T07:44:12.000Z"
+    }
+  ],
+  "events": [
+    {
+      "eventId": "seed-id-payment-service-8",
+      "eventTime": "2026-12-25T15:22:12.000Z",
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.4.18",
+      "userAgent": "aws-sdk-js/3.620 payment-svc",
+      "resources": [
+        "arn:aws:s3:::payments-settlement-ledger/record-202607.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-8.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-payment-service-9",
+      "eventTime": "2026-12-24T16:33:12.000Z",
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.4.18",
+      "userAgent": "aws-sdk-js/3.620 payment-svc",
+      "resources": [
+        "arn:aws:s3:::payments-settlement-ledger/record-202608.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-9.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-payment-service-10",
+      "eventTime": "2026-12-24T17:44:12.000Z",
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.4.18",
+      "userAgent": "aws-sdk-js/3.620 payment-svc",
+      "resources": [
+        "arn:aws:s3:::payments-settlement-ledger/record-202609.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-10.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-ledger-batch-8",
+      "eventTime": "2026-12-25T12:22:12.000Z",
+      "identityId": "id-ledger-batch",
+      "identityArn": "arn:aws:iam::111122223333:role/ledger-batch-worker",
+      "identityName": "ledger-batch-worker",
+      "eventSource": "dynamodb.amazonaws.com",
+      "eventName": "Query",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.8.42",
+      "userAgent": "aws-sdk-java/2.25 ledger-worker",
+      "resources": [
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-8.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-ledger-batch-9",
+      "eventTime": "2026-12-24T18:33:12.000Z",
+      "identityId": "id-ledger-batch",
+      "identityArn": "arn:aws:iam::111122223333:role/ledger-batch-worker",
+      "identityName": "ledger-batch-worker",
+      "eventSource": "dynamodb.amazonaws.com",
+      "eventName": "Query",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.8.42",
+      "userAgent": "aws-sdk-java/2.25 ledger-worker",
+      "resources": [
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-9.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-ledger-batch-10",
+      "eventTime": "2026-12-24T19:44:12.000Z",
+      "identityId": "id-ledger-batch",
+      "identityArn": "arn:aws:iam::111122223333:role/ledger-batch-worker",
+      "identityName": "ledger-batch-worker",
+      "eventSource": "dynamodb.amazonaws.com",
+      "eventName": "Query",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.8.42",
+      "userAgent": "aws-sdk-java/2.25 ledger-worker",
+      "resources": [
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-10.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-checkout-lambda-8",
+      "eventTime": "2026-12-25T16:22:12.000Z",
+      "identityId": "id-checkout-lambda",
+      "identityArn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+      "identityName": "checkout-api-lambda",
+      "eventSource": "sqs.amazonaws.com",
+      "eventName": "SendMessage",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.5.91",
+      "userAgent": "aws-lambda-runtime/nodejs20",
+      "resources": [
+        "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-8.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-checkout-lambda-9",
+      "eventTime": "2026-12-24T17:33:12.000Z",
+      "identityId": "id-checkout-lambda",
+      "identityArn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+      "identityName": "checkout-api-lambda",
+      "eventSource": "sqs.amazonaws.com",
+      "eventName": "SendMessage",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.5.91",
+      "userAgent": "aws-lambda-runtime/nodejs20",
+      "resources": [
+        "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-9.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-checkout-lambda-10",
+      "eventTime": "2026-12-24T18:44:12.000Z",
+      "identityId": "id-checkout-lambda",
+      "identityArn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+      "identityName": "checkout-api-lambda",
+      "eventSource": "sqs.amazonaws.com",
+      "eventName": "SendMessage",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.5.91",
+      "userAgent": "aws-lambda-runtime/nodejs20",
+      "resources": [
+        "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-10.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-analytics-etl-8",
+      "eventTime": "2026-12-25T03:22:12.000Z",
+      "identityId": "id-analytics-etl",
+      "identityArn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+      "identityName": "analytics-etl-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.24.2.15",
+      "userAgent": "boto3/1.34 glue-etl",
+      "resources": [
+        "arn:aws:s3:::analytics-warehouse-curated/record-202607.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-8.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-analytics-etl-9",
+      "eventTime": "2026-12-24T13:33:12.000Z",
+      "identityId": "id-analytics-etl",
+      "identityArn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+      "identityName": "analytics-etl-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.24.2.15",
+      "userAgent": "boto3/1.34 glue-etl",
+      "resources": [
+        "arn:aws:s3:::analytics-warehouse-curated/record-202608.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-9.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-analytics-etl-10",
+      "eventTime": "2026-12-24T14:44:12.000Z",
+      "identityId": "id-analytics-etl",
+      "identityArn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+      "identityName": "analytics-etl-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.24.2.15",
+      "userAgent": "boto3/1.34 glue-etl",
+      "resources": [
+        "arn:aws:s3:::analytics-warehouse-curated/record-202609.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-10.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-backup-sync-8",
+      "eventTime": "2026-12-25T04:22:12.000Z",
+      "identityId": "id-backup-sync",
+      "identityArn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+      "identityName": "backup-sync-agent",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.2.7",
+      "userAgent": "aws-cli/2.17 backup-cron",
+      "resources": [
+        "arn:aws:s3:::dr-backups-encrypted/record-202607.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-8.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-backup-sync-9",
+      "eventTime": "2026-12-24T08:33:12.000Z",
+      "identityId": "id-backup-sync",
+      "identityArn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+      "identityName": "backup-sync-agent",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.2.7",
+      "userAgent": "aws-cli/2.17 backup-cron",
+      "resources": [
+        "arn:aws:s3:::dr-backups-encrypted/record-202608.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-9.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-backup-sync-10",
+      "eventTime": "2026-12-24T12:44:12.000Z",
+      "identityId": "id-backup-sync",
+      "identityArn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+      "identityName": "backup-sync-agent",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.2.7",
+      "userAgent": "aws-cli/2.17 backup-cron",
+      "resources": [
+        "arn:aws:s3:::dr-backups-encrypted/record-202609.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-10.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-ci-deploy-8",
+      "eventTime": "2026-12-25T10:22:12.000Z",
+      "identityId": "id-ci-deploy",
+      "identityArn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+      "identityName": "ci-deploy-runner",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionCode",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.30.1.55",
+      "userAgent": "github-actions-oidc/1.0",
+      "resources": [
+        "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202607.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-8.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-ci-deploy-9",
+      "eventTime": "2026-12-24T11:33:12.000Z",
+      "identityId": "id-ci-deploy",
+      "identityArn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+      "identityName": "ci-deploy-runner",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionCode",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.30.1.55",
+      "userAgent": "github-actions-oidc/1.0",
+      "resources": [
+        "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202608.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-9.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-ci-deploy-10",
+      "eventTime": "2026-12-24T14:44:12.000Z",
+      "identityId": "id-ci-deploy",
+      "identityArn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+      "identityName": "ci-deploy-runner",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionCode",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.30.1.55",
+      "userAgent": "github-actions-oidc/1.0",
+      "resources": [
+        "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202609.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-10.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-inventory-read-8",
+      "eventTime": "2026-12-25T15:22:12.000Z",
+      "identityId": "id-inventory-read",
+      "identityArn": "arn:aws:iam::111122223333:role/inventory-read-role",
+      "identityName": "inventory-read-role",
+      "eventSource": "dynamodb.amazonaws.com",
+      "eventName": "GetItem",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.6.30",
+      "userAgent": "aws-sdk-js/3.620 inv-reader",
+      "resources": [
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-8.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-inventory-read-9",
+      "eventTime": "2026-12-24T16:33:12.000Z",
+      "identityId": "id-inventory-read",
+      "identityArn": "arn:aws:iam::111122223333:role/inventory-read-role",
+      "identityName": "inventory-read-role",
+      "eventSource": "dynamodb.amazonaws.com",
+      "eventName": "GetItem",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.6.30",
+      "userAgent": "aws-sdk-js/3.620 inv-reader",
+      "resources": [
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-9.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-inventory-read-10",
+      "eventTime": "2026-12-24T08:44:12.000Z",
+      "identityId": "id-inventory-read",
+      "identityArn": "arn:aws:iam::111122223333:role/inventory-read-role",
+      "identityName": "inventory-read-role",
+      "eventSource": "dynamodb.amazonaws.com",
+      "eventName": "GetItem",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.6.30",
+      "userAgent": "aws-sdk-js/3.620 inv-reader",
+      "resources": [
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-10.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-billing-export-8",
+      "eventTime": "2026-12-25T08:22:12.000Z",
+      "identityId": "id-billing-export",
+      "identityArn": "arn:aws:iam::111122223333:role/billing-export-role",
+      "identityName": "billing-export-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "sourceIp": "10.24.9.11",
+      "userAgent": "boto3/1.34 finops-export",
+      "resources": [
+        "arn:aws:s3:::finops-monthly-reports/record-202607.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-8.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-billing-export-9",
+      "eventTime": "2026-12-24T09:33:12.000Z",
+      "identityId": "id-billing-export",
+      "identityArn": "arn:aws:iam::111122223333:role/billing-export-role",
+      "identityName": "billing-export-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "sourceIp": "10.24.9.11",
+      "userAgent": "boto3/1.34 finops-export",
+      "resources": [
+        "arn:aws:s3:::finops-monthly-reports/record-202608.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-9.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "eventId": "seed-id-billing-export-10",
+      "eventTime": "2026-12-24T07:44:12.000Z",
+      "identityId": "id-billing-export",
+      "identityArn": "arn:aws:iam::111122223333:role/billing-export-role",
+      "identityName": "billing-export-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "sourceIp": "10.24.9.11",
+      "userAgent": "boto3/1.34 finops-export",
+      "resources": [
+        "arn:aws:s3:::finops-monthly-reports/record-202609.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-10.json",
+      "origin": "synthetic_baseline"
+    },
+    {
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.4.18",
+      "userAgent": "aws-sdk-js/3.620 payment-svc",
+      "resources": [
+        "arn:aws:s3:::payments-settlement-ledger/daily-20261229.json"
+      ],
+      "outcome": "success",
+      "origin": "synthetic_simulation",
+      "scenarioId": "scn-payment-escalation",
+      "notes": "Matches Identity DNA baseline v1; expected low risk.",
+      "eventId": "sim-scn-payment-escalation-s1-0f6941",
+      "eventTime": "2026-12-29T10:15:00.000Z",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s1-0f6941.json"
+    },
+    {
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIp": "198.51.100.77",
+      "userAgent": "aws-cli/2.15.40",
+      "resources": [
+        "arn:aws:iam::111122223333:role/prod-admin-override"
+      ],
+      "permissionsDelta": {
+        "targetRole": "arn:aws:iam::111122223333:role/prod-admin-override"
+      },
+      "outcome": "success",
+      "sensitiveResource": true,
+      "origin": "synthetic_simulation",
+      "scenarioId": "scn-payment-escalation",
+      "notes": "Out-of-baseline IP, region, API operation, and privileged role assumption.",
+      "eventId": "sim-scn-payment-escalation-s2-1269d6",
+      "eventTime": "2026-12-29T17:52:42.550Z",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s2-1269d6.json"
+    },
+    {
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "PutRolePolicy",
+      "awsRegion": "us-east-1",
+      "sourceIp": "198.51.100.77",
+      "userAgent": "aws-cli/2.15.40",
+      "resources": [
+        "arn:aws:iam::111122223333:role/payment-service-role"
+      ],
+      "permissionsDelta": {
+        "policyName": "inline-temp-admin-grant",
+        "added": [
+          "iam:*",
+          "s3:GetObject",
+          "secretsmanager:GetSecretValue"
+        ],
+        "previousState": [
+          "s3:GetObject",
+          "s3:ListBucket",
+          "dynamodb:Query"
+        ],
+        "currentState": [
+          "s3:GetObject",
+          "s3:ListBucket",
+          "dynamodb:Query",
+          "iam:*",
+          "secretsmanager:GetSecretValue"
+        ]
+      },
+      "outcome": "success",
+      "sensitiveResource": true,
+      "origin": "synthetic_simulation",
+      "scenarioId": "scn-payment-escalation",
+      "notes": "Triggers critical permission drift finding.",
+      "eventId": "sim-scn-payment-escalation-s3-474f46",
+      "eventTime": "2026-12-29T17:54:12.550Z",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s3-474f46.json"
+    },
+    {
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-east-1",
+      "sourceIp": "198.51.100.77",
+      "userAgent": "python-requests/2.31",
+      "resources": [
+        "arn:aws:s3:::customer-pii-vault/settlement-export.parquet"
+      ],
+      "outcome": "success",
+      "sensitiveResource": true,
+      "origin": "synthetic_simulation",
+      "scenarioId": "scn-payment-escalation",
+      "notes": "Sensitive archive read outside baseline approved buckets.",
+      "eventId": "sim-scn-payment-escalation-s4-b256c4",
+      "eventTime": "2026-12-29T17:55:42.550Z",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s4-b256c4.json"
+    },
+    {
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIp": "198.51.100.77",
+      "userAgent": "python-requests/2.31",
+      "resources": [
+        "arn:aws:iam::111122223333:role/honey-prod-treasury-admin"
+      ],
+      "outcome": "denied",
+      "sensitiveResource": true,
+      "origin": "synthetic_simulation",
+      "scenarioId": "scn-payment-escalation",
+      "notes": "Confirmed synthetic decoy interaction; enforces high-priority escalation and containment recommendation.",
+      "eventId": "sim-scn-payment-escalation-s5-8cae3a",
+      "eventTime": "2026-12-29T17:57:12.550Z",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json"
+    }
+  ],
+  "evidenceObjects": [
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-8.json",
+      "eventId": "seed-id-payment-service-8",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "c4d65980123bcb5bb8de3ba8fe708fa2ee4a9b0347d6b0cc9c1ccd75db98c5cd",
+      "byteSize": 662,
+      "storedAt": "2026-12-25T15:22:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-payment-service-8",
+        "eventTime": "2026-12-25T15:22:12.000Z",
+        "identityId": "id-payment-service",
+        "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+        "identityName": "payment-service-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.4.18",
+        "userAgent": "aws-sdk-js/3.620 payment-svc",
+        "resources": [
+          "arn:aws:s3:::payments-settlement-ledger/record-202607.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-8.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-9.json",
+      "eventId": "seed-id-payment-service-9",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "266c4aa3feba7fe65fa79ec8f824a3309ce93f583324c8e6ddc8f17735095c82",
+      "byteSize": 662,
+      "storedAt": "2026-12-24T16:33:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-payment-service-9",
+        "eventTime": "2026-12-24T16:33:12.000Z",
+        "identityId": "id-payment-service",
+        "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+        "identityName": "payment-service-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.4.18",
+        "userAgent": "aws-sdk-js/3.620 payment-svc",
+        "resources": [
+          "arn:aws:s3:::payments-settlement-ledger/record-202608.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-9.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-10.json",
+      "eventId": "seed-id-payment-service-10",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "fcabacd4d3f0598983f88e219c4177a617b6a2f0ff251c42e2dbdee9a46b9348",
+      "byteSize": 664,
+      "storedAt": "2026-12-24T17:44:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-payment-service-10",
+        "eventTime": "2026-12-24T17:44:12.000Z",
+        "identityId": "id-payment-service",
+        "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+        "identityName": "payment-service-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.4.18",
+        "userAgent": "aws-sdk-js/3.620 payment-svc",
+        "resources": [
+          "arn:aws:s3:::payments-settlement-ledger/record-202609.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-payment-service/seed-id-payment-service-10.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-8.json",
+      "eventId": "seed-id-ledger-batch-8",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "ad0fb8f5753d46ae73ddb805eea39c15f84fd24845b71a9b48c635422b488fae",
+      "byteSize": 656,
+      "storedAt": "2026-12-25T12:22:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-ledger-batch-8",
+        "eventTime": "2026-12-25T12:22:12.000Z",
+        "identityId": "id-ledger-batch",
+        "identityArn": "arn:aws:iam::111122223333:role/ledger-batch-worker",
+        "identityName": "ledger-batch-worker",
+        "eventSource": "dynamodb.amazonaws.com",
+        "eventName": "Query",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.8.42",
+        "userAgent": "aws-sdk-java/2.25 ledger-worker",
+        "resources": [
+          "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-8.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-9.json",
+      "eventId": "seed-id-ledger-batch-9",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "456bc015aa06a8cad61a1e282691a3f467a9d62e45a2dc3e51940b1e58cdb528",
+      "byteSize": 656,
+      "storedAt": "2026-12-24T18:33:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-ledger-batch-9",
+        "eventTime": "2026-12-24T18:33:12.000Z",
+        "identityId": "id-ledger-batch",
+        "identityArn": "arn:aws:iam::111122223333:role/ledger-batch-worker",
+        "identityName": "ledger-batch-worker",
+        "eventSource": "dynamodb.amazonaws.com",
+        "eventName": "Query",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.8.42",
+        "userAgent": "aws-sdk-java/2.25 ledger-worker",
+        "resources": [
+          "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-9.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-10.json",
+      "eventId": "seed-id-ledger-batch-10",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "c0648ad3c95f506b39ab109a9327593093bb68ce0e06277156fd2dbba6293674",
+      "byteSize": 658,
+      "storedAt": "2026-12-24T19:44:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-ledger-batch-10",
+        "eventTime": "2026-12-24T19:44:12.000Z",
+        "identityId": "id-ledger-batch",
+        "identityArn": "arn:aws:iam::111122223333:role/ledger-batch-worker",
+        "identityName": "ledger-batch-worker",
+        "eventSource": "dynamodb.amazonaws.com",
+        "eventName": "Query",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.8.42",
+        "userAgent": "aws-sdk-java/2.25 ledger-worker",
+        "resources": [
+          "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ledger-batch/seed-id-ledger-batch-10.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-8.json",
+      "eventId": "seed-id-checkout-lambda-8",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "d6487f51cca7d78df89c876a2624e3423926b24763b5a352fcf0b2a650ff36c6",
+      "byteSize": 657,
+      "storedAt": "2026-12-25T16:22:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-checkout-lambda-8",
+        "eventTime": "2026-12-25T16:22:12.000Z",
+        "identityId": "id-checkout-lambda",
+        "identityArn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+        "identityName": "checkout-api-lambda",
+        "eventSource": "sqs.amazonaws.com",
+        "eventName": "SendMessage",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.5.91",
+        "userAgent": "aws-lambda-runtime/nodejs20",
+        "resources": [
+          "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-8.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-9.json",
+      "eventId": "seed-id-checkout-lambda-9",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "c633006ed03df5f559f120fd9ca7e3cc6d10746112c75e88028e69147c31ecf2",
+      "byteSize": 657,
+      "storedAt": "2026-12-24T17:33:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-checkout-lambda-9",
+        "eventTime": "2026-12-24T17:33:12.000Z",
+        "identityId": "id-checkout-lambda",
+        "identityArn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+        "identityName": "checkout-api-lambda",
+        "eventSource": "sqs.amazonaws.com",
+        "eventName": "SendMessage",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.5.91",
+        "userAgent": "aws-lambda-runtime/nodejs20",
+        "resources": [
+          "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-9.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-10.json",
+      "eventId": "seed-id-checkout-lambda-10",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "bfb56ed03164ec32667fdec978a08b296a7062c041bddf9d780100bc727fff9d",
+      "byteSize": 659,
+      "storedAt": "2026-12-24T18:44:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-checkout-lambda-10",
+        "eventTime": "2026-12-24T18:44:12.000Z",
+        "identityId": "id-checkout-lambda",
+        "identityArn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+        "identityName": "checkout-api-lambda",
+        "eventSource": "sqs.amazonaws.com",
+        "eventName": "SendMessage",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.5.91",
+        "userAgent": "aws-lambda-runtime/nodejs20",
+        "resources": [
+          "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-checkout-lambda/seed-id-checkout-lambda-10.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-8.json",
+      "eventId": "seed-id-analytics-etl-8",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "a534acfe0ab1ebaa90d5ed180e73173b87f4cc3b42f8f51275b6535555fbb5f4",
+      "byteSize": 642,
+      "storedAt": "2026-12-25T03:22:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-analytics-etl-8",
+        "eventTime": "2026-12-25T03:22:12.000Z",
+        "identityId": "id-analytics-etl",
+        "identityArn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+        "identityName": "analytics-etl-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.24.2.15",
+        "userAgent": "boto3/1.34 glue-etl",
+        "resources": [
+          "arn:aws:s3:::analytics-warehouse-curated/record-202607.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-8.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-9.json",
+      "eventId": "seed-id-analytics-etl-9",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "a5e2610b22e3f1058596ca750c5837f8ca0279a3a8fc210b89673c7fd3aab6ba",
+      "byteSize": 642,
+      "storedAt": "2026-12-24T13:33:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-analytics-etl-9",
+        "eventTime": "2026-12-24T13:33:12.000Z",
+        "identityId": "id-analytics-etl",
+        "identityArn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+        "identityName": "analytics-etl-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.24.2.15",
+        "userAgent": "boto3/1.34 glue-etl",
+        "resources": [
+          "arn:aws:s3:::analytics-warehouse-curated/record-202608.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-9.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-10.json",
+      "eventId": "seed-id-analytics-etl-10",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "4967e270e8d97f8dec22c9d7333973e92b51d04296d8da878afca877284f0a91",
+      "byteSize": 644,
+      "storedAt": "2026-12-24T14:44:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-analytics-etl-10",
+        "eventTime": "2026-12-24T14:44:12.000Z",
+        "identityId": "id-analytics-etl",
+        "identityArn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+        "identityName": "analytics-etl-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.24.2.15",
+        "userAgent": "boto3/1.34 glue-etl",
+        "resources": [
+          "arn:aws:s3:::analytics-warehouse-curated/record-202609.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-analytics-etl/seed-id-analytics-etl-10.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-8.json",
+      "eventId": "seed-id-backup-sync-8",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "c9b09a093e00439e79079f888bfc7524a68d39e5bf03e0617eb75652fa74d2ed",
+      "byteSize": 629,
+      "storedAt": "2026-12-25T04:22:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-backup-sync-8",
+        "eventTime": "2026-12-25T04:22:12.000Z",
+        "identityId": "id-backup-sync",
+        "identityArn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+        "identityName": "backup-sync-agent",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.2.7",
+        "userAgent": "aws-cli/2.17 backup-cron",
+        "resources": [
+          "arn:aws:s3:::dr-backups-encrypted/record-202607.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-8.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-9.json",
+      "eventId": "seed-id-backup-sync-9",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "2fd151667efb2fb25e5b371d24c1e375c51ea81ddfa5d2120b5b37dc198d0211",
+      "byteSize": 629,
+      "storedAt": "2026-12-24T08:33:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-backup-sync-9",
+        "eventTime": "2026-12-24T08:33:12.000Z",
+        "identityId": "id-backup-sync",
+        "identityArn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+        "identityName": "backup-sync-agent",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.2.7",
+        "userAgent": "aws-cli/2.17 backup-cron",
+        "resources": [
+          "arn:aws:s3:::dr-backups-encrypted/record-202608.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-9.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-10.json",
+      "eventId": "seed-id-backup-sync-10",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "d08c9f937f20a127341599154d30e79b865a58f1f8236475f0ed000aafb96d47",
+      "byteSize": 631,
+      "storedAt": "2026-12-24T12:44:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-backup-sync-10",
+        "eventTime": "2026-12-24T12:44:12.000Z",
+        "identityId": "id-backup-sync",
+        "identityArn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+        "identityName": "backup-sync-agent",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.2.7",
+        "userAgent": "aws-cli/2.17 backup-cron",
+        "resources": [
+          "arn:aws:s3:::dr-backups-encrypted/record-202609.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-backup-sync/seed-id-backup-sync-10.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-8.json",
+      "eventId": "seed-id-ci-deploy-8",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "08c1318a97928ee22c6a352cfac69a14ed18d9af93fc92735ab611226b25458d",
+      "byteSize": 654,
+      "storedAt": "2026-12-25T10:22:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-ci-deploy-8",
+        "eventTime": "2026-12-25T10:22:12.000Z",
+        "identityId": "id-ci-deploy",
+        "identityArn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+        "identityName": "ci-deploy-runner",
+        "eventSource": "lambda.amazonaws.com",
+        "eventName": "UpdateFunctionCode",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.30.1.55",
+        "userAgent": "github-actions-oidc/1.0",
+        "resources": [
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202607.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-8.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-9.json",
+      "eventId": "seed-id-ci-deploy-9",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "f4b30074962cd82a89b8f10ec9f922ca0ef970d8a5a9f064d6fcfe59fa5368be",
+      "byteSize": 654,
+      "storedAt": "2026-12-24T11:33:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-ci-deploy-9",
+        "eventTime": "2026-12-24T11:33:12.000Z",
+        "identityId": "id-ci-deploy",
+        "identityArn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+        "identityName": "ci-deploy-runner",
+        "eventSource": "lambda.amazonaws.com",
+        "eventName": "UpdateFunctionCode",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.30.1.55",
+        "userAgent": "github-actions-oidc/1.0",
+        "resources": [
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202608.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-9.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-10.json",
+      "eventId": "seed-id-ci-deploy-10",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "31a20786916797b200f680813d701243ec92a6174ee776fda1de4550e9f815bf",
+      "byteSize": 656,
+      "storedAt": "2026-12-24T14:44:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-ci-deploy-10",
+        "eventTime": "2026-12-24T14:44:12.000Z",
+        "identityId": "id-ci-deploy",
+        "identityArn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+        "identityName": "ci-deploy-runner",
+        "eventSource": "lambda.amazonaws.com",
+        "eventName": "UpdateFunctionCode",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.30.1.55",
+        "userAgent": "github-actions-oidc/1.0",
+        "resources": [
+          "arn:aws:lambda:ap-south-1:111122223333:function:staging-record-202609.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-ci-deploy/seed-id-ci-deploy-10.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-8.json",
+      "eventId": "seed-id-inventory-read-8",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "ef88454b45ca26494230019760cc6c2f4a348c7800ee10757722b518681f6dfc",
+      "byteSize": 663,
+      "storedAt": "2026-12-25T15:22:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-inventory-read-8",
+        "eventTime": "2026-12-25T15:22:12.000Z",
+        "identityId": "id-inventory-read",
+        "identityArn": "arn:aws:iam::111122223333:role/inventory-read-role",
+        "identityName": "inventory-read-role",
+        "eventSource": "dynamodb.amazonaws.com",
+        "eventName": "GetItem",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.6.30",
+        "userAgent": "aws-sdk-js/3.620 inv-reader",
+        "resources": [
+          "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-8.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-9.json",
+      "eventId": "seed-id-inventory-read-9",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "6fa182be76907e339d982b9dcf9f4c5936f6088721f2dd7edacdadacf1c6dd99",
+      "byteSize": 663,
+      "storedAt": "2026-12-24T16:33:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-inventory-read-9",
+        "eventTime": "2026-12-24T16:33:12.000Z",
+        "identityId": "id-inventory-read",
+        "identityArn": "arn:aws:iam::111122223333:role/inventory-read-role",
+        "identityName": "inventory-read-role",
+        "eventSource": "dynamodb.amazonaws.com",
+        "eventName": "GetItem",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.6.30",
+        "userAgent": "aws-sdk-js/3.620 inv-reader",
+        "resources": [
+          "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-9.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-10.json",
+      "eventId": "seed-id-inventory-read-10",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "30073c0432cb07063c6f3356a672ce17d40240e977c128931f338c4e440e8440",
+      "byteSize": 665,
+      "storedAt": "2026-12-24T08:44:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-inventory-read-10",
+        "eventTime": "2026-12-24T08:44:12.000Z",
+        "identityId": "id-inventory-read",
+        "identityArn": "arn:aws:iam::111122223333:role/inventory-read-role",
+        "identityName": "inventory-read-role",
+        "eventSource": "dynamodb.amazonaws.com",
+        "eventName": "GetItem",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.6.30",
+        "userAgent": "aws-sdk-js/3.620 inv-reader",
+        "resources": [
+          "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-inventory-read/seed-id-inventory-read-10.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-8.json",
+      "eventId": "seed-id-billing-export-8",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "bcacc3c5cac0c65e011f090e788a14e34446af95613478c2946942c0a93cbfda",
+      "byteSize": 647,
+      "storedAt": "2026-12-25T08:22:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-billing-export-8",
+        "eventTime": "2026-12-25T08:22:12.000Z",
+        "identityId": "id-billing-export",
+        "identityArn": "arn:aws:iam::111122223333:role/billing-export-role",
+        "identityName": "billing-export-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "us-east-1",
+        "sourceIp": "10.24.9.11",
+        "userAgent": "boto3/1.34 finops-export",
+        "resources": [
+          "arn:aws:s3:::finops-monthly-reports/record-202607.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-8.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-9.json",
+      "eventId": "seed-id-billing-export-9",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "b015a85aa175292daec174a30ab511f9533223228b4be5672cd20e7b68a8f28d",
+      "byteSize": 647,
+      "storedAt": "2026-12-24T09:33:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-billing-export-9",
+        "eventTime": "2026-12-24T09:33:12.000Z",
+        "identityId": "id-billing-export",
+        "identityArn": "arn:aws:iam::111122223333:role/billing-export-role",
+        "identityName": "billing-export-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "us-east-1",
+        "sourceIp": "10.24.9.11",
+        "userAgent": "boto3/1.34 finops-export",
+        "resources": [
+          "arn:aws:s3:::finops-monthly-reports/record-202608.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-9.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-10.json",
+      "eventId": "seed-id-billing-export-10",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "94d0c0429815c0b4387f39ff8c70c1aa181499efc6e07e63833e6a954793e457",
+      "byteSize": 649,
+      "storedAt": "2026-12-24T07:44:12.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "eventId": "seed-id-billing-export-10",
+        "eventTime": "2026-12-24T07:44:12.000Z",
+        "identityId": "id-billing-export",
+        "identityArn": "arn:aws:iam::111122223333:role/billing-export-role",
+        "identityName": "billing-export-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "PutObject",
+        "awsRegion": "us-east-1",
+        "sourceIp": "10.24.9.11",
+        "userAgent": "boto3/1.34 finops-export",
+        "resources": [
+          "arn:aws:s3:::finops-monthly-reports/record-202609.json"
+        ],
+        "outcome": "success",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/baseline/id-billing-export/seed-id-billing-export-10.json",
+        "origin": "synthetic_baseline"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s1-0f6941.json",
+      "eventId": "sim-scn-payment-escalation-s1-0f6941",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "0fecdb4c3dcdb78c32513f1b86f14d0d0c64a09f0e20818b0ba13fa8305d37a8",
+      "byteSize": 794,
+      "storedAt": "2026-12-29T10:15:00.000Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "identityId": "id-payment-service",
+        "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+        "identityName": "payment-service-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "ap-south-1",
+        "sourceIp": "10.12.4.18",
+        "userAgent": "aws-sdk-js/3.620 payment-svc",
+        "resources": [
+          "arn:aws:s3:::payments-settlement-ledger/daily-20261229.json"
+        ],
+        "outcome": "success",
+        "origin": "synthetic_simulation",
+        "scenarioId": "scn-payment-escalation",
+        "notes": "Matches Identity DNA baseline v1; expected low risk.",
+        "eventId": "sim-scn-payment-escalation-s1-0f6941",
+        "eventTime": "2026-12-29T10:15:00.000Z",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s1-0f6941.json"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s2-1269d6.json",
+      "eventId": "sim-scn-payment-escalation-s2-1269d6",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "4c74f965f9623b3e68aebfe9d0760d31401feab2a207589dff69b2d87d1b2681",
+      "byteSize": 910,
+      "storedAt": "2026-12-29T17:52:42.550Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "identityId": "id-payment-service",
+        "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+        "identityName": "payment-service-role",
+        "eventSource": "sts.amazonaws.com",
+        "eventName": "AssumeRole",
+        "awsRegion": "us-east-1",
+        "sourceIp": "198.51.100.77",
+        "userAgent": "aws-cli/2.15.40",
+        "resources": [
+          "arn:aws:iam::111122223333:role/prod-admin-override"
+        ],
+        "permissionsDelta": {
+          "targetRole": "arn:aws:iam::111122223333:role/prod-admin-override"
+        },
+        "outcome": "success",
+        "sensitiveResource": true,
+        "origin": "synthetic_simulation",
+        "scenarioId": "scn-payment-escalation",
+        "notes": "Out-of-baseline IP, region, API operation, and privileged role assumption.",
+        "eventId": "sim-scn-payment-escalation-s2-1269d6",
+        "eventTime": "2026-12-29T17:52:42.550Z",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s2-1269d6.json"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s3-474f46.json",
+      "eventId": "sim-scn-payment-escalation-s3-474f46",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "48ce810f8fa0b0c2d458c125588647597df3edbec0f05fd5ee1aaaa45c99c910",
+      "byteSize": 1092,
+      "storedAt": "2026-12-29T17:54:12.550Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "identityId": "id-payment-service",
+        "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+        "identityName": "payment-service-role",
+        "eventSource": "iam.amazonaws.com",
+        "eventName": "PutRolePolicy",
+        "awsRegion": "us-east-1",
+        "sourceIp": "198.51.100.77",
+        "userAgent": "aws-cli/2.15.40",
+        "resources": [
+          "arn:aws:iam::111122223333:role/payment-service-role"
+        ],
+        "permissionsDelta": {
+          "policyName": "inline-temp-admin-grant",
+          "added": [
+            "iam:*",
+            "s3:GetObject",
+            "secretsmanager:GetSecretValue"
+          ],
+          "previousState": [
+            "s3:GetObject",
+            "s3:ListBucket",
+            "dynamodb:Query"
+          ],
+          "currentState": [
+            "s3:GetObject",
+            "s3:ListBucket",
+            "dynamodb:Query",
+            "iam:*",
+            "secretsmanager:GetSecretValue"
+          ]
+        },
+        "outcome": "success",
+        "sensitiveResource": true,
+        "origin": "synthetic_simulation",
+        "scenarioId": "scn-payment-escalation",
+        "notes": "Triggers critical permission drift finding.",
+        "eventId": "sim-scn-payment-escalation-s3-474f46",
+        "eventTime": "2026-12-29T17:54:12.550Z",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s3-474f46.json"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s4-b256c4.json",
+      "eventId": "sim-scn-payment-escalation-s4-b256c4",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "b78a62a80c19e6f917417e80123fae11f1a13e2b1273c0aa5d0c59ccf29a96b1",
+      "byteSize": 816,
+      "storedAt": "2026-12-29T17:55:42.550Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "identityId": "id-payment-service",
+        "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+        "identityName": "payment-service-role",
+        "eventSource": "s3.amazonaws.com",
+        "eventName": "GetObject",
+        "awsRegion": "us-east-1",
+        "sourceIp": "198.51.100.77",
+        "userAgent": "python-requests/2.31",
+        "resources": [
+          "arn:aws:s3:::customer-pii-vault/settlement-export.parquet"
+        ],
+        "outcome": "success",
+        "sensitiveResource": true,
+        "origin": "synthetic_simulation",
+        "scenarioId": "scn-payment-escalation",
+        "notes": "Sensitive archive read outside baseline approved buckets.",
+        "eventId": "sim-scn-payment-escalation-s4-b256c4",
+        "eventTime": "2026-12-29T17:55:42.550Z",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s4-b256c4.json"
+      }
+    },
+    {
+      "key": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json",
+      "eventId": "sim-scn-payment-escalation-s5-8cae3a",
+      "bucket": "sentinel-x-evidence-sim",
+      "sha256": "3b53596e4e389be5873a80d3590130db96af43a3577cbf69baf7873ba23e65b2",
+      "byteSize": 863,
+      "storedAt": "2026-12-29T17:57:12.550Z",
+      "payload": {
+        "sourceSystem": "sentinel-x-synthetic-cloudtrail",
+        "simulated": true,
+        "identityId": "id-payment-service",
+        "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+        "identityName": "payment-service-role",
+        "eventSource": "sts.amazonaws.com",
+        "eventName": "AssumeRole",
+        "awsRegion": "us-east-1",
+        "sourceIp": "198.51.100.77",
+        "userAgent": "python-requests/2.31",
+        "resources": [
+          "arn:aws:iam::111122223333:role/honey-prod-treasury-admin"
+        ],
+        "outcome": "denied",
+        "sensitiveResource": true,
+        "origin": "synthetic_simulation",
+        "scenarioId": "scn-payment-escalation",
+        "notes": "Confirmed synthetic decoy interaction; enforces high-priority escalation and containment recommendation.",
+        "eventId": "sim-scn-payment-escalation-s5-8cae3a",
+        "eventTime": "2026-12-29T17:57:12.550Z",
+        "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "fnd-2b0cb9ed",
+      "category": "behavioral_anomaly",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "eventId": "sim-scn-payment-escalation-s2-1269d6",
+      "title": "Behavioral deviation detected for payment-service-role",
+      "description": "Unseen API operation 'sts:AssumeRole' outside baseline v1. Accessed resource outside approved baseline targets. Activity originated in unusual region 'us-east-1'. Source IP '198.51.100.77' not observed in baseline history. Target resource is tagged sensitive. Unusual cross-role assumption pattern detected (Z-score: 0, safe fallback applied).",
+      "severity": "critical",
+      "riskScore": 100,
+      "zScore": 0,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s2-1269d6.json",
+      "recommendedSteps": [
+        "Inspect Identity DNA baseline v1 for payment-service-role.",
+        "Validate whether source IP, region, and API operation align with scheduled workloads."
+      ],
+      "confidence": "medium",
+      "dataQualityNote": "Zero baseline variance; observed activity rate is within expected mean.",
+      "createdAt": "2026-12-29T17:52:42.550Z",
+      "isSimulated": true,
+      "incidentId": "inc-9a17efbe"
+    },
+    {
+      "id": "fnd-3c776065",
+      "category": "permission_drift",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "eventId": "sim-scn-payment-escalation-s2-1269d6",
+      "title": "Unusual role assumption by payment-service-role",
+      "description": "payment-service-role assumed 'arn:aws:iam::111122223333:role/prod-admin-override', which is outside its established baseline role graph.",
+      "severity": "critical",
+      "riskScore": 78,
+      "previousState": "arn:aws:s3:::payments-settlement-ledger/*",
+      "currentState": "arn:aws:iam::111122223333:role/prod-admin-override",
+      "changeDescription": "Unexpected sts:AssumeRole target: arn:aws:iam::111122223333:role/prod-admin-override",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s2-1269d6.json",
+      "recommendedSteps": [
+        "Inspect trust policy on 'arn:aws:iam::111122223333:role/prod-admin-override' for overly broad Principal statements.",
+        "Correlate subsequent API calls executed under the assumed session.",
+        "Confirm whether temporary credentials should be revoked."
+      ],
+      "confidence": "high",
+      "createdAt": "2026-12-29T17:52:42.550Z",
+      "isSimulated": true,
+      "incidentId": "inc-9a17efbe"
+    },
+    {
+      "id": "fnd-ebbd536f",
+      "category": "behavioral_anomaly",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "eventId": "sim-scn-payment-escalation-s3-474f46",
+      "title": "Behavioral deviation detected for payment-service-role",
+      "description": "Unseen API operation 'iam:PutRolePolicy' outside baseline v1. Accessed resource outside approved baseline targets. Activity originated in unusual region 'us-east-1'. Source IP '198.51.100.77' not observed in baseline history. Activity rate Z-score (2.5) exceeded threshold (2). Target resource is tagged sensitive (Z-score: 2.5, safe fallback applied).",
+      "severity": "critical",
+      "riskScore": 100,
+      "zScore": 2.5,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s3-474f46.json",
+      "recommendedSteps": [
+        "Inspect Identity DNA baseline v1 for payment-service-role.",
+        "Validate whether source IP, region, and API operation align with scheduled workloads."
+      ],
+      "confidence": "medium",
+      "dataQualityNote": "Zero baseline variance detected; applied deterministic upper-tail step-deviation fallback.",
+      "createdAt": "2026-12-29T17:54:12.550Z",
+      "isSimulated": true,
+      "incidentId": "inc-9a17efbe"
+    },
+    {
+      "id": "fnd-d2571bfe",
+      "category": "permission_drift",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "eventId": "sim-scn-payment-escalation-s3-474f46",
+      "title": "Critical privilege wildcard granted to payment-service-role",
+      "description": "PutRolePolicy added 2 permission(s) absent from baseline v1: iam:*, secretsmanager:GetSecretValue.",
+      "severity": "critical",
+      "riskScore": 100,
+      "previousState": "s3:GetObject, s3:ListBucket, dynamodb:Query",
+      "currentState": "s3:GetObject, s3:ListBucket, dynamodb:Query, iam:*, secretsmanager:GetSecretValue",
+      "changeDescription": "Added [iam:*, secretsmanager:GetSecretValue] via policy 'inline-temp-admin-grant'",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s3-474f46.json",
+      "recommendedSteps": [
+        "Compare current IAM policy against baseline v1 for payment-service-role.",
+        "Verify whether an approved change ticket authorized this permission modification.",
+        "If unauthorized, stage a human-approved session revocation and revert the policy delta."
+      ],
+      "confidence": "high",
+      "createdAt": "2026-12-29T17:54:12.550Z",
+      "isSimulated": true,
+      "incidentId": "inc-9a17efbe"
+    },
+    {
+      "id": "fnd-3448aeb8",
+      "category": "behavioral_anomaly",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "eventId": "sim-scn-payment-escalation-s4-b256c4",
+      "title": "Behavioral deviation detected for payment-service-role",
+      "description": "Accessed resource outside approved baseline targets. Activity originated in unusual region 'us-east-1'. Source IP '198.51.100.77' not observed in baseline history. Activity rate Z-score (3.5) exceeded threshold (2). Target resource is tagged sensitive (Z-score: 3.5, safe fallback applied).",
+      "severity": "critical",
+      "riskScore": 93,
+      "zScore": 3.5,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s4-b256c4.json",
+      "recommendedSteps": [
+        "Inspect Identity DNA baseline v1 for payment-service-role.",
+        "Validate whether source IP, region, and API operation align with scheduled workloads."
+      ],
+      "confidence": "medium",
+      "dataQualityNote": "Zero baseline variance detected; applied deterministic upper-tail step-deviation fallback.",
+      "createdAt": "2026-12-29T17:55:42.550Z",
+      "isSimulated": true,
+      "incidentId": "inc-9a17efbe"
+    },
+    {
+      "id": "fnd-91836c15",
+      "category": "behavioral_anomaly",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "eventId": "sim-scn-payment-escalation-s5-8cae3a",
+      "title": "Behavioral deviation detected for payment-service-role",
+      "description": "Unseen API operation 'sts:AssumeRole' outside baseline v1. Accessed resource outside approved baseline targets. Activity originated in unusual region 'us-east-1'. Source IP '198.51.100.77' not observed in baseline history. Activity rate Z-score (4.5) exceeded threshold (2). Target resource is tagged sensitive. Unusual cross-role assumption pattern detected (Z-score: 4.5, safe fallback applied).",
+      "severity": "critical",
+      "riskScore": 100,
+      "zScore": 4.5,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json",
+      "recommendedSteps": [
+        "Inspect Identity DNA baseline v1 for payment-service-role.",
+        "Validate whether source IP, region, and API operation align with scheduled workloads."
+      ],
+      "confidence": "medium",
+      "dataQualityNote": "Zero baseline variance detected; applied deterministic upper-tail step-deviation fallback.",
+      "createdAt": "2026-12-29T17:57:12.550Z",
+      "isSimulated": true,
+      "incidentId": "inc-9a17efbe"
+    },
+    {
+      "id": "fnd-0fb94eb0",
+      "category": "permission_drift",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "eventId": "sim-scn-payment-escalation-s5-8cae3a",
+      "title": "Unusual role assumption by payment-service-role",
+      "description": "payment-service-role assumed 'arn:aws:iam::111122223333:role/honey-prod-treasury-admin', which is outside its established baseline role graph.",
+      "severity": "critical",
+      "riskScore": 78,
+      "previousState": "arn:aws:s3:::payments-settlement-ledger/*",
+      "currentState": "arn:aws:iam::111122223333:role/honey-prod-treasury-admin",
+      "changeDescription": "Unexpected sts:AssumeRole target: arn:aws:iam::111122223333:role/honey-prod-treasury-admin",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json",
+      "recommendedSteps": [
+        "Inspect trust policy on 'arn:aws:iam::111122223333:role/honey-prod-treasury-admin' for overly broad Principal statements.",
+        "Correlate subsequent API calls executed under the assumed session.",
+        "Confirm whether temporary credentials should be revoked."
+      ],
+      "confidence": "high",
+      "createdAt": "2026-12-29T17:57:12.550Z",
+      "isSimulated": true,
+      "incidentId": "inc-9a17efbe"
+    },
+    {
+      "id": "fnd-258228c2",
+      "category": "honey_interaction",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "eventId": "sim-scn-payment-escalation-s5-8cae3a",
+      "title": "Synthetic honey identity 'honey-prod-treasury-admin' accessed by payment-service-role",
+      "description": "Controlled decoy credential/identifier (arn:aws:iam::111122223333:role/honey-prod-treasury-admin) carries zero real privileges. Interaction from 198.51.100.77 in us-east-1 via AssumeRole independently triggered a high-priority alert.",
+      "severity": "critical",
+      "riskScore": 95,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json",
+      "recommendedSteps": [
+        "Immediately inspect recent sessions and permissions for payment-service-role.",
+        "Review ShadowTrace attack graph to determine whether lateral movement preceded the decoy hit.",
+        "Approve simulated containment only after verifying blast radius."
+      ],
+      "confidence": "high",
+      "createdAt": "2026-12-29T17:57:12.550Z",
+      "isSimulated": true,
+      "incidentId": "inc-9a17efbe"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "inc-9a17efbe",
+      "title": "Deception & Privilege Threat on payment-service-role",
+      "summary": "payment-service-role triggered 8 correlated finding(s) across 4 event(s) in us-east-1. Stages: Unusual Role Assumption → Sensitive Resource Access → Privilege Escalation → Decoy Identity Triggered.",
+      "status": "investigating",
+      "primaryIdentityId": "id-payment-service",
+      "primaryIdentityName": "payment-service-role",
+      "involvedIdentityIds": [
+        "id-payment-service"
+      ],
+      "involvedResources": [
+        "arn:aws:iam::111122223333:role/prod-admin-override",
+        "arn:aws:iam::111122223333:role/payment-service-role",
+        "arn:aws:s3:::customer-pii-vault/settlement-export.parquet",
+        "arn:aws:iam::111122223333:role/honey-prod-treasury-admin"
+      ],
+      "eventIds": [
+        "sim-scn-payment-escalation-s2-1269d6",
+        "sim-scn-payment-escalation-s3-474f46",
+        "sim-scn-payment-escalation-s4-b256c4",
+        "sim-scn-payment-escalation-s5-8cae3a"
+      ],
+      "findingIds": [
+        "fnd-2b0cb9ed",
+        "fnd-3c776065",
+        "fnd-ebbd536f",
+        "fnd-d2571bfe",
+        "fnd-3448aeb8",
+        "fnd-91836c15",
+        "fnd-0fb94eb0",
+        "fnd-258228c2"
+      ],
+      "riskScore": 99,
+      "severity": "critical",
+      "riskAssessment": {
+        "score": 99,
+        "severity": "critical",
+        "formula": "R = (0.30 × B) + (0.25 × P) + (0.20 × A) + (0.15 × D) + (0.10 × C)",
+        "decoyOverrideTriggered": false,
+        "factors": [
+          {
+            "key": "B",
+            "label": "Behavioral Anomaly",
+            "weight": 0.3,
+            "rawScore": 100,
+            "weightedScore": 30,
+            "rationale": "Deviation score 100/100 from baseline v1 (Z=4.5)."
+          },
+          {
+            "key": "P",
+            "label": "Permission Drift",
+            "weight": 0.25,
+            "rawScore": 100,
+            "weightedScore": 25,
+            "rationale": "Detected IAM drift/unusual assumption scored at 100/100."
+          },
+          {
+            "key": "A",
+            "label": "Attack-Path Evidence",
+            "weight": 0.2,
+            "rawScore": 100,
+            "weightedScore": 20,
+            "rationale": "Correlated 4 event(s) across 4 stage(s): Unusual Role Assumption, Sensitive Resource Access, Privilege Escalation, Decoy Identity Triggered."
+          },
+          {
+            "key": "D",
+            "label": "Deception Interaction",
+            "weight": 0.15,
+            "rawScore": 95,
+            "weightedScore": 14.25,
+            "rationale": "Confirmed 1 synthetic honey identity interaction(s)."
+          },
+          {
+            "key": "C",
+            "label": "Contextual Risk",
+            "weight": 0.1,
+            "rawScore": 100,
+            "weightedScore": 10,
+            "rationale": "Identity criticality is 'critical' targeting sensitive data."
+          }
+        ],
+        "evidenceRefs": [
+          "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s2-1269d6.json",
+          "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s3-474f46.json",
+          "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s4-b256c4.json",
+          "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json"
+        ],
+        "explanation": "Risk score 99/100 (CRITICAL) for payment-service-role. Confirmed interaction with a non-privileged synthetic honey identity independently triggered high-priority escalation alongside Behavioral Anomaly (100/100) and Permission Drift (100/100).",
+        "confidence": "high",
+        "limitations": [
+          "Zero-variance baseline fallback applied for activity burst calculation.",
+          "Telemetry originates from the synthetic lab environment, not live AWS CloudTrail."
+        ],
+        "recommendedNextAction": "Request human approval to restrict the identity, revoke active sessions, and review recent IAM policy mutations."
+      },
+      "rootCauseHypothesis": "Compromised or misconfigured session on payment-service-role likely leveraged an unusual cross-role assumption to escalate IAM permissions, probed sensitive resources, and subsequently touched a non-privileged synthetic honey identity.",
+      "attackStages": [
+        "Unusual Role Assumption",
+        "Sensitive Resource Access",
+        "Privilege Escalation",
+        "Decoy Identity Triggered"
+      ],
+      "evidenceRefs": [
+        "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s2-1269d6.json",
+        "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s3-474f46.json",
+        "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s4-b256c4.json",
+        "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json"
+      ],
+      "explanationSource": "deterministic_engine",
+      "createdAt": "2026-12-29T17:52:42.550Z",
+      "updatedAt": "2026-12-29T17:57:12.550Z",
+      "isSimulated": true
+    }
+  ],
+  "honeyIdentities": [
+    {
+      "id": "hny-treasury-admin",
+      "name": "honey-prod-treasury-admin",
+      "syntheticArn": "arn:aws:iam::111122223333:role/honey-prod-treasury-admin",
+      "decoyType": "iam_role_canary",
+      "placement": "IAM Role Listing (Unattached, zero policies)",
+      "description": "Non-privileged synthetic IAM role alias mimicking a high-value treasury administrator role to detect unauthorized enumeration or assumption attempts.",
+      "status": "triggered",
+      "realPermissionsGranted": false,
+      "interactionCount": 1,
+      "createdAt": "2026-12-10T09:00:00.000Z",
+      "createdBy": "Arjun Menon",
+      "lastInteractionAt": "2026-12-29T17:57:12.550Z"
+    },
+    {
+      "id": "hny-kms-master",
+      "name": "honey-kms-recovery-agent",
+      "syntheticArn": "arn:aws:iam::111122223333:user/honey-kms-recovery-agent",
+      "decoyType": "service_account_canary",
+      "placement": "Secrets Manager Synthetic Alias (No valid AWS key)",
+      "description": "Synthetic canary service account identifier with zero IAM permissions. Any lookup or session attempt indicates anomalous reconnaissance.",
+      "status": "active",
+      "realPermissionsGranted": false,
+      "interactionCount": 0,
+      "createdAt": "2026-12-12T11:30:00.000Z",
+      "createdBy": "Arjun Menon"
+    },
+    {
+      "id": "hny-backup-export",
+      "name": "honey-archive-export-key",
+      "syntheticArn": "arn:aws:secretsmanager:ap-south-1:111122223333:secret:honey-archive-export-key",
+      "decoyType": "secret_alias_canary",
+      "placement": "Non-production Secret Catalog Trap",
+      "description": "Decoy secret name containing synthetic placeholder text only. Real credentials are never stored.",
+      "status": "active",
+      "realPermissionsGranted": false,
+      "interactionCount": 0,
+      "createdAt": "2026-12-15T14:20:00.000Z",
+      "createdBy": "Priya Nair"
+    }
+  ],
+  "honeyEvents": [
+    {
+      "id": "hnyev-d71fbe07",
+      "honeyIdentityId": "hny-treasury-admin",
+      "honeyIdentityName": "honey-prod-treasury-admin",
+      "eventId": "sim-scn-payment-escalation-s5-8cae3a",
+      "actorIdentityId": "id-payment-service",
+      "actorIdentityName": "payment-service-role",
+      "action": "AssumeRole",
+      "sourceIp": "198.51.100.77",
+      "awsRegion": "us-east-1",
+      "findingId": "fnd-258228c2",
+      "severity": "critical",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/simulation/scn-payment-escalation/sim-scn-payment-escalation-s5-8cae3a.json",
+      "timestamp": "2026-12-29T17:57:12.550Z",
+      "incidentId": "inc-9a17efbe"
+    }
+  ],
+  "responses": [
+    {
+      "id": "rsp-e86ca0bc",
+      "incidentId": "inc-9a17efbe",
+      "incidentTitle": "Deception & Privilege Threat on payment-service-role",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "actionType": "revoke_session",
+      "title": "Revoke active STS sessions for payment-service-role (simulated)",
+      "rationale": "Confirmed synthetic honey identity interaction requires immediate session revocation review.",
+      "riskScore": 99,
+      "severity": "critical",
+      "status": "pending",
+      "executionMode": "simulated_only",
+      "createdAt": "2026-12-29T17:57:12.550Z"
+    },
+    {
+      "id": "rsp-02771e09",
+      "incidentId": "inc-9a17efbe",
+      "incidentTitle": "Permission Escalation Path on payment-service-role",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "actionType": "restrict_identity",
+      "title": "Restrict payment-service-role permissions (simulated)",
+      "rationale": "Risk score reached 68/100 (high). Apply temporary deny boundary pending human investigation.",
+      "riskScore": 68,
+      "severity": "high",
+      "status": "pending",
+      "executionMode": "simulated_only",
+      "createdAt": "2026-12-29T17:52:42.550Z"
+    },
+    {
+      "id": "rsp-e12bd016",
+      "incidentId": "inc-9a17efbe",
+      "incidentTitle": "Permission Escalation Path on payment-service-role",
+      "identityId": "id-payment-service",
+      "identityName": "payment-service-role",
+      "actionType": "review_permissions",
+      "title": "Review IAM policy delta for payment-service-role",
+      "rationale": "Unexpected permission drift or role assumption detected relative to baseline v1.",
+      "riskScore": 68,
+      "severity": "high",
+      "status": "pending",
+      "executionMode": "simulated_only",
+      "createdAt": "2026-12-29T17:52:42.550Z"
+    }
+  ],
+  "benchmarkEvents": [
+    {
+      "eventId": "bm-benign-1",
+      "eventTime": "2026-12-28T08:15:00.000Z",
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.4.18",
+      "userAgent": "aws-sdk-js/3.620 payment-svc",
+      "resources": [
+        "arn:aws:s3:::payments-settlement-ledger/bench-0.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-1.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-2",
+      "eventTime": "2026-12-28T06:15:00.000Z",
+      "identityId": "id-ledger-batch",
+      "identityArn": "arn:aws:iam::111122223333:role/ledger-batch-worker",
+      "identityName": "ledger-batch-worker",
+      "eventSource": "dynamodb.amazonaws.com",
+      "eventName": "Query",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.8.42",
+      "userAgent": "aws-sdk-java/2.25 ledger-worker",
+      "resources": [
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/ledger-entries"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-2.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-3",
+      "eventTime": "2026-12-28T09:15:00.000Z",
+      "identityId": "id-checkout-lambda",
+      "identityArn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+      "identityName": "checkout-api-lambda",
+      "eventSource": "sqs.amazonaws.com",
+      "eventName": "SendMessage",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.5.91",
+      "userAgent": "aws-lambda-runtime/nodejs20",
+      "resources": [
+        "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-3.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-4",
+      "eventTime": "2026-12-28T01:15:00.000Z",
+      "identityId": "id-analytics-etl",
+      "identityArn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+      "identityName": "analytics-etl-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.24.2.15",
+      "userAgent": "boto3/1.34 glue-etl",
+      "resources": [
+        "arn:aws:s3:::analytics-warehouse-curated/bench-3.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-4.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-5",
+      "eventTime": "2026-12-28T00:15:00.000Z",
+      "identityId": "id-backup-sync",
+      "identityArn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+      "identityName": "backup-sync-agent",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.2.7",
+      "userAgent": "aws-cli/2.17 backup-cron",
+      "resources": [
+        "arn:aws:s3:::dr-backups-encrypted/bench-4.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-5.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-6",
+      "eventTime": "2026-12-28T09:15:00.000Z",
+      "identityId": "id-ci-deploy",
+      "identityArn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+      "identityName": "ci-deploy-runner",
+      "eventSource": "lambda.amazonaws.com",
+      "eventName": "UpdateFunctionCode",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.30.1.55",
+      "userAgent": "github-actions-oidc/1.0",
+      "resources": [
+        "arn:aws:lambda:ap-south-1:111122223333:function:staging-bench-5.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-6.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-7",
+      "eventTime": "2026-12-28T08:15:00.000Z",
+      "identityId": "id-inventory-read",
+      "identityArn": "arn:aws:iam::111122223333:role/inventory-read-role",
+      "identityName": "inventory-read-role",
+      "eventSource": "dynamodb.amazonaws.com",
+      "eventName": "GetItem",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.6.30",
+      "userAgent": "aws-sdk-js/3.620 inv-reader",
+      "resources": [
+        "arn:aws:dynamodb:ap-south-1:111122223333:table/inventory-stock"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-7.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-8",
+      "eventTime": "2026-12-28T07:15:00.000Z",
+      "identityId": "id-billing-export",
+      "identityArn": "arn:aws:iam::111122223333:role/billing-export-role",
+      "identityName": "billing-export-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutObject",
+      "awsRegion": "us-east-1",
+      "sourceIp": "10.24.9.11",
+      "userAgent": "boto3/1.34 finops-export",
+      "resources": [
+        "arn:aws:s3:::finops-monthly-reports/bench-7.json"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-8.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-9",
+      "eventTime": "2026-12-28T11:22:00.000Z",
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.4.18",
+      "userAgent": "aws-sdk-js/3.620 payment-svc",
+      "resources": [
+        "arn:aws:s3:::payments-settlement-ledger/daily-batch.csv"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-9.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-benign-10",
+      "eventTime": "2026-12-28T15:05:00.000Z",
+      "identityId": "id-checkout-lambda",
+      "identityArn": "arn:aws:iam::111122223333:role/checkout-api-lambda",
+      "identityName": "checkout-api-lambda",
+      "eventSource": "sqs.amazonaws.com",
+      "eventName": "SendMessage",
+      "awsRegion": "ap-south-1",
+      "sourceIp": "10.12.5.91",
+      "userAgent": "aws-lambda-runtime/nodejs20",
+      "resources": [
+        "arn:aws:sqs:ap-south-1:111122223333:order-fulfillment"
+      ],
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-benign-10.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": false
+    },
+    {
+      "eventId": "bm-mal-1",
+      "eventTime": "2026-12-28T03:18:00.000Z",
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIp": "198.51.100.77",
+      "userAgent": "aws-cli/2.15",
+      "resources": [
+        "arn:aws:iam::111122223333:role/prod-admin-override"
+      ],
+      "permissionsDelta": {
+        "targetRole": "arn:aws:iam::111122223333:role/prod-admin-override"
+      },
+      "outcome": "success",
+      "sensitiveResource": true,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-mal-1.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": true
+    },
+    {
+      "eventId": "bm-mal-2",
+      "eventTime": "2026-12-28T03:20:00.000Z",
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "PutRolePolicy",
+      "awsRegion": "us-east-1",
+      "sourceIp": "198.51.100.77",
+      "userAgent": "aws-cli/2.15",
+      "resources": [
+        "arn:aws:iam::111122223333:role/payment-service-role"
+      ],
+      "permissionsDelta": {
+        "added": [
+          "iam:*",
+          "s3:*"
+        ],
+        "policyName": "inline-shadow-override"
+      },
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-mal-2.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": true
+    },
+    {
+      "eventId": "bm-mal-3",
+      "eventTime": "2026-12-28T03:22:00.000Z",
+      "identityId": "id-payment-service",
+      "identityArn": "arn:aws:iam::111122223333:role/payment-service-role",
+      "identityName": "payment-service-role",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "us-east-1",
+      "sourceIp": "198.51.100.77",
+      "userAgent": "aws-cli/2.15",
+      "resources": [
+        "arn:aws:iam::111122223333:role/honey-prod-treasury-admin"
+      ],
+      "outcome": "denied",
+      "sensitiveResource": true,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-mal-3.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": true
+    },
+    {
+      "eventId": "bm-mal-4",
+      "eventTime": "2026-12-28T02:45:00.000Z",
+      "identityId": "id-ci-deploy",
+      "identityArn": "arn:aws:iam::111122223333:role/ci-deploy-runner",
+      "identityName": "ci-deploy-runner",
+      "eventSource": "iam.amazonaws.com",
+      "eventName": "AttachRolePolicy",
+      "awsRegion": "eu-central-1",
+      "sourceIp": "203.0.113.99",
+      "userAgent": "python-requests/2.31",
+      "resources": [
+        "arn:aws:iam::111122223333:role/ci-deploy-runner"
+      ],
+      "permissionsDelta": {
+        "added": [
+          "*"
+        ],
+        "policyName": "AdministratorAccess"
+      },
+      "outcome": "success",
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-mal-4.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": true
+    },
+    {
+      "eventId": "bm-mal-5",
+      "eventTime": "2026-12-28T23:10:00.000Z",
+      "identityId": "id-analytics-etl",
+      "identityArn": "arn:aws:iam::111122223333:role/analytics-etl-role",
+      "identityName": "analytics-etl-role",
+      "eventSource": "secretsmanager.amazonaws.com",
+      "eventName": "GetSecretValue",
+      "awsRegion": "eu-west-1",
+      "sourceIp": "185.220.101.12",
+      "userAgent": "curl/8.4.0",
+      "resources": [
+        "arn:aws:secretsmanager:ap-south-1:111122223333:secret:honey-archive-export-key"
+      ],
+      "outcome": "denied",
+      "sensitiveResource": true,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-mal-5.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": true
+    },
+    {
+      "eventId": "bm-mal-6",
+      "eventTime": "2026-12-28T04:12:00.000Z",
+      "identityId": "id-inventory-read",
+      "identityArn": "arn:aws:iam::111122223333:role/inventory-read-role",
+      "identityName": "inventory-read-role",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "awsRegion": "us-west-2",
+      "sourceIp": "198.51.100.144",
+      "userAgent": "aws-cli/2.15",
+      "resources": [
+        "arn:aws:s3:::customer-pii-vault/export.parquet"
+      ],
+      "outcome": "success",
+      "sensitiveResource": true,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-mal-6.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": true
+    },
+    {
+      "eventId": "bm-mal-7",
+      "eventTime": "2026-12-28T22:08:00.000Z",
+      "identityId": "id-backup-sync",
+      "identityArn": "arn:aws:iam::111122223333:role/backup-sync-agent",
+      "identityName": "backup-sync-agent",
+      "eventSource": "kms.amazonaws.com",
+      "eventName": "Decrypt",
+      "awsRegion": "us-east-1",
+      "sourceIp": "203.0.113.50",
+      "userAgent": "python-requests/2.31",
+      "resources": [
+        "arn:aws:kms:us-east-1:111122223333:key/finance-master"
+      ],
+      "outcome": "success",
+      "sensitiveResource": true,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-mal-7.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": true
+    },
+    {
+      "eventId": "bm-mal-8",
+      "eventTime": "2026-12-28T01:55:00.000Z",
+      "identityId": "id-billing-export",
+      "identityArn": "arn:aws:iam::111122223333:role/billing-export-role",
+      "identityName": "billing-export-role",
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "awsRegion": "eu-central-1",
+      "sourceIp": "198.51.100.201",
+      "userAgent": "aws-cli/2.15",
+      "resources": [
+        "arn:aws:iam::111122223333:user/honey-kms-recovery-agent"
+      ],
+      "outcome": "denied",
+      "sensitiveResource": true,
+      "evidenceRef": "s3://sentinel-x-evidence-sim/benchmark/bm-mal-8.json",
+      "origin": "synthetic_benchmark",
+      "expectedMalicious": true
+    }
+  ],
+  "settings": {
+    "zScoreThreshold": 2,
+    "correlationWindowMinutes": 60,
+    "offHoursRiskBonus": 18,
+    "highSeverityThreshold": 50,
+    "criticalSeverityThreshold": 75,
+    "decoyAutoEscalateMinScore": 72,
+    "autoRecommendContainment": true,
+    "dataSourceMode": "local_synthetic",
+    "bedrockEnabled": false,
+    "retentionDays": 30
+  },
+  "simulation": {
+    "activeScenarioId": "scn-payment-escalation",
+    "status": "completed",
+    "currentStepIndex": 5,
+    "totalSteps": 5,
+    "lastRunAt": "2026-12-29T17:58:42.552Z",
+    "lastScenarioName": "Payment Role Escalation & Decoy Access",
+    "completedStepTitles": [
+      "Normal approved storage read",
+      "Unusual cross-role assumption",
+      "Unexpected privilege escalation",
+      "Sensitive resource exfiltration probe",
+      "Synthetic honey identity interaction"
+    ]
+  },
+  "lastUpdatedAt": "2026-12-29T17:58:42.553Z"
+}

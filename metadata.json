@@ -1,0 +1,6 @@
+{
+  "name": "Sentinel X",
+  "description": "Identity-Aware Autonomous Cloud Threat Detection & Investigation platform for KAIROS 2027. Detect the Deviation. Reconstruct the Attack. Recommend the Response.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
