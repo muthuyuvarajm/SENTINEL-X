@@ -1,0 +1,622 @@
+{
+  "common": {
+    "all": "All",
+    "cancel": "Cancel",
+    "clear": "Clear",
+    "close": "Close",
+    "copied": "Copied",
+    "copyArn": "Copy ARN",
+    "copyJson": "JSON",
+    "copySha256": "SHA-256",
+    "exportCsv": "Export CSV",
+    "exportJson": "Export JSON",
+    "guide": "Guide",
+    "loading": "Loading…",
+    "reset": "Reset",
+    "resetFilters": "Reset filters",
+    "retry": "Retry",
+    "running": "Running…",
+    "simulatedOnly": "Simulated Only",
+    "startSimulation": "Start Simulation",
+    "stepEvent": "Step Event",
+    "runScenario": "Run Scenario",
+    "dismissNotification": "Dismiss notification",
+    "utc": "UTC",
+    "time": "Time",
+    "timeUtc": "Time (UTC)",
+    "status": "Status",
+    "severity": "Severity",
+    "risk": "Risk",
+    "action": "Action",
+    "actions": "Actions",
+    "identity": "Identity",
+    "incident": "Incident",
+    "events": "events",
+    "findings": "findings",
+    "roles": "roles",
+    "decoys": "decoys",
+    "region": "Region",
+    "sourceIp": "Source IP",
+    "origin": "Origin",
+    "operation": "Operation",
+    "timestamp": "Timestamp",
+    "team": "Team",
+    "type": "Type",
+    "sort": "Sort"
+  },
+  "language": {
+    "label": "Language",
+    "selectAria": "Select website language",
+    "menuAria": "Available languages",
+    "searchPlaceholder": "Search language…",
+    "noResults": "No matching languages found.",
+    "current": "Active",
+    "hint": "Preference saved locally in browser"
+  },
+  "nav": {
+    "brand": "Sentinel X",
+    "mainNavAria": "Main navigation",
+    "mobileNavAria": "Mobile navigation",
+    "openMenu": "Open navigation menu",
+    "closeMenu": "Close navigation menu",
+    "quickJump": "Quick jump…",
+    "howToUse": "How to Use",
+    "howToUseTitle": "How to use Sentinel X",
+    "resetLab": "Reset Lab",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "switchToLightFull": "Switch to Light Mode",
+    "switchToDarkFull": "Switch to Dark Mode",
+    "roleSocLead": "SOC Lead",
+    "roleAnalyst": "Analyst",
+    "roleLab": "Lab",
+    "groups": {
+      "Operations": "Operations",
+      "Detection": "Detection",
+      "Investigation": "Investigation",
+      "Platform": "Platform"
+    },
+    "pages": {
+      "overview": "Security Overview",
+      "identities": "Identity Intelligence",
+      "graph": "Attack Graph Explorer",
+      "investigation": "Incident Investigation",
+      "deception": "Deception Center",
+      "responses": "Response Center",
+      "settings": "System Settings"
+    },
+    "short": {
+      "overview": "Overview",
+      "identities": "Identities",
+      "graph": "Attack Graph",
+      "investigation": "Incidents",
+      "deception": "Deception",
+      "responses": "Responses",
+      "settings": "Settings"
+    }
+  },
+  "severity": {
+    "critical": "Critical",
+    "high": "High",
+    "moderate": "Moderate",
+    "low": "Low"
+  },
+  "category": {
+    "behavioral_anomaly": "Behavioral Anomaly",
+    "permission_drift": "Permission Drift",
+    "honey_interaction": "Honey Interaction",
+    "attack_path": "Attack Path"
+  },
+  "decoyType": {
+    "iam_role_canary": "IAM Role Canary",
+    "service_account_canary": "Service Account Canary",
+    "secret_alias_canary": "Secret Alias Canary"
+  },
+  "identityType": {
+    "iam_role": "IAM Role",
+    "lambda_role": "Lambda Role",
+    "service_user": "Service User",
+    "ci_runner": "CI Runner",
+    "ecs_task": "ECS Task"
+  },
+  "responseAction": {
+    "restrict_identity": "Restrict Identity",
+    "review_permissions": "Review Permissions",
+    "revoke_session": "Revoke Session",
+    "investigate_resource": "Investigate Resource"
+  },
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "rejected": "Rejected",
+    "open": "Open",
+    "investigating": "Investigating",
+    "contained": "Contained",
+    "resolved": "Resolved",
+    "armed": "Armed",
+    "triggered": "Triggered",
+    "active": "Active",
+    "restricted_sim": "Restricted (Sim)",
+    "completed": "Completed",
+    "idle": "Idle",
+    "running": "Running",
+    "allowed": "Allowed",
+    "denied": "Denied",
+    "observed": "Observed",
+    "inferred": "Inferred",
+    "high": "High",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "origin": {
+    "all": "All",
+    "simulated": "Simulated",
+    "simulatedAttack": "Simulated Attack",
+    "baseline": "Baseline",
+    "ingested": "Ingested"
+  },
+  "entityType": {
+    "identity": "Identity",
+    "api_operation": "API Operation",
+    "permission_change": "IAM Change",
+    "resource": "Resource",
+    "honey_identity": "Honey Decoy",
+    "finding": "Finding",
+    "incident": "Incident",
+    "event": "Event"
+  },
+  "resetDialog": {
+    "title": "Reset simulated lab database?",
+    "description": "This clears simulated attack events, correlated incidents, decoy interaction logs, and pending responses, restoring the clean baseline dataset.",
+    "confirm": "Reset Lab Data"
+  },
+  "commandPalette": {
+    "ariaLabel": "Quick jump search",
+    "placeholder": "Run action or jump to page, identity, or incident…",
+    "noResults": "No matching actions, pages, identities, or incidents.",
+    "footerHint": "Use ↑↓ arrows to navigate, Enter to run",
+    "groups": {
+      "quickActions": "Quick Actions",
+      "navigation": "Navigation",
+      "incidents": "Incidents",
+      "identities": "Identities"
+    },
+    "actions": {
+      "runSimulation": "Run attack simulation scenario",
+      "runSimulationMeta": "Simulate",
+      "stepSimulation": "Step next simulation event",
+      "stepSimulationMeta": "Incremental",
+      "switchToLight": "Switch to Light Slate theme",
+      "switchToDark": "Switch to Dark Obsidian theme",
+      "appearanceMeta": "Appearance",
+      "openGuide": "Open How to Use guide",
+      "helpMeta": "Help",
+      "resetLab": "Reset lab database",
+      "confirmMeta": "Confirm"
+    }
+  },
+  "howToUse": {
+    "title": "How to Use Sentinel X",
+    "subtitle": "Quick-start guide to detecting deviations, reconstructing attack paths, and reviewing simulated responses.",
+    "closeAria": "Close guide",
+    "shortcutsTitle": "Shortcuts & Tips",
+    "shortcutPalette": "Quick jump & actions",
+    "shortcutClose": "Close any modal",
+    "historyHint": "Browser Back/Forward and refreshes preserve your active page and selected entity via URL hashes.",
+    "safetyTitle": "Safe Simulation Mode",
+    "safetyDescription": "All telemetry, honey identities, and containment approvals run locally using synthetic data. No live AWS IAM roles or production resources are ever modified.",
+    "safetyResetPrefix": "Use",
+    "safetyResetSuffix": "anytime to return to the clean baseline dataset.",
+    "gotIt": "Got it",
+    "runDemo": "Run Demo Scenario",
+    "steps": {
+      "s1Title": "Generate a simulated cloud attack",
+      "s1Desc": "Click Start Simulation in the top bar—or pick a scenario on Security Overview and click Run Scenario or Step Event to watch each API call arrive.",
+      "s2Title": "Filter incidents & identities by severity",
+      "s2Desc": "Use the multi-select Severity filter bar (Critical, High, Moderate, Low) on Overview or Investigation to narrow both tables and sync your focus across pages.",
+      "s3Title": "Inspect Identity DNA & permission drift",
+      "s3Desc": "Click any role name to view its learned hourly UTC baseline, IAM permission diff (= / +), copy the ARN, or recalculate its baseline safely.",
+      "s4Title": "Trace the ShadowTrace attack graph",
+      "s4Desc": "Toggle Observed vs. Inferred relationships, search with Locate node, click any node to inspect metadata, and copy simulated S3 evidence SHA-256 hashes or JSON.",
+      "s5Title": "Investigate root cause & export evidence",
+      "s5Desc": "Click factor tags (B, P, A, D, C) to highlight risk contributions, expand timeline rows for full event details, and download the JSON dossier or event CSV.",
+      "s6Title": "Manage decoys & approve safe responses",
+      "s6Desc": "Review zero-privilege canary alerts in Deception Center, then open Response Center to approve or reject simulated containment with quick rationale notes."
+    }
+  },
+  "severityFilter": {
+    "ariaLabel": "Filter incidents and identities by risk severity",
+    "groupAria": "Risk severity levels",
+    "label": "Severity",
+    "showing": "Showing",
+    "incidentsWord": "incidents",
+    "identitiesWord": "identities",
+    "unitHint": "(inc/id)",
+    "tooltip": "{{severity}}: {{incidents}} incident(s), {{identities}} identity(s)"
+  },
+  "graphCanvas": {
+    "riskValue": "Risk {{score}}/100",
+    "emptyTitle": "No correlated attack graph yet",
+    "emptyDesc": "Run a simulation scenario to correlate events into a ShadowTrace attack graph."
+  },
+  "overview": {
+    "eyebrow": "Sentinel X · Simulated Lab Environment (Synthetic CloudTrail Telemetry)",
+    "headline": "Detect the Deviation. Reconstruct the Attack. Recommend the Response.",
+    "subheadline": "Unified Identity-to-Incident correlation across behavioral baselines, IAM permission drift, synthetic honey identities, and human-approved response workflows.",
+    "scenarioLabel": "Simulation scenario",
+    "scenarioMeta": "{{steps}} steps · Target:",
+    "kpi": {
+      "monitoredIdentities": "Monitored Identities",
+      "highRiskSub": "{{count}} high risk",
+      "activeIncidents": "Active Incidents",
+      "awaitingApprovalSub": "{{count}} awaiting approval",
+      "criticalFindings": "Critical Findings",
+      "totalFindingsSub": "{{count}} total findings",
+      "decoyInteractions": "Decoy Interactions",
+      "syntheticEventsSub": "{{count}} synthetic events"
+    },
+    "progress": {
+      "lastScenario": "Last scenario: {{name}}",
+      "summary": "Progress {{current}}/{{total}} steps · Status:",
+      "target": "Target: {{name}}",
+      "exploreGraph": "Explore Attack Graph"
+    },
+    "charts": {
+      "riskDistribution": "Identity Risk Distribution",
+      "rolesCount": "{{count}} roles",
+      "eventVolume": "Security Event Volume",
+      "eventVolumeSub": "Baseline vs suspicious detections (UTC)",
+      "normalSeries": "Baseline / Normal",
+      "suspiciousSeries": "Flagged Suspicious"
+    },
+    "incidents": {
+      "title": "Correlated Incidents",
+      "openInvestigation": "Open Investigation View",
+      "emptyTitle": "No active incidents",
+      "emptyDesc": "All monitored identities match their learned Identity DNA baselines.",
+      "filteredEmptyTitle": "No incidents match selected severities",
+      "filteredEmptyDesc": "Adjust or clear the risk severity filter above to view other incidents.",
+      "runSelected": "Run Selected Scenario",
+      "clearFilter": "Clear severity filter",
+      "investigate": "Investigate",
+      "inspectIdentityTitle": "Inspect Identity DNA for {{name}}",
+      "metaLine": "{{events}} events · {{findings}} findings ·"
+    },
+    "identities": {
+      "title": "Monitored Identities",
+      "shownCount": "{{shown}} of {{total}} roles shown",
+      "openIntelligence": "Open Identity Intelligence",
+      "emptyFiltered": "No identities match selected severities"
+    },
+    "signalMix": {
+      "title": "Findings by Signal",
+      "subtitle": "Distribution across Identity DNA, IAM drift, and honey decoys."
+    },
+    "benchmarks": {
+      "title": "Measured Detection Benchmarks",
+      "subtitle": "Live evaluation on {{count}} labeled synthetic events.",
+      "precisionRecall": "Precision / Recall",
+      "f1Score": "F1 Score",
+      "falsePositiveRate": "False Positive Rate",
+      "avgLatency": "Avg Latency",
+      "loading": "Benchmark metrics loading…"
+    },
+    "recentEvents": {
+      "title": "Recent Security Events",
+      "shownCount": "{{shown}} of {{total}} recent events shown",
+      "searchAria": "Filter recent events",
+      "searchPlaceholder": "Filter identity, action, IP…",
+      "empty": "No events match your active filter."
+    }
+  },
+  "identities": {
+    "title": "Identity Intelligence",
+    "subtitle": "Identity DNA behavioral fingerprints, versioned baselines, and IAM permission drift tracking.",
+    "searchAria": "Search identities",
+    "searchPlaceholder": "Search roles or teams…",
+    "filterAll": "All",
+    "filterElevated": "Elevated",
+    "filterBaseline": "Baseline",
+    "inventoryTitle": "Machine Identities",
+    "sortHighestRisk": "Highest risk",
+    "sortAZ": "A–Z",
+    "emptyFiltered": "No identities match the active filter.",
+    "loadingProfile": "Loading Identity DNA profile…",
+    "copyArnAria": "Copy identity ARN",
+    "investigateLinked": "Investigate linked incident ({{id}})",
+    "recalculate": "Recalculate Baseline",
+    "updating": "Updating…",
+    "approveDriftLabel": "Approve current drifted permissions into baseline",
+    "stats": {
+      "riskScore": "Risk Score",
+      "baselineVersion": "Baseline Version",
+      "meanDailyEvents": "Mean Daily Events",
+      "baselineSamples": "Baseline Samples"
+    },
+    "hourly": {
+      "title": "Learned Hourly Activity Pattern (UTC)",
+      "meta": "Peak: {{peak}}:00 UTC · Std dev: {{std}} · Regions: {{regions}}"
+    },
+    "permissions": {
+      "title": "Permissions vs Baseline",
+      "driftedCount": "{{count}} drifted permission(s)",
+      "matchesBaseline": "Matches baseline",
+      "approvedTitle": "Baseline v{{version}} Approved",
+      "currentTitle": "Current Observed",
+      "unbaselined": "unbaselined"
+    },
+    "history": {
+      "title": "Baseline Version History",
+      "versionCount": "{{count}} version(s)",
+      "active": "Active",
+      "samplesPerms": "{{samples}} samples · {{perms}} perms"
+    },
+    "findings": {
+      "title": "Identity Findings",
+      "recorded": "{{count}} recorded",
+      "empty": "No behavioral deviations, permission drift, or decoy hits recorded for this identity.",
+      "confidence": "Confidence: {{value}}"
+    },
+    "feedback": {
+      "approved": "Baseline updated to v{{version}} with current permissions approved.",
+      "preserved": "Baseline updated to v{{version}}; unapproved drift remains flagged."
+    },
+    "errors": {
+      "loadFailed": "Failed to load identity",
+      "recalcFailed": "Baseline recalculation failed."
+    }
+  },
+  "graph": {
+    "title": "Attack Graph Explorer",
+    "subtitle": "ShadowTrace correlates identities, API operations, permission changes, resources, and decoy triggers into chronological attack paths.",
+    "selectAria": "Select incident graph",
+    "noIncidents": "No correlated incidents",
+    "edgesAll": "All Edges",
+    "edgesObserved": "Observed",
+    "edgesInferred": "Inferred",
+    "legendObserved": "Observed fact",
+    "legendInferred": "Inferred sequence",
+    "searchAria": "Find node in graph",
+    "searchPlaceholder": "Locate node (e.g. honey, IAM)…",
+    "openFullInvestigation": "Open Full Investigation",
+    "matches": "Matches:",
+    "loading": "Reconstructing ShadowTrace attack graph…",
+    "inspector": {
+      "title": "Node & Evidence Inspector",
+      "subtitle": "Select any node to inspect attributes and simulated S3 evidence metadata.",
+      "clearAria": "Clear selected node",
+      "rootCause": "Root-Cause Hypothesis",
+      "topology": "Graph Topology",
+      "topologyValue": "{{nodes}} nodes · {{edges}} edges",
+      "attackStages": "Observed Attack Stages",
+      "noSelection": "No incident graph selected.",
+      "inspectDna": "Inspect Identity DNA",
+      "evidenceTitle": "Evidence Object (Simulated S3)"
+    },
+    "errors": {
+      "loadFailed": "Unable to load attack graph."
+    }
+  },
+  "investigation": {
+    "title": "Incident Investigation",
+    "subtitle": "Evidence-backed root-cause hypothesis, explainable risk formula breakdown, expandable timeline, and linked responses.",
+    "chooseAria": "Choose incident",
+    "noMatching": "No matching incidents",
+    "emptyTitle": "No incidents available to investigate",
+    "emptyDesc": "Run a simulation scenario from Security Overview or the top bar to generate a correlated incident dossier.",
+    "goToOverview": "Go to Security Overview",
+    "matchingIdentities": "Identities Matching Severity ({{count}})",
+    "viewAllIdentities": "View All Identities",
+    "noMatchingIdentities": "No monitored identities match the selected risk severity filter.",
+    "filteredEmptyTitle": "No incidents match selected severities",
+    "filteredEmptyDesc": "Adjust or clear the risk severity filter bar above to resume investigating incidents.",
+    "loading": "Loading investigation dossier…",
+    "gaugeAria": "Risk score {{score}} out of 100",
+    "explainableRisk": "Explainable Risk",
+    "decoyFloorActive": "Decoy floor active",
+    "primaryIdentity": "Primary Identity:",
+    "statusLabel": "Status:",
+    "attackSequence": "Correlated Attack Sequence",
+    "rootCause": "Root-Cause Hypothesis",
+    "recommendedNext": "Recommended Next Action",
+    "reviewLinkedResponses": "Review Linked Responses ({{count}})",
+    "riskCalcTitle": "Explainable Risk Calculation",
+    "confidenceLine": "Confidence: {{confidence}} · Source: deterministic correlation engine",
+    "limitationPrefix": "Limitation: {{text}}",
+    "timeline": {
+      "title": "Chronological Event Timeline",
+      "subtitle": "Click any event to inspect details",
+      "eventId": "Event ID",
+      "resources": "Resources",
+      "userAgent": "User Agent",
+      "fullTimestamp": "Timestamp (Full UTC)"
+    },
+    "graphTitle": "Correlated Attack Graph",
+    "openFullExplorer": "Open Full Explorer",
+    "evidenceTitle": "Evidence References (Simulated S3)",
+    "linkedResponsesTitle": "Linked Response Recommendations",
+    "noLinkedResponses": "No response recommendations linked yet.",
+    "errors": {
+      "loadFailed": "Unable to load incident."
+    }
+  },
+  "deception": {
+    "title": "Deception Center",
+    "subtitle": "Non-privileged synthetic honey identities designed strictly for controlled decoy monitoring. Real AWS credentials and IAM permissions are never granted.",
+    "summary": {
+      "totalDecoys": "Total Decoys",
+      "armedCanaries": "Armed Canaries",
+      "triggeredAlerts": "Triggered Alerts",
+      "realPrivileges": "Real Privileges Granted"
+    },
+    "form": {
+      "title": "Create Synthetic Honey Identity",
+      "subtitle": "All decoys are locked to zero real privileges (simulated canary ARNs only).",
+      "nameLabel": "Decoy Name",
+      "namePlaceholder": "e.g. prod-root-billing-canary",
+      "nameHint": "Automatically prefixed with",
+      "typeLabel": "Decoy Type",
+      "placementLabel": "Placement Context",
+      "placementPlaceholder": "e.g. Non-production role catalog",
+      "descLabel": "Monitoring Purpose",
+      "descPlaceholder": "Describe what suspicious interaction this decoy detects.",
+      "arnPreview": "Generated Synthetic ARN Preview",
+      "creating": "Creating…",
+      "submit": "Create Honey Identity"
+    },
+    "inventory": {
+      "title": "Synthetic Decoy Inventory",
+      "countMeta": "{{count}} decoys · 0 real permissions",
+      "decoyIdentifier": "Decoy Identifier",
+      "hits": "Hits",
+      "createdBy": "Created By",
+      "copyArnAria": "Copy ARN for {{name}}",
+      "copyArnTitle": "Copy synthetic ARN"
+    },
+    "events": {
+      "title": "High-Priority Decoy Interaction Events",
+      "countMeta": "{{count}} events",
+      "emptyTitle": "No decoy interactions recorded",
+      "emptyDesc": "Run a simulation scenario to trigger controlled interaction alerts against a synthetic canary.",
+      "decoy": "Decoy",
+      "actor": "Actor",
+      "openIncident": "Open Incident"
+    },
+    "validation": {
+      "nameMin": "Decoy name must be at least 3 characters (letters, numbers, hyphens, underscores).",
+      "placementMin": "Specify where the synthetic decoy identifier is placed.",
+      "descMin": "Provide a short description of what this canary monitors."
+    },
+    "feedback": {
+      "created": "Created synthetic decoy '{{name}}' with zero real permissions."
+    },
+    "errors": {
+      "createFailed": "Unable to create synthetic honey identity."
+    }
+  },
+  "responses": {
+    "title": "Response Center",
+    "subtitle": "Human-in-the-loop incident response approvals. Containment executes strictly in simulation mode — no live AWS IAM policies or production roles are ever modified automatically.",
+    "summary": {
+      "pendingReview": "Pending Review",
+      "approvedSimulated": "Approved (Simulated)",
+      "rejected": "Rejected"
+    },
+    "pending": {
+      "title": "Pending Human Approvals",
+      "awaitingCount": "{{filtered}} of {{total}} awaiting review",
+      "emptyTitle": "No pending containment approvals",
+      "emptyDesc": "When high-risk incidents are correlated, safe response recommendations will queue here for human authorization.",
+      "filteredEmpty": "No pending actions match the selected severity.",
+      "showAll": "Show all pending",
+      "inspectIncident": "Inspect correlated incident ({{id}})",
+      "noteAria": "Reviewer note for {{title}}",
+      "notePlaceholder": "Optional approval or rejection rationale…",
+      "reject": "Reject",
+      "approve": "Approve (Simulate)"
+    },
+    "quickRationales": {
+      "confirmed": "Confirmed suspicious activity",
+      "maintenance": "Planned maintenance / false positive",
+      "escalated": "Escalated to incident response lead"
+    },
+    "history": {
+      "title": "Response Audit History",
+      "decidedCount": "{{count}} decided",
+      "emptyAll": "No containment actions have been approved or rejected yet.",
+      "emptyFiltered": "No {{filter}} actions recorded.",
+      "reviewer": "Reviewer",
+      "outcome": "Simulated Outcome"
+    },
+    "feedback": {
+      "approved": "Simulated containment action approved and logged to the audit history.",
+      "rejected": "Recommendation rejected and recorded in audit history."
+    },
+    "errors": {
+      "decisionFailed": "Unable to record decision."
+    }
+  },
+  "settings": {
+    "title": "System Settings",
+    "subtitle": "Configure appearance, detection thresholds, review environment status, inspect logical DynamoDB table counts, and verify live benchmark results.",
+    "appearance": {
+      "title": "Interface Appearance",
+      "subtitle": "Switch between high-contrast Obsidian Dark and Slate Light across all dashboards and attack graphs.",
+      "dark": "Dark Obsidian",
+      "light": "Light Slate"
+    },
+    "thresholds": {
+      "title": "Detection Thresholds & Scoring",
+      "subtitle": "Changes apply immediately to new event evaluations and risk band metrics.",
+      "loading": "Loading thresholds…",
+      "zScore": "Z-Score Anomaly Threshold",
+      "window": "Correlation Window (min)",
+      "offHours": "Off-Hours Risk Bonus",
+      "decoyFloor": "Decoy Alert Floor Score",
+      "high": "High Severity Threshold",
+      "critical": "Critical Severity Threshold",
+      "autoRecommend": "Stage human-approved response recommendations automatically on High and Critical incidents",
+      "saving": "Saving…",
+      "save": "Save Thresholds",
+      "confirmReset": "Click Again to Confirm Reset",
+      "resetDb": "Reset Lab Database"
+    },
+    "runtime": {
+      "title": "Runtime & AWS Integration Readiness",
+      "copySpec": "Copy Spec",
+      "hideSpec": "Hide OpenAPI Spec",
+      "previewSpec": "Preview OpenAPI Spec",
+      "loadingSpec": "Loading OpenAPI specification…",
+      "specError": "Unable to load /api/v1/openapi.json.",
+      "modeLabel": "Active Runtime Mode",
+      "modeValue": "local_synthetic (no AWS creds needed)",
+      "authLabel": "Authentication Boundary",
+      "authCognito": "Amazon Cognito JWT",
+      "authLocal": "Local Bearer Session Emulator",
+      "aiLabel": "AI Explanations (Optional)",
+      "aiBedrock": "Amazon Bedrock Active",
+      "aiFallback": "Deterministic Engine Fallback",
+      "bucketLabel": "Evidence Bucket (Simulated S3)"
+    },
+    "tables": {
+      "title": "Logical DynamoDB Table Record Counts"
+    },
+    "evaluation": {
+      "title": "Measured Evaluation Metrics",
+      "sampleMeta": "{{total}} labeled samples ({{malicious}} malicious / {{benign}} benign)",
+      "precision": "Precision",
+      "recall": "Recall",
+      "f1Score": "F1 Score",
+      "falsePositiveRate": "False Positive Rate",
+      "correlationAccuracy": "Correlation Accuracy",
+      "avgLatency": "Avg Latency"
+    },
+    "feedback": {
+      "saved": "Detection thresholds saved and applied to live evaluation."
+    },
+    "errors": {
+      "loadFailed": "Unable to load platform settings.",
+      "thresholdOrder": "High severity threshold must be strictly lower than critical severity threshold.",
+      "saveFailed": "Failed to save settings."
+    }
+  },
+  "toasts": {
+    "stepIngested": "Ingested step: {{title}} ({{stage}}).",
+    "scenarioCompleted": "Scenario completed: {{name}}.",
+    "simulationFailed": "Simulation failed.",
+    "labReset": "Lab reset to clean baseline telemetry.",
+    "resetFailed": "Reset failed.",
+    "baselineUpdated": "Identity DNA baseline updated.",
+    "thresholdsSaved": "Detection thresholds saved.",
+    "eventsExported": "Exported {{count}} security events to CSV.",
+    "dossierExported": "Exported dossier for {{id}}.",
+    "auditExported": "Exported {{count}} audit record(s) to CSV.",
+    "decoyArnCopied": "Synthetic decoy ARN copied to clipboard.",
+    "languageChanged": "Language switched to {{language}}."
+  },
+  "errors": {
+    "apiUnreachable": "Unable to reach Sentinel X backend API."
+  }
+}

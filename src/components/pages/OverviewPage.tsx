@@ -25,17 +25,32 @@ import {
 import type {
   DashboardMetrics,
   EvaluationMetrics,
+  IdentityRecord,
   IncidentRecord,
+  SeverityLevel,
   SimulationState,
 } from '../../shared/types';
 import type { SimulationScenarioSummary } from '../../lib/api';
 import { downloadCsv } from '../../lib/download';
-import { formatShortTime, formatUtcTime, severityColorClass, severityHex, severityLabel } from '../../lib/format';
+import { useTranslation } from 'react-i18next';
+import {
+  categoryLabel,
+  formatShortTime,
+  formatUtcTime,
+  severityColorClass,
+  severityHex,
+  severityLabel,
+  statusLabel,
+} from '../../lib/format';
+import { countBySeverity, SeverityFilterBar } from '../SeverityFilterBar';
 import type { PageId, ThemeMode } from '../Layout';
 
 interface OverviewPageProps {
   metrics: DashboardMetrics;
   incidents: IncidentRecord[];
+  identities: IdentityRecord[];
+  selectedSeverities: SeverityLevel[];
+  onChangeSeverities: (next: SeverityLevel[]) => void;
   evaluation: EvaluationMetrics | null;
   scenarios: SimulationScenarioSummary[];
   simulationState: SimulationState | null;
@@ -52,6 +67,9 @@ interface OverviewPageProps {
 export function OverviewPage({
   metrics,
   incidents,
+  identities,
+  selectedSeverities,
+  onChangeSeverities,
   evaluation,
   scenarios,
   simulationState,
@@ -64,6 +82,7 @@ export function OverviewPage({
   onNavigate,
   onNotify,
 }: OverviewPageProps) {
+  const { t } = useTranslation();
   const [selectedScenarioId, setSelectedScenarioId] = useState(
     scenarios[0]?.id ?? 'scn-payment-escalation'
   );
@@ -94,56 +113,85 @@ export function OverviewPage({
     target: PageId;
   }> = [
     {
-      label: 'Monitored Identities',
+      label: t('overview.kpi.monitoredIdentities'),
       value: metrics.totalIdentities,
-      sub: `${metrics.highRiskIdentities} high risk`,
+      sub: t('overview.kpi.highRiskSub', { count: metrics.highRiskIdentities }),
       accent: 'text-[var(--sx-text)]',
       target: 'identities',
     },
     {
-      label: 'Active Incidents',
+      label: t('overview.kpi.activeIncidents'),
       value: metrics.activeIncidents,
-      sub: `${metrics.pendingResponses} awaiting approval`,
+      sub: t('overview.kpi.awaitingApprovalSub', { count: metrics.pendingResponses }),
       accent: metrics.activeIncidents > 0 ? 'text-[var(--sx-accent)]' : 'text-[var(--sx-text)]',
       target: 'investigation',
     },
     {
-      label: 'Critical Findings',
+      label: t('overview.kpi.criticalFindings'),
       value: metrics.criticalFindings,
-      sub: `${metrics.openFindings} total findings`,
+      sub: t('overview.kpi.totalFindingsSub', { count: metrics.openFindings }),
       accent: metrics.criticalFindings > 0 ? 'text-[#DC2626] dark:text-[#F87171]' : 'text-[var(--sx-text)]',
       target: 'identities',
     },
     {
-      label: 'Decoy Interactions',
+      label: t('overview.kpi.decoyInteractions'),
       value: metrics.honeyInteractions,
-      sub: `${metrics.totalEvents} synthetic events`,
+      sub: t('overview.kpi.syntheticEventsSub', { count: metrics.totalEvents }),
       accent: metrics.honeyInteractions > 0 ? 'text-[#B45309] dark:text-[#FBBF24]' : 'text-[var(--sx-text)]',
       target: 'deception',
     },
   ];
 
+  const incidentSeverityCounts = useMemo(() => countBySeverity(incidents), [incidents]);
+  const identitySeverityCounts = useMemo(() => countBySeverity(identities), [identities]);
+
+  const identitySeverityByName = useMemo(() => {
+    const map = new Map<string, SeverityLevel>();
+    for (const identity of identities) {
+      map.set(identity.name, identity.severity);
+    }
+    return map;
+  }, [identities]);
+
   const sortedIncidents = useMemo(() => {
-    const copy = [...incidents];
+    const filtered =
+      selectedSeverities.length === 0
+        ? incidents
+        : incidents.filter((inc) => selectedSeverities.includes(inc.severity));
+    const copy = [...filtered];
     copy.sort((a, b) =>
       riskSort === 'desc' ? b.riskScore - a.riskScore : a.riskScore - b.riskScore
     );
     return copy;
-  }, [incidents, riskSort]);
+  }, [incidents, selectedSeverities, riskSort]);
+
+  const filteredIdentities = useMemo(() => {
+    const filtered =
+      selectedSeverities.length === 0
+        ? identities
+        : identities.filter((id) => selectedSeverities.includes(id.severity));
+    return [...filtered].sort((a, b) =>
+      riskSort === 'desc' ? b.riskScore - a.riskScore : a.riskScore - b.riskScore
+    );
+  }, [identities, selectedSeverities, riskSort]);
 
   const filteredEvents = useMemo(() => {
     const q = eventQuery.trim().toLowerCase();
     return metrics.recentEvents.filter((ev) => {
       const matchesOrigin = originFilter === 'all' || ev.origin === originFilter;
+      const matchesSeverity =
+        selectedSeverities.length === 0 ||
+        (identitySeverityByName.get(ev.identityName) !== undefined &&
+          selectedSeverities.includes(identitySeverityByName.get(ev.identityName)!));
       const matchesQuery =
         !q ||
         ev.identityName.toLowerCase().includes(q) ||
         ev.eventName.toLowerCase().includes(q) ||
         ev.awsRegion.toLowerCase().includes(q) ||
         ev.sourceIp.toLowerCase().includes(q);
-      return matchesOrigin && matchesQuery;
+      return matchesOrigin && matchesSeverity && matchesQuery;
     });
-  }, [metrics.recentEvents, eventQuery, originFilter]);
+  }, [metrics.recentEvents, eventQuery, originFilter, selectedSeverities, identitySeverityByName]);
 
   const handleExportEventsCsv = () => {
     downloadCsv(
@@ -161,7 +209,7 @@ export function OverviewPage({
         ev.origin,
       ])
     );
-    onNotify(`Exported ${filteredEvents.length} security events to CSV.`, 'success');
+    onNotify(t('toasts.eventsExported', { count: filteredEvents.length }), 'success');
   };
 
   const maxCategoryCount = Math.max(
@@ -180,20 +228,20 @@ export function OverviewPage({
       <section className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 pb-6 border-b border-[var(--sx-border)]">
         <div className="space-y-1.5 max-w-2xl">
           <p className="text-xs font-medium text-[var(--sx-accent)]">
-            Sentinel X · Simulated Lab Environment (Synthetic CloudTrail Telemetry)
+            {t('overview.eyebrow')}
           </p>
           <h1 className="text-2xl lg:text-[28px] leading-tight font-bold tracking-tight text-[var(--sx-text)]">
-            Detect the Deviation. Reconstruct the Attack. Recommend the Response.
+            {t('overview.headline')}
           </h1>
           <p className="text-sm text-[var(--sx-text-secondary)] leading-relaxed">
-            Unified Identity-to-Incident correlation across behavioral baselines, IAM permission drift, synthetic honey identities, and human-approved response workflows.
+            {t('overview.subheadline')}
           </p>
         </div>
 
         <div className="flex flex-col items-stretch sm:items-end gap-2 shrink-0">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
             <label className="sr-only" htmlFor="scenario-selector">
-              Simulation scenario
+              {t('overview.scenarioLabel')}
             </label>
             <select
               id="scenario-selector"
@@ -214,7 +262,7 @@ export function OverviewPage({
               className="sx-btn-secondary inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs disabled:opacity-50 whitespace-nowrap shrink-0 min-h-[38px]"
             >
               <StepForward className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Step Event</span>
+              <span>{t('common.stepEvent')}</span>
             </button>
             <button
               type="button"
@@ -223,7 +271,7 @@ export function OverviewPage({
               className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[#2563EB] text-white text-xs font-semibold hover:bg-[#1D4ED8] transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 min-h-[38px]"
             >
               <Play className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{isSimulating ? 'Running…' : 'Run Scenario'}</span>
+              <span>{isSimulating ? t('common.running') : t('common.runScenario')}</span>
             </button>
             <button
               type="button"
@@ -232,12 +280,12 @@ export function OverviewPage({
               className="sx-btn-secondary inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs disabled:opacity-50 whitespace-nowrap shrink-0 min-h-[38px] sm:hidden"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset</span>
+              <span>{t('common.reset')}</span>
             </button>
           </div>
           {selectedScenario && (
             <p className="text-[11px] text-[var(--sx-text-muted)] text-left sm:text-right max-w-md truncate" title={selectedScenario.description}>
-              {selectedScenario.stepCount} steps · Target:{' '}
+              {t('overview.scenarioMeta', { steps: selectedScenario.stepCount })}{' '}
               <span className="font-mono text-[var(--sx-text-secondary)]">
                 {selectedScenario.targetIdentityName}
               </span>
@@ -278,12 +326,17 @@ export function OverviewPage({
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-2">
             <div className="min-w-0">
               <p className="text-[var(--sx-text)] font-medium truncate">
-                Last scenario: {simulationState.lastScenarioName}
+                {t('overview.progress.lastScenario', { name: simulationState.lastScenarioName })}
               </p>
               <p className="text-[var(--sx-text-muted)] mt-0.5 tabular-nums">
-                Progress {simulationState.currentStepIndex}/{simulationState.totalSteps} steps ·{' '}
-                Status: <span className="capitalize text-[var(--sx-text-secondary)]">{simulationState.status}</span>
-                {selectedScenario ? ` · Target: ${selectedScenario.targetIdentityName}` : ''}
+                {t('overview.progress.summary', {
+                  current: simulationState.currentStepIndex,
+                  total: simulationState.totalSteps,
+                })}{' '}
+                <span className="capitalize text-[var(--sx-text-secondary)]">
+                  {statusLabel(simulationState.status, t)}
+                </span>
+                {selectedScenario ? ` · ${t('overview.progress.target', { name: selectedScenario.targetIdentityName })}` : ''}
               </p>
             </div>
             <button
@@ -291,7 +344,7 @@ export function OverviewPage({
               onClick={() => onNavigate('graph')}
               className="inline-flex items-center gap-1 text-[var(--sx-accent)] hover:opacity-80 font-medium whitespace-nowrap shrink-0 transition-opacity"
             >
-              <span>Explore Attack Graph</span>
+              <span>{t('overview.progress.exploreGraph')}</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           </div>
@@ -308,20 +361,26 @@ export function OverviewPage({
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <div className="lg:col-span-5 sx-panel p-5 flex flex-col">
           <div className="flex items-baseline justify-between gap-2 mb-4">
-            <h2 className="text-sm font-semibold text-[var(--sx-text)]">Identity Risk Distribution</h2>
+            <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('overview.charts.riskDistribution')}</h2>
             <span className="text-xs text-[var(--sx-text-muted)] tabular-nums">
-              {metrics.totalIdentities} roles
+              {t('overview.charts.rolesCount', { count: metrics.totalIdentities })}
             </span>
           </div>
           <div className="h-[232px] w-full">
             <ResponsiveContainer width="100%" height={232}>
               <BarChart
-                data={metrics.riskDistribution}
+                data={metrics.riskDistribution.map((d) => {
+                  const match = d.band.match(/^(low|moderate|high|critical)\s*(\(.*\))?$/i);
+                  const localizedBand = match
+                    ? `${severityLabel(match[1].toLowerCase() as SeverityLevel, t)}${match[2] ? ` ${match[2]}` : ''}`
+                    : d.band;
+                  return { ...d, localizedBand };
+                })}
                 margin={{ top: 8, right: 8, left: -20, bottom: 4 }}
               >
                 <CartesianGrid stroke={gridStroke} vertical={false} />
                 <XAxis
-                  dataKey="band"
+                  dataKey="localizedBand"
                   tick={{ fill: tickFill, fontSize: 11 }}
                   axisLine={false}
                   tickLine={false}
@@ -336,7 +395,7 @@ export function OverviewPage({
                   cursor={{ fill: isDark ? 'rgba(148,163,184,0.06)' : 'rgba(15,23,42,0.04)' }}
                   contentStyle={tooltipStyle}
                 />
-                <Bar dataKey="count" radius={[4, 4, 0, 0]} maxBarSize={44}>
+                <Bar dataKey="count" name={t('common.roles')} radius={[4, 4, 0, 0]} maxBarSize={44}>
                   {metrics.riskDistribution.map((entry) => (
                     <Cell key={entry.band} fill={entry.color} />
                   ))}
@@ -348,9 +407,9 @@ export function OverviewPage({
 
         <div className="lg:col-span-7 sx-panel p-5 flex flex-col">
           <div className="flex items-baseline justify-between gap-2 mb-4">
-            <h2 className="text-sm font-semibold text-[var(--sx-text)]">Security Event Volume</h2>
+            <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('overview.charts.eventVolume')}</h2>
             <span className="text-xs text-[var(--sx-text-muted)]">
-              Baseline vs suspicious detections (UTC)
+              {t('overview.charts.eventVolumeSub')}
             </span>
           </div>
           <div className="h-[232px] w-full">
@@ -387,7 +446,7 @@ export function OverviewPage({
                 <Area
                   type="monotone"
                   dataKey="normal"
-                  name="Baseline / Normal"
+                  name={t('overview.charts.normalSeries')}
                   stroke="#3B82F6"
                   fill="url(#sxNormalGrad)"
                   strokeWidth={2}
@@ -395,7 +454,7 @@ export function OverviewPage({
                 <Area
                   type="monotone"
                   dataKey="suspicious"
-                  name="Flagged Suspicious"
+                  name={t('overview.charts.suspiciousSeries')}
                   stroke="#EF4444"
                   fill="url(#sxSuspiciousGrad)"
                   strokeWidth={2}
@@ -406,51 +465,80 @@ export function OverviewPage({
         </div>
       </section>
 
+      {/* Multi-Select Risk Severity Filter Bar */}
+      <SeverityFilterBar
+        selected={selectedSeverities}
+        onChange={onChangeSeverities}
+        incidentCounts={incidentSeverityCounts}
+        identityCounts={identitySeverityCounts}
+        filteredIncidentsCount={sortedIncidents.length}
+        filteredIdentitiesCount={filteredIdentities.length}
+        totalIncidentsCount={incidents.length}
+        totalIdentitiesCount={identities.length}
+      />
+
       {/* Active Incidents + Signal Mix & Benchmarks */}
       <section className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        <div className="xl:col-span-8 sx-panel overflow-hidden">
+        <div className="xl:col-span-8 space-y-6">
+          <div className="sx-panel overflow-hidden">
           <div className="px-5 py-4 border-b border-[var(--sx-border)] flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-[var(--sx-text)]">Correlated Incidents</h2>
+            <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('overview.incidents.title')}</h2>
             <button
               type="button"
               onClick={() => onNavigate('investigation')}
               className="text-xs text-[var(--sx-accent)] hover:opacity-80 font-medium whitespace-nowrap transition-opacity"
             >
-              Open Investigation View
+              {t('overview.incidents.openInvestigation')}
             </button>
           </div>
           {sortedIncidents.length === 0 ? (
             <div className="p-8 text-center space-y-3">
               <div>
-                <p className="text-sm text-[var(--sx-text)] font-medium">No active incidents</p>
+                <p className="text-sm text-[var(--sx-text)] font-medium">
+                  {incidents.length === 0
+                    ? t('overview.incidents.emptyTitle')
+                    : t('overview.incidents.filteredEmptyTitle')}
+                </p>
                 <p className="text-xs text-[var(--sx-text-muted)] mt-1">
-                  All monitored identities match their learned Identity DNA baselines.
+                  {incidents.length === 0
+                    ? t('overview.incidents.emptyDesc')
+                    : t('overview.incidents.filteredEmptyDesc')}
                 </p>
               </div>
-              <button
-                type="button"
-                disabled={isSimulating}
-                onClick={() => onRunScenario(selectedScenarioId, 'full')}
-                className="sx-btn-secondary px-4 py-2 text-xs"
-              >
-                Run Selected Scenario
-              </button>
+              {incidents.length === 0 ? (
+                <button
+                  type="button"
+                  disabled={isSimulating}
+                  onClick={() => onRunScenario(selectedScenarioId, 'full')}
+                  className="sx-btn-secondary px-4 py-2 text-xs"
+                >
+                  {t('overview.incidents.runSelected')}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => onChangeSeverities([])}
+                  className="sx-btn-secondary px-4 py-2 text-xs"
+                >
+                  {t('overview.incidents.clearFilter')}
+                </button>
+              )}
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-[var(--sx-border)] text-[var(--sx-text-muted)]">
-                    <th className="py-2.5 px-5 font-medium">Incident</th>
-                    <th className="py-2.5 px-4 font-medium">Identity</th>
-                    <th className="py-2.5 px-4 font-medium">Severity</th>
+                    <th className="py-2.5 px-5 font-medium">{t('common.incident')}</th>
+                    <th className="py-2.5 px-4 font-medium">{t('common.identity')}</th>
+                    <th className="py-2.5 px-4 font-medium">{t('common.severity')}</th>
                     <th className="py-2.5 px-4 font-medium text-right">
                       <button
                         type="button"
                         onClick={() => setRiskSort((prev) => (prev === 'desc' ? 'asc' : 'desc'))}
                         className="inline-flex items-center gap-1 hover:text-[var(--sx-text)] transition-colors"
                       >
-                        <span>Risk</span>
+                        <span>{t('common.risk')}</span>
                         {riskSort === 'desc' ? (
                           <ArrowDown className="w-3 h-3" aria-hidden="true" />
                         ) : (
@@ -458,7 +546,7 @@ export function OverviewPage({
                         )}
                       </button>
                     </th>
-                    <th className="py-2.5 px-5 font-medium text-right">Action</th>
+                    <th className="py-2.5 px-5 font-medium text-right">{t('common.action')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--sx-border)]">
@@ -467,8 +555,11 @@ export function OverviewPage({
                       <td className="py-3 px-5">
                         <p className="font-medium text-[var(--sx-text)]">{inc.title}</p>
                         <p className="text-[var(--sx-text-muted)] mt-0.5 tabular-nums">
-                          {inc.eventIds.length} events · {inc.findingIds.length} findings ·{' '}
-                          <span className="capitalize">{inc.status}</span>
+                          {t('overview.incidents.metaLine', {
+                            events: inc.eventIds.length,
+                            findings: inc.findingIds.length,
+                          })}{' '}
+                          <span className="capitalize">{statusLabel(inc.status, t)}</span>
                         </p>
                       </td>
                       <td className="py-3 px-4 font-mono whitespace-nowrap">
@@ -476,13 +567,13 @@ export function OverviewPage({
                           type="button"
                           onClick={() => onInspectIdentityByName(inc.primaryIdentityName)}
                           className="text-[var(--sx-text-secondary)] hover:text-[var(--sx-accent)] hover:underline transition-colors"
-                          title={`Inspect Identity DNA for ${inc.primaryIdentityName}`}
+                          title={t('overview.incidents.inspectIdentityTitle', { name: inc.primaryIdentityName })}
                         >
                           {inc.primaryIdentityName}
                         </button>
                       </td>
                       <td className={`py-3 px-4 font-medium whitespace-nowrap ${severityColorClass(inc.severity)}`}>
-                        {severityLabel(inc.severity)}
+                        {severityLabel(inc.severity, t)}
                       </td>
                       <td className="py-3 px-4 text-right whitespace-nowrap">
                         <div className="inline-flex flex-col items-end gap-1">
@@ -506,7 +597,7 @@ export function OverviewPage({
                           onClick={() => onInspectIncident(inc.id)}
                           className="text-[var(--sx-accent)] hover:opacity-80 font-medium whitespace-nowrap transition-opacity"
                         >
-                          Investigate
+                          {t('overview.incidents.investigate')}
                         </button>
                       </td>
                     </tr>
@@ -515,14 +606,90 @@ export function OverviewPage({
               </table>
             </div>
           )}
+          </div>
+
+          {/* Monitored Identities filtered by risk severity */}
+          <div className="sx-panel overflow-hidden">
+            <div className="px-5 py-4 border-b border-[var(--sx-border)] flex items-center justify-between gap-2">
+              <div>
+                <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('overview.identities.title')}</h2>
+                <p className="text-xs text-[var(--sx-text-muted)] mt-0.5 tabular-nums">
+                  {t('overview.identities.shownCount', {
+                    shown: filteredIdentities.length,
+                    total: identities.length,
+                  })}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('identities')}
+                className="text-xs text-[var(--sx-accent)] hover:opacity-80 font-medium whitespace-nowrap transition-opacity"
+              >
+                {t('overview.identities.openIntelligence')}
+              </button>
+            </div>
+            {filteredIdentities.length === 0 ? (
+              <div className="p-8 text-center space-y-2">
+                <p className="text-sm text-[var(--sx-text)] font-medium">
+                  {t('overview.identities.emptyFiltered')}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => onChangeSeverities([])}
+                  className="text-xs text-[var(--sx-accent)] hover:underline font-medium"
+                >
+                  {t('overview.incidents.clearFilter')}
+                </button>
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[var(--sx-border)] text-[var(--sx-text-muted)]">
+                      <th className="py-2.5 px-5 font-medium">{t('common.identity')}</th>
+                      <th className="py-2.5 px-4 font-medium">{t('common.team')}</th>
+                      <th className="py-2.5 px-4 font-medium">{t('common.severity')}</th>
+                      <th className="py-2.5 px-5 font-medium text-right">{t('common.risk')}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--sx-border)]">
+                    {filteredIdentities.slice(0, 8).map((identity) => (
+                      <tr key={identity.id} className="sx-table-row">
+                        <td className="py-2.5 px-5 font-mono whitespace-nowrap">
+                          <button
+                            type="button"
+                            onClick={() => onInspectIdentityByName(identity.name)}
+                            className="text-[var(--sx-text)] hover:text-[var(--sx-accent)] hover:underline transition-colors"
+                          >
+                            {identity.name}
+                          </button>
+                        </td>
+                        <td className="py-2.5 px-4 text-[var(--sx-text-secondary)] whitespace-nowrap">
+                          {identity.ownerTeam}
+                        </td>
+                        <td className={`py-2.5 px-4 font-medium whitespace-nowrap ${severityColorClass(identity.severity)}`}>
+                          {severityLabel(identity.severity, t)}
+                        </td>
+                        <td className="py-2.5 px-5 text-right whitespace-nowrap">
+                          <span className="font-mono tabular-nums text-[var(--sx-text)] font-medium">
+                            {identity.riskScore}/100
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="xl:col-span-4 space-y-6">
           <div className="sx-panel p-5 space-y-4">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--sx-text)]">Findings by Signal</h2>
+              <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('overview.signalMix.title')}</h2>
               <p className="text-xs text-[var(--sx-text-muted)] mt-0.5">
-                Distribution across Identity DNA, IAM drift, and honey decoys.
+                {t('overview.signalMix.subtitle')}
               </p>
             </div>
             <div className="space-y-3 text-xs">
@@ -539,7 +706,7 @@ export function OverviewPage({
                 return (
                   <div key={item.category} className="space-y-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[var(--sx-text-secondary)]">{item.category}</span>
+                      <span className="text-[var(--sx-text-secondary)]">{categoryLabel(item.category, t)}</span>
                       <span className="font-mono tabular-nums text-[var(--sx-text)] font-medium">
                         {item.count}
                       </span>
@@ -558,40 +725,40 @@ export function OverviewPage({
 
           <div className="sx-panel p-5 space-y-3.5">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--sx-text)]">Measured Detection Benchmarks</h2>
+              <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('overview.benchmarks.title')}</h2>
               <p className="text-xs text-[var(--sx-text-muted)] mt-0.5">
-                Live evaluation on {evaluation?.datasetSize ?? 18} labeled synthetic events.
+                {t('overview.benchmarks.subtitle', { count: evaluation?.datasetSize ?? 18 })}
               </p>
             </div>
             {evaluation ? (
               <dl className="divide-y divide-[var(--sx-border)] text-xs">
                 <div className="py-2 flex items-center justify-between">
-                  <dt className="text-[var(--sx-text-muted)]">Precision / Recall</dt>
+                  <dt className="text-[var(--sx-text-muted)]">{t('overview.benchmarks.precisionRecall')}</dt>
                   <dd className="font-mono tabular-nums text-[var(--sx-text)] font-medium">
                     {evaluation.precision}% / {evaluation.recall}%
                   </dd>
                 </div>
                 <div className="py-2 flex items-center justify-between">
-                  <dt className="text-[var(--sx-text-muted)]">F1 Score</dt>
+                  <dt className="text-[var(--sx-text-muted)]">{t('overview.benchmarks.f1Score')}</dt>
                   <dd className="font-mono tabular-nums text-[var(--sx-accent)] font-medium">
                     {evaluation.f1Score}%
                   </dd>
                 </div>
                 <div className="py-2 flex items-center justify-between">
-                  <dt className="text-[var(--sx-text-muted)]">False Positive Rate</dt>
+                  <dt className="text-[var(--sx-text-muted)]">{t('overview.benchmarks.falsePositiveRate')}</dt>
                   <dd className="font-mono tabular-nums text-[var(--sx-text)] font-medium">
                     {evaluation.falsePositiveRate}%
                   </dd>
                 </div>
                 <div className="py-2 flex items-center justify-between">
-                  <dt className="text-[var(--sx-text-muted)]">Avg Latency</dt>
+                  <dt className="text-[var(--sx-text-muted)]">{t('overview.benchmarks.avgLatency')}</dt>
                   <dd className="font-mono tabular-nums text-[var(--sx-text)] font-medium">
                     {evaluation.avgDetectionLatencyMs} ms
                   </dd>
                 </div>
               </dl>
             ) : (
-              <p className="text-xs text-[var(--sx-text-muted)]">Benchmark metrics loading…</p>
+              <p className="text-xs text-[var(--sx-text-muted)]">{t('overview.benchmarks.loading')}</p>
             )}
             <p className="text-[11px] text-[var(--sx-text-muted)] tabular-nums pt-1">
               TP {evaluation?.truePositives ?? 0} · TN {evaluation?.trueNegatives ?? 0} · FP {evaluation?.falsePositives ?? 0} · FN {evaluation?.falseNegatives ?? 0}
@@ -604,9 +771,12 @@ export function OverviewPage({
       <section className="sx-panel overflow-hidden">
         <div className="px-5 py-4 border-b border-[var(--sx-border)] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-[var(--sx-text)]">Recent Security Events</h2>
+            <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('overview.recentEvents.title')}</h2>
             <p className="text-xs text-[var(--sx-text-muted)] mt-0.5 tabular-nums">
-              {filteredEvents.length} of {metrics.recentEvents.length} recent events shown
+              {t('overview.recentEvents.shownCount', {
+                shown: filteredEvents.length,
+                total: metrics.recentEvents.length,
+              })}
             </p>
           </div>
           <div className="flex flex-wrap sm:flex-nowrap items-stretch sm:items-center gap-2.5">
@@ -616,23 +786,23 @@ export function OverviewPage({
                 aria-hidden="true"
               />
               <label htmlFor="overview-event-search" className="sr-only">
-                Filter recent events
+                {t('overview.recentEvents.searchAria')}
               </label>
               <input
                 id="overview-event-search"
                 type="search"
                 value={eventQuery}
                 onChange={(e) => setEventQuery(e.target.value)}
-                placeholder="Filter identity, action, IP…"
+                placeholder={t('overview.recentEvents.searchPlaceholder')}
                 className="sx-input pl-8 pr-3 py-1.5 text-xs w-full sm:w-52 min-h-[36px]"
               />
             </div>
             <div className="sx-segmented flex items-center gap-1">
               {([
-                ['all', 'All'],
-                ['synthetic_simulation', 'Simulated'],
-                ['synthetic_baseline', 'Baseline'],
-                ['synthetic_ingest', 'Ingested'],
+                ['all', t('origin.all')],
+                ['synthetic_simulation', t('origin.simulated')],
+                ['synthetic_baseline', t('origin.baseline')],
+                ['synthetic_ingest', t('origin.ingested')],
               ] as const).map(([value, label]) => (
                 <button
                   key={value}
@@ -655,22 +825,23 @@ export function OverviewPage({
               className="sx-btn-secondary inline-flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs disabled:opacity-50 whitespace-nowrap min-h-[36px]"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Export CSV</span>
+              <span>{t('common.exportCsv')}</span>
             </button>
           </div>
         </div>
         {filteredEvents.length === 0 ? (
           <div className="p-8 text-center space-y-2">
-            <p className="text-xs text-[var(--sx-text-secondary)]">No events match your active filter.</p>
+            <p className="text-xs text-[var(--sx-text-secondary)]">{t('overview.recentEvents.empty')}</p>
             <button
               type="button"
               onClick={() => {
                 setEventQuery('');
                 setOriginFilter('all');
+                onChangeSeverities([]);
               }}
               className="text-xs text-[var(--sx-accent)] hover:underline font-medium"
             >
-              Reset filters
+              {t('common.resetFilters')}
             </button>
           </div>
         ) : (
@@ -678,12 +849,12 @@ export function OverviewPage({
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--sx-border)] text-[var(--sx-text-muted)]">
-                  <th className="py-2.5 px-5 font-medium">Time</th>
-                  <th className="py-2.5 px-4 font-medium">Identity</th>
-                  <th className="py-2.5 px-4 font-medium">Operation</th>
-                  <th className="py-2.5 px-4 font-medium">Region</th>
-                  <th className="py-2.5 px-4 font-medium">Source IP</th>
-                  <th className="py-2.5 px-5 font-medium">Origin</th>
+                  <th className="py-2.5 px-5 font-medium">{t('common.time')}</th>
+                  <th className="py-2.5 px-4 font-medium">{t('common.identity')}</th>
+                  <th className="py-2.5 px-4 font-medium">{t('common.operation')}</th>
+                  <th className="py-2.5 px-4 font-medium">{t('common.region')}</th>
+                  <th className="py-2.5 px-4 font-medium">{t('common.sourceIp')}</th>
+                  <th className="py-2.5 px-5 font-medium">{t('common.origin')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--sx-border)]">
@@ -718,10 +889,10 @@ export function OverviewPage({
                       }`}
                     >
                       {ev.origin === 'synthetic_simulation'
-                        ? 'Simulated Attack'
+                        ? t('origin.simulatedAttack')
                         : ev.origin === 'synthetic_baseline'
-                          ? 'Baseline'
-                          : 'Ingested'}
+                          ? t('origin.baseline')
+                          : t('origin.ingested')}
                     </td>
                   </tr>
                 ))}

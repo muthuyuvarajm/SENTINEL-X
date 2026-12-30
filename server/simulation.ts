@@ -1,5 +1,7 @@
-import type { SimulationScenario } from '../src/shared/types';
-import { ACCOUNT_ID } from './seed';
+import type { SimulationScenario } from '../src/shared/types.ts';
+import { ACCOUNT_ID } from './seed.ts';
+
+const TODAY_COMPACT = new Date().toISOString().slice(0, 10).replace(/-/g, '');
 
 export const SIMULATION_SCENARIOS: SimulationScenario[] = [
   {
@@ -30,7 +32,7 @@ export const SIMULATION_SCENARIOS: SimulationScenario[] = [
           awsRegion: 'ap-south-1',
           sourceIp: '10.12.4.18',
           userAgent: 'aws-sdk-js/3.620 payment-svc',
-          resources: ['arn:aws:s3:::payments-settlement-ledger/daily-20261229.json'],
+          resources: [`arn:aws:s3:::payments-settlement-ledger/daily-${TODAY_COMPACT}.json`],
           outcome: 'success',
           origin: 'synthetic_simulation',
           scenarioId: 'scn-payment-escalation',

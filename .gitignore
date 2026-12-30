@@ -1,8 +1,25 @@
+# Dependencies
 node_modules/
+
+# Build outputs
 build/
 dist/
 coverage/
-.DS_Store
-*.log
-.env*
+
+# Environment & secrets
+.env
+.env.*
 !.env.example
+*.pem
+*.key
+
+# Local runtime state & verification artifacts
+data/sentinelx-state.json
+.playwright-cli/
+.verify/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

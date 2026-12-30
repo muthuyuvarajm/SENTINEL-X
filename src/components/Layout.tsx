@@ -15,7 +15,11 @@ import {
   Search,
   Sun,
   Moon,
+  HelpCircle,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { LanguageSelector } from './LanguageSelector';
+import type { LanguageOption } from '../i18n/languages';
 
 export type PageId =
   | 'overview'
@@ -54,7 +58,9 @@ interface LayoutProps {
   onConfirmReset: () => void;
   onToggleTheme: () => void;
   onOpenCommandPalette: () => void;
+  onOpenGuide: () => void;
   onQuickSimulate: () => void;
+  onLanguageChanged?: (lang: LanguageOption) => void;
   children: ReactNode;
 }
 
@@ -94,9 +100,12 @@ export function Layout({
   onConfirmReset,
   onToggleTheme,
   onOpenCommandPalette,
+  onOpenGuide,
   onQuickSimulate,
+  onLanguageChanged,
   children,
 }: LayoutProps) {
+  const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
 
@@ -110,11 +119,11 @@ export function Layout({
   }, [resetConfirmOpen, onCancelReset]);
 
   const navItems: NavItem[] = [
-    { id: 'overview', label: 'Security Overview', shortLabel: 'Overview', group: 'Operations', icon: Activity },
+    { id: 'overview', label: t('nav.pages.overview'), shortLabel: t('nav.short.overview'), group: 'Operations', icon: Activity },
     {
       id: 'responses',
-      label: 'Response Center',
-      shortLabel: 'Responses',
+      label: t('nav.pages.responses'),
+      shortLabel: t('nav.short.responses'),
       group: 'Operations',
       icon: ShieldCheck,
       badgeCount: pendingResponseCount || undefined,
@@ -122,15 +131,15 @@ export function Layout({
     },
     {
       id: 'identities',
-      label: 'Identity Intelligence',
-      shortLabel: 'Identities',
+      label: t('nav.pages.identities'),
+      shortLabel: t('nav.short.identities'),
       group: 'Detection',
       icon: Fingerprint,
     },
     {
       id: 'deception',
-      label: 'Deception Center',
-      shortLabel: 'Deception',
+      label: t('nav.pages.deception'),
+      shortLabel: t('nav.short.deception'),
       group: 'Detection',
       icon: ShieldAlert,
       badgeCount: honeyAlertCount || undefined,
@@ -138,21 +147,21 @@ export function Layout({
     },
     {
       id: 'graph',
-      label: 'Attack Graph Explorer',
-      shortLabel: 'Attack Graph',
+      label: t('nav.pages.graph'),
+      shortLabel: t('nav.short.graph'),
       group: 'Investigation',
       icon: GitBranch,
     },
     {
       id: 'investigation',
-      label: 'Incident Investigation',
-      shortLabel: 'Incidents',
+      label: t('nav.pages.investigation'),
+      shortLabel: t('nav.short.investigation'),
       group: 'Investigation',
       icon: FileSearch,
       badgeCount: activeIncidentCount || undefined,
       badgeTone: 'cyan',
     },
-    { id: 'settings', label: 'System Settings', shortLabel: 'Settings', group: 'Platform', icon: Settings },
+    { id: 'settings', label: t('nav.pages.settings'), shortLabel: t('nav.short.settings'), group: 'Platform', icon: Settings },
   ];
 
   const handleSelect = (page: PageId) => {
@@ -160,7 +169,10 @@ export function Layout({
     setMobileMenuOpen(false);
   };
 
-  const currentMeta = PAGE_TITLES[activePage];
+  const currentMeta = {
+    section: t(`nav.groups.${PAGE_TITLES[activePage].section}`),
+    title: t(`nav.pages.${activePage}`),
+  };
   const initials = userName
     .split(/\s+/)
     .slice(0, 2)
@@ -223,7 +235,7 @@ export function Layout({
           >
             <span className="flex items-center gap-2 min-w-0">
               <Search className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="truncate">Quick jump…</span>
+              <span className="truncate">{t('nav.quickJump')}</span>
             </span>
             <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--sx-surface)] border border-[var(--sx-border)] shrink-0">
               Ctrl K
@@ -231,13 +243,13 @@ export function Layout({
           </button>
         </div>
 
-        <nav aria-label="Main navigation" className="flex-1 px-3 py-2 space-y-5 overflow-y-auto">
+        <nav aria-label={t('nav.mainNavAria')} className="flex-1 px-3 py-2 space-y-5 overflow-y-auto">
           {NAV_GROUPS.map((group) => {
             const groupItems = navItems.filter((item) => item.group === group.title);
             return (
               <div key={group.title} className="space-y-0.5">
                 <p className="px-3 pb-1 text-[11px] font-medium text-[var(--sx-text-muted)]">
-                  {group.label}
+                  {t(`nav.groups.${group.title}`)}
                 </p>
                 {groupItems.map((item) => {
                   const Icon = item.icon;
@@ -296,7 +308,7 @@ export function Layout({
             <div className="min-w-0">
               <p className="text-xs font-semibold text-[var(--sx-text)] truncate">{userName}</p>
               <p className="text-[11px] text-[var(--sx-text-muted)] truncate">
-                {userRole === 'admin' ? 'SOC Lead' : 'Analyst'} · Lab
+                {userRole === 'admin' ? t('nav.roleSocLead') : t('nav.roleAnalyst')} · {t('nav.roleLab')}
               </p>
             </div>
           </div>
@@ -304,8 +316,8 @@ export function Layout({
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            aria-label={theme === 'dark' ? t('nav.switchToLight') : t('nav.switchToDark')}
+            title={theme === 'dark' ? t('nav.lightMode') : t('nav.darkMode')}
             className="w-8 h-8 rounded-lg border border-[var(--sx-border)] bg-[var(--sx-input)] text-[var(--sx-text-secondary)] hover:text-[var(--sx-accent)] hover:border-[var(--sx-border-strong)] inline-flex items-center justify-center shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-accent)]"
           >
             {theme === 'dark' ? (
@@ -335,20 +347,20 @@ export function Layout({
               </span>
               <button
                 type="button"
-                aria-label="Close navigation menu"
+                aria-label={t('nav.closeMenu')}
                 onClick={() => setMobileMenuOpen(false)}
                 className="p-2 text-[var(--sx-text-secondary)] hover:text-[var(--sx-text)] rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-accent)]"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <nav aria-label="Mobile navigation" className="flex-1 p-3 space-y-4 overflow-y-auto">
+            <nav aria-label={t('nav.mobileNavAria')} className="flex-1 p-3 space-y-4 overflow-y-auto">
               {NAV_GROUPS.map((group) => {
                 const groupItems = navItems.filter((item) => item.group === group.title);
                 return (
                   <div key={group.title} className="space-y-0.5">
                     <p className="px-3 pb-1 text-[11px] font-medium text-[var(--sx-text-muted)]">
-                      {group.label}
+                      {t(`nav.groups.${group.title}`)}
                     </p>
                     {groupItems.map((item) => {
                       const Icon = item.icon;
@@ -385,13 +397,25 @@ export function Layout({
               })}
             </nav>
             <div className="p-4 border-t border-[var(--sx-border)] space-y-2">
+              <LanguageSelector fullWidth onLanguageChanged={onLanguageChanged} />
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenGuide();
+                }}
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 sx-btn-secondary text-sm whitespace-nowrap"
+              >
+                <HelpCircle className="w-4 h-4" />
+                <span>{t('nav.howToUse')}</span>
+              </button>
               <button
                 type="button"
                 onClick={onToggleTheme}
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 sx-btn-secondary text-sm whitespace-nowrap"
               >
                 {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-                <span>{theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}</span>
+                <span>{theme === 'dark' ? t('nav.switchToLightFull') : t('nav.switchToDarkFull')}</span>
               </button>
               <button
                 type="button"
@@ -403,7 +427,7 @@ export function Layout({
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 sx-btn-primary text-sm disabled:opacity-50 whitespace-nowrap"
               >
                 <Play className="w-4 h-4" />
-                <span>{isSimulating ? 'Running…' : 'Start Simulation'}</span>
+                <span>{isSimulating ? t('common.running') : t('common.startSimulation')}</span>
               </button>
               <button
                 type="button"
@@ -414,7 +438,7 @@ export function Layout({
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 sx-btn-secondary text-sm whitespace-nowrap"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>Reset Lab</span>
+                <span>{t('nav.resetLab')}</span>
               </button>
             </div>
           </aside>
@@ -423,13 +447,13 @@ export function Layout({
 
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 lg:h-16 sticky top-0 z-30 bg-[var(--sx-header)] backdrop-blur-md border-b border-[var(--sx-border)] px-4 lg:px-8 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-3 min-w-0">
+        <header className="h-14 lg:h-16 sticky top-0 z-30 bg-[var(--sx-header)] backdrop-blur-md border-b border-[var(--sx-border)] px-3 sm:px-4 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <button
               type="button"
-              aria-label="Open navigation menu"
+              aria-label={t('nav.openMenu')}
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 -ml-2 text-[var(--sx-text-secondary)] hover:text-[var(--sx-text)] rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-accent)]"
+              className="lg:hidden p-2 -ml-1 text-[var(--sx-text-secondary)] hover:text-[var(--sx-text)] rounded-lg min-h-[44px] min-w-[44px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-accent)]"
             >
               <Menu className="w-5 h-5" />
             </button>
@@ -446,7 +470,18 @@ export function Layout({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <LanguageSelector onLanguageChanged={onLanguageChanged} />
+            <button
+              type="button"
+              onClick={onOpenGuide}
+              aria-label={t('nav.howToUseTitle')}
+              title={t('nav.howToUseTitle')}
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 sx-btn-secondary text-xs whitespace-nowrap shrink-0 min-h-[38px]"
+            >
+              <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{t('common.guide')}</span>
+            </button>
             <button
               type="button"
               onClick={onRequestReset}
@@ -454,16 +489,21 @@ export function Layout({
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 sx-btn-secondary text-xs disabled:opacity-50 whitespace-nowrap shrink-0 min-h-[38px]"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset</span>
+              <span>{t('common.reset')}</span>
             </button>
             <button
               type="button"
               onClick={onQuickSimulate}
               disabled={isSimulating}
-              className="inline-flex items-center gap-1.5 px-4 py-2 sx-btn-primary text-xs disabled:opacity-60 whitespace-nowrap shrink-0 min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-text)]"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 sx-btn-primary text-xs disabled:opacity-60 whitespace-nowrap shrink-0 min-h-[38px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sx-text)]"
             >
               <Play className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{isSimulating ? 'Running…' : 'Start Simulation'}</span>
+              <span className="hidden sm:inline">
+                {isSimulating ? t('common.running') : t('common.startSimulation')}
+              </span>
+              <span className="sm:hidden">
+                {isSimulating ? '…' : t('common.runScenario').split(' ')[0]}
+              </span>
             </button>
           </div>
         </header>
@@ -493,10 +533,10 @@ export function Layout({
               </div>
               <div className="space-y-1">
                 <h2 id="reset-dialog-title" className="text-sm font-semibold text-[var(--sx-text)]">
-                  Reset simulated lab database?
+                  {t('resetDialog.title')}
                 </h2>
                 <p className="text-xs text-[var(--sx-text-muted)] leading-relaxed">
-                  This clears simulated attack events, correlated incidents, decoy interaction logs, and pending responses, restoring the clean baseline dataset.
+                  {t('resetDialog.description')}
                 </p>
               </div>
             </div>
@@ -506,7 +546,7 @@ export function Layout({
                 onClick={onCancelReset}
                 className="sx-btn-secondary px-4 py-2 text-xs min-h-[36px]"
               >
-                Cancel
+                {t('common.cancel')}
               </button>
               <button
                 type="button"
@@ -514,7 +554,7 @@ export function Layout({
                 disabled={isSimulating}
                 className="px-4 py-2 rounded-lg bg-[#DC2626] text-white text-xs font-semibold hover:bg-[#B91C1C] transition-colors disabled:opacity-50 min-h-[36px]"
               >
-                Reset Lab Data
+                {t('resetDialog.confirm')}
               </button>
             </div>
           </div>

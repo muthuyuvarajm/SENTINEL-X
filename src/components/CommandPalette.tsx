@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Activity,
+  BookOpen,
   CornerDownLeft,
   FileSearch,
   Fingerprint,
@@ -15,13 +16,14 @@ import {
   StepForward,
   Sun,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { IdentityRecord, IncidentRecord } from '../shared/types';
 import { severityColorClass, severityLabel } from '../lib/format';
 import type { PageId, ThemeMode } from './Layout';
 
 interface CommandItem {
   id: string;
-  group: 'Quick Actions' | 'Navigation' | 'Incidents' | 'Identities';
+  groupKey: 'quickActions' | 'navigation' | 'incidents' | 'identities';
   label: string;
   meta: string;
   metaClass?: string;
@@ -39,6 +41,7 @@ interface CommandPaletteProps {
   onRunSimulation: () => void;
   onStepSimulation: () => void;
   onRequestReset: () => void;
+  onOpenGuide: () => void;
   onNavigate: (page: PageId) => void;
   onSelectIncident: (incidentId: string) => void;
   onSelectIdentity: (identityId: string) => void;
@@ -64,10 +67,12 @@ export function CommandPalette({
   onRunSimulation,
   onStepSimulation,
   onRequestReset,
+  onOpenGuide,
   onNavigate,
   onSelectIncident,
   onSelectIdentity,
 }: CommandPaletteProps) {
+  const { t } = useTranslation();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -87,9 +92,9 @@ export function CommandPalette({
     const actions: CommandItem[] = [
       {
         id: 'act-run',
-        group: 'Quick Actions',
-        label: 'Run attack simulation scenario',
-        meta: 'Simulate',
+        groupKey: 'quickActions',
+        label: t('commandPalette.actions.runSimulation'),
+        meta: t('commandPalette.actions.runSimulationMeta'),
         icon: Play,
         action: () => {
           onClose();
@@ -98,9 +103,9 @@ export function CommandPalette({
       },
       {
         id: 'act-step',
-        group: 'Quick Actions',
-        label: 'Step next simulation event',
-        meta: 'Incremental',
+        groupKey: 'quickActions',
+        label: t('commandPalette.actions.stepSimulation'),
+        meta: t('commandPalette.actions.stepSimulationMeta'),
         icon: StepForward,
         action: () => {
           onClose();
@@ -109,9 +114,9 @@ export function CommandPalette({
       },
       {
         id: 'act-theme',
-        group: 'Quick Actions',
-        label: theme === 'dark' ? 'Switch to Light Slate theme' : 'Switch to Dark Obsidian theme',
-        meta: 'Appearance',
+        groupKey: 'quickActions',
+        label: theme === 'dark' ? t('commandPalette.actions.switchToLight') : t('commandPalette.actions.switchToDark'),
+        meta: t('commandPalette.actions.appearanceMeta'),
         icon: theme === 'dark' ? Sun : Moon,
         action: () => {
           onToggleTheme();
@@ -119,10 +124,21 @@ export function CommandPalette({
         },
       },
       {
+        id: 'act-guide',
+        groupKey: 'quickActions',
+        label: t('commandPalette.actions.openGuide'),
+        meta: t('commandPalette.actions.helpMeta'),
+        icon: BookOpen,
+        action: () => {
+          onClose();
+          onOpenGuide();
+        },
+      },
+      {
         id: 'act-reset',
-        group: 'Quick Actions',
-        label: 'Reset lab database',
-        meta: 'Confirm',
+        groupKey: 'quickActions',
+        label: t('commandPalette.actions.resetLab'),
+        meta: t('commandPalette.actions.confirmMeta'),
         icon: RotateCcw,
         action: () => {
           onClose();
@@ -138,12 +154,14 @@ export function CommandPalette({
     }
 
     for (const p of PAGE_ENTRIES) {
-      if (!q || p.label.toLowerCase().includes(q) || p.meta.toLowerCase().includes(q)) {
+      const pLabel = t(`nav.pages.${p.id}`);
+      const pMeta = t(`nav.groups.${p.meta}`);
+      if (!q || pLabel.toLowerCase().includes(q) || pMeta.toLowerCase().includes(q) || p.label.toLowerCase().includes(q)) {
         list.push({
           id: `page-${p.id}`,
-          group: 'Navigation',
-          label: p.label,
-          meta: p.meta,
+          groupKey: 'navigation',
+          label: pLabel,
+          meta: pMeta,
           icon: p.icon,
           action: () => {
             onNavigate(p.id);
@@ -162,9 +180,9 @@ export function CommandPalette({
       ) {
         list.push({
           id: `inc-${inc.id}`,
-          group: 'Incidents',
+          groupKey: 'incidents',
           label: inc.title,
-          meta: `${severityLabel(inc.severity)} · ${inc.riskScore}/100`,
+          meta: `${severityLabel(inc.severity, t)} · ${inc.riskScore}/100`,
           metaClass: severityColorClass(inc.severity),
           icon: FileSearch,
           action: () => {
@@ -184,7 +202,7 @@ export function CommandPalette({
       ) {
         list.push({
           id: `id-${ident.id}`,
-          group: 'Identities',
+          groupKey: 'identities',
           label: ident.name,
           meta: `${ident.ownerTeam} · ${ident.riskScore}/100`,
           metaClass: ident.riskScore >= 50 ? severityColorClass(ident.severity) : undefined,
@@ -203,10 +221,12 @@ export function CommandPalette({
     incidents,
     identities,
     theme,
+    t,
     onToggleTheme,
     onRunSimulation,
     onStepSimulation,
     onRequestReset,
+    onOpenGuide,
     onNavigate,
     onSelectIncident,
     onSelectIdentity,
@@ -242,11 +262,11 @@ export function CommandPalette({
 
   if (!open) return null;
 
-  const grouped: Array<{ group: CommandItem['group']; rows: Array<{ item: CommandItem; index: number }> }> = [];
+  const grouped: Array<{ groupKey: CommandItem['groupKey']; rows: Array<{ item: CommandItem; index: number }> }> = [];
   items.forEach((item, index) => {
-    let bucket = grouped.find((g) => g.group === item.group);
+    let bucket = grouped.find((g) => g.groupKey === item.groupKey);
     if (!bucket) {
-      bucket = { group: item.group, rows: [] };
+      bucket = { groupKey: item.groupKey, rows: [] };
       grouped.push(bucket);
     }
     bucket.rows.push({ item, index });
@@ -257,7 +277,7 @@ export function CommandPalette({
       className="fixed inset-0 z-50 flex items-start justify-center pt-[12vh] px-4"
       role="dialog"
       aria-modal="true"
-      aria-label="Quick jump search"
+      aria-label={t('commandPalette.ariaLabel')}
     >
       <div
         className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
@@ -272,7 +292,7 @@ export function CommandPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Run action or jump to page, identity, or incident…"
+            placeholder={t('commandPalette.placeholder')}
             className="w-full bg-transparent text-sm text-[var(--sx-text)] placeholder:text-[var(--sx-text-muted)] focus:outline-none"
           />
           <button
@@ -287,13 +307,13 @@ export function CommandPalette({
         <div className="max-h-[380px] overflow-y-auto p-2">
           {items.length === 0 ? (
             <p className="py-10 text-center text-xs text-[var(--sx-text-muted)]">
-              No matching actions, pages, identities, or incidents.
+              {t('commandPalette.noResults')}
             </p>
           ) : (
             grouped.map((section) => (
-              <div key={section.group} className="mb-2 last:mb-0">
+              <div key={section.groupKey} className="mb-2 last:mb-0">
                 <p className="px-3 py-1.5 text-[11px] font-medium text-[var(--sx-text-muted)]">
-                  {section.group}
+                  {t(`commandPalette.groups.${section.groupKey}`)}
                 </p>
                 {section.rows.map(({ item, index }) => {
                   const Icon = item.icon;
@@ -343,7 +363,7 @@ export function CommandPalette({
         </div>
 
         <div className="px-4 py-2 border-t border-[var(--sx-border)] flex items-center justify-between text-[11px] text-[var(--sx-text-muted)]">
-          <span>Use ↑↓ arrows to navigate, Enter to run</span>
+          <span>{t('commandPalette.footerHint')}</span>
           <span className="font-mono">Ctrl K</span>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Check, Copy, Moon, RotateCcw, Save, Sun } from 'lucide-react';
 import type { DetectionSettings, EvaluationMetrics } from '../../shared/types';
 import { api, type SettingsResponse } from '../../lib/api';
@@ -19,6 +20,7 @@ export function SettingsPage({
   onSettingsUpdated,
   onReset,
 }: SettingsPageProps) {
+  const { t } = useTranslation();
   const [data, setData] = useState<SettingsResponse | null>(null);
   const [form, setForm] = useState<DetectionSettings | null>(null);
   const [saving, setSaving] = useState(false);
@@ -37,9 +39,9 @@ export function SettingsPage({
         setForm(res.settings);
       })
       .catch((err) => {
-        setError(err instanceof Error ? err.message : 'Unable to load platform settings.');
+        setError(err instanceof Error ? err.message : t('settings.errors.loadFailed'));
       });
-  }, []);
+  }, [t]);
 
   const handleToggleOpenApi = async () => {
     if (showOpenApi) {
@@ -53,7 +55,7 @@ export function SettingsPage({
         const json = await res.json();
         setOpenApiJson(JSON.stringify(json, null, 2));
       } catch {
-        setOpenApiJson('Unable to load /api/v1/openapi.json.');
+        setOpenApiJson(t('settings.runtime.specError'));
       }
     }
   };
@@ -74,7 +76,7 @@ export function SettingsPage({
     setFeedback(null);
 
     if (form.highSeverityThreshold >= form.criticalSeverityThreshold) {
-      setError('High severity threshold must be strictly lower than critical severity threshold.');
+      setError(t('settings.errors.thresholdOrder'));
       return;
     }
 
@@ -82,10 +84,10 @@ export function SettingsPage({
     try {
       const updated = await api.updateSettings(form);
       setForm(updated.settings);
-      setFeedback('Detection thresholds saved and applied to live evaluation.');
+      setFeedback(t('settings.feedback.saved'));
       onSettingsUpdated();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to save settings.');
+      setError(err instanceof Error ? err.message : t('settings.errors.saveFailed'));
     } finally {
       setSaving(false);
     }
@@ -104,9 +106,9 @@ export function SettingsPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">System Settings</h1>
+        <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">{t('settings.title')}</h1>
         <p className="text-sm text-[var(--sx-text-muted)] mt-1">
-          Configure appearance, detection thresholds, review environment status, inspect logical DynamoDB table counts, and verify live benchmark results.
+          {t('settings.subtitle')}
         </p>
       </div>
 
@@ -124,9 +126,9 @@ export function SettingsPage({
       {/* Appearance Switcher */}
       <section className="sx-panel p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-sm font-semibold text-[var(--sx-text)]">Interface Appearance</h2>
+          <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('settings.appearance.title')}</h2>
           <p className="text-xs text-[var(--sx-text-muted)] mt-0.5">
-            Switch between high-contrast Obsidian Dark and Slate Light across all dashboards and attack graphs.
+            {t('settings.appearance.subtitle')}
           </p>
         </div>
         <div className="sx-segmented flex items-center gap-1 self-start sm:self-auto shrink-0">
@@ -140,7 +142,7 @@ export function SettingsPage({
             }`}
           >
             <Moon className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Dark Obsidian</span>
+            <span>{t('settings.appearance.dark')}</span>
           </button>
           <button
             type="button"
@@ -152,7 +154,7 @@ export function SettingsPage({
             }`}
           >
             <Sun className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Light Slate</span>
+            <span>{t('settings.appearance.light')}</span>
           </button>
         </div>
       </section>
@@ -161,19 +163,19 @@ export function SettingsPage({
         {/* Detection Thresholds Form */}
         <form onSubmit={handleSave} noValidate className="xl:col-span-6 sx-panel p-6 space-y-5">
           <div>
-            <h2 className="text-sm font-semibold text-[var(--sx-text)]">Detection Thresholds & Scoring</h2>
+            <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('settings.thresholds.title')}</h2>
             <p className="text-xs text-[var(--sx-text-muted)] mt-0.5">
-              Changes apply immediately to new event evaluations and risk band metrics.
+              {t('settings.thresholds.subtitle')}
             </p>
           </div>
 
           {!form ? (
-            <p className="text-xs text-[var(--sx-text-muted)]">Loading thresholds…</p>
+            <p className="text-xs text-[var(--sx-text-muted)]">{t('settings.thresholds.loading')}</p>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs pt-3 border-t border-[var(--sx-border)]">
               <div className="space-y-1.5">
                 <label htmlFor="set-z" className="block text-[var(--sx-text-secondary)] font-medium">
-                  Z-Score Anomaly Threshold
+                  {t('settings.thresholds.zScore')}
                 </label>
                 <input
                   id="set-z"
@@ -189,7 +191,7 @@ export function SettingsPage({
 
               <div className="space-y-1.5">
                 <label htmlFor="set-window" className="block text-[var(--sx-text-secondary)] font-medium">
-                  Correlation Window (min)
+                  {t('settings.thresholds.window')}
                 </label>
                 <input
                   id="set-window"
@@ -204,7 +206,7 @@ export function SettingsPage({
 
               <div className="space-y-1.5">
                 <label htmlFor="set-offhours" className="block text-[var(--sx-text-secondary)] font-medium">
-                  Off-Hours Risk Bonus
+                  {t('settings.thresholds.offHours')}
                 </label>
                 <input
                   id="set-offhours"
@@ -219,7 +221,7 @@ export function SettingsPage({
 
               <div className="space-y-1.5">
                 <label htmlFor="set-decoy" className="block text-[var(--sx-text-secondary)] font-medium">
-                  Decoy Alert Floor Score
+                  {t('settings.thresholds.decoyFloor')}
                 </label>
                 <input
                   id="set-decoy"
@@ -234,7 +236,7 @@ export function SettingsPage({
 
               <div className="space-y-1.5">
                 <label htmlFor="set-high" className="block text-[var(--sx-text-secondary)] font-medium">
-                  High Severity Threshold
+                  {t('settings.thresholds.high')}
                 </label>
                 <input
                   id="set-high"
@@ -249,7 +251,7 @@ export function SettingsPage({
 
               <div className="space-y-1.5">
                 <label htmlFor="set-critical" className="block text-[var(--sx-text-secondary)] font-medium">
-                  Critical Severity Threshold
+                  {t('settings.thresholds.critical')}
                 </label>
                 <input
                   id="set-critical"
@@ -274,7 +276,7 @@ export function SettingsPage({
                   className="w-4 h-4 mt-0.5 accent-[var(--sx-accent)] shrink-0"
                 />
                 <span>
-                  Stage human-approved response recommendations automatically on High and Critical incidents
+                  {t('settings.thresholds.autoRecommend')}
                 </span>
               </label>
             </div>
@@ -287,7 +289,7 @@ export function SettingsPage({
               className="sx-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs disabled:opacity-60 min-h-[38px]"
             >
               <Save className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{saving ? 'Saving…' : 'Save Thresholds'}</span>
+              <span>{saving ? t('settings.thresholds.saving') : t('settings.thresholds.save')}</span>
             </button>
             <button
               type="button"
@@ -299,7 +301,7 @@ export function SettingsPage({
               }`}
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>{confirmReset ? 'Click Again to Confirm Reset' : 'Reset Lab Database'}</span>
+              <span>{confirmReset ? t('settings.thresholds.confirmReset') : t('settings.thresholds.resetDb')}</span>
             </button>
           </div>
         </form>
@@ -308,7 +310,7 @@ export function SettingsPage({
         <div className="xl:col-span-6 space-y-6">
           <section className="sx-panel p-6 space-y-4">
             <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="text-sm font-semibold text-[var(--sx-text)]">Runtime & AWS Integration Readiness</h2>
+              <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('settings.runtime.title')}</h2>
               <div className="flex items-center gap-3">
                 {showOpenApi && openApiJson && (
                   <button
@@ -319,12 +321,12 @@ export function SettingsPage({
                     {copiedSpec ? (
                       <>
                         <Check className="w-3 h-3 text-[#15803D] dark:text-[#4ADE80]" aria-hidden="true" />
-                        <span>Copied</span>
+                        <span>{t('common.copied')}</span>
                       </>
                     ) : (
                       <>
                         <Copy className="w-3 h-3" aria-hidden="true" />
-                        <span>Copy Spec</span>
+                        <span>{t('settings.runtime.copySpec')}</span>
                       </>
                     )}
                   </button>
@@ -334,29 +336,29 @@ export function SettingsPage({
                   onClick={() => void handleToggleOpenApi()}
                   className="text-xs text-[var(--sx-accent)] hover:opacity-80 font-medium whitespace-nowrap transition-opacity"
                 >
-                  {showOpenApi ? 'Hide OpenAPI Spec' : 'Preview OpenAPI Spec'}
+                  {showOpenApi ? t('settings.runtime.hideSpec') : t('settings.runtime.previewSpec')}
                 </button>
               </div>
             </div>
             <dl className="divide-y divide-[var(--sx-border)] text-xs">
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-[var(--sx-text-muted)]">Active Runtime Mode</dt>
-                <dd className="font-mono text-[var(--sx-text)] text-right">local_synthetic (no AWS creds needed)</dd>
+                <dt className="text-[var(--sx-text-muted)]">{t('settings.runtime.modeLabel')}</dt>
+                <dd className="font-mono text-[var(--sx-text)] text-right">{t('settings.runtime.modeValue')}</dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-[var(--sx-text-muted)]">Authentication Boundary</dt>
+                <dt className="text-[var(--sx-text-muted)]">{t('settings.runtime.authLabel')}</dt>
                 <dd className="font-mono text-[var(--sx-text-secondary)] text-right">
-                  {data?.environment.cognitoConfigured ? 'Amazon Cognito JWT' : 'Local Bearer Session Emulator'}
+                  {data?.environment.cognitoConfigured ? t('settings.runtime.authCognito') : t('settings.runtime.authLocal')}
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-[var(--sx-text-muted)]">AI Explanations (Optional)</dt>
+                <dt className="text-[var(--sx-text-muted)]">{t('settings.runtime.aiLabel')}</dt>
                 <dd className="font-mono text-[var(--sx-text-secondary)] text-right">
-                  {data?.environment.bedrockConfigured ? 'Amazon Bedrock Active' : 'Deterministic Engine Fallback'}
+                  {data?.environment.bedrockConfigured ? t('settings.runtime.aiBedrock') : t('settings.runtime.aiFallback')}
                 </dd>
               </div>
               <div className="py-2.5 flex justify-between gap-4">
-                <dt className="text-[var(--sx-text-muted)]">Evidence Bucket (Simulated S3)</dt>
+                <dt className="text-[var(--sx-text-muted)]">{t('settings.runtime.bucketLabel')}</dt>
                 <dd className="font-mono text-[var(--sx-text-secondary)] text-right">
                   {data?.environment.storage.evidenceBucket ?? 'sentinel-x-evidence-sim'}
                 </dd>
@@ -364,14 +366,14 @@ export function SettingsPage({
             </dl>
             {showOpenApi && (
               <pre className="p-3.5 rounded-lg bg-[var(--sx-code-bg)] border border-[var(--sx-border)] font-mono text-[10px] text-[var(--sx-text-secondary)] overflow-x-auto whitespace-pre-wrap break-words max-h-56 leading-relaxed">
-                {openApiJson ?? 'Loading OpenAPI specification…'}
+                {openApiJson ?? t('settings.runtime.loadingSpec')}
               </pre>
             )}
           </section>
 
           <section className="sx-panel overflow-hidden">
             <div className="px-6 py-4 border-b border-[var(--sx-border)]">
-              <h2 className="text-sm font-semibold text-[var(--sx-text)]">Logical DynamoDB Table Record Counts</h2>
+              <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('settings.tables.title')}</h2>
             </div>
             <dl className="grid grid-cols-2 sm:grid-cols-3 divide-x divide-y divide-[var(--sx-border)] text-xs">
               {data
@@ -396,22 +398,26 @@ export function SettingsPage({
         <section className="sx-panel overflow-hidden">
           <div className="px-6 py-4 border-b border-[var(--sx-border)] flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--sx-text)]">Measured Evaluation Metrics</h2>
+              <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('settings.evaluation.title')}</h2>
               <p className="text-xs text-[var(--sx-text-muted)] mt-0.5">{evaluation.note}</p>
             </div>
             <span className="font-mono text-[11px] text-[var(--sx-text-muted)] tabular-nums shrink-0">
-              {evaluation.datasetSize} labeled samples ({evaluation.maliciousSamples} malicious / {evaluation.benignSamples} benign)
+              {t('settings.evaluation.sampleMeta', {
+                total: evaluation.datasetSize,
+                malicious: evaluation.maliciousSamples,
+                benign: evaluation.benignSamples,
+              })}
             </span>
           </div>
 
           <dl className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y lg:divide-y-0 divide-[var(--sx-border)] text-xs">
             {[
-              ['Precision', `${evaluation.precision}%`],
-              ['Recall', `${evaluation.recall}%`],
-              ['F1 Score', `${evaluation.f1Score}%`],
-              ['False Positive Rate', `${evaluation.falsePositiveRate}%`],
-              ['Correlation Accuracy', `${evaluation.correlationAccuracy}%`],
-              ['Avg Latency', `${evaluation.avgDetectionLatencyMs} ms`],
+              [t('settings.evaluation.precision'), `${evaluation.precision}%`],
+              [t('settings.evaluation.recall'), `${evaluation.recall}%`],
+              [t('settings.evaluation.f1Score'), `${evaluation.f1Score}%`],
+              [t('settings.evaluation.falsePositiveRate'), `${evaluation.falsePositiveRate}%`],
+              [t('settings.evaluation.correlationAccuracy'), `${evaluation.correlationAccuracy}%`],
+              [t('settings.evaluation.avgLatency'), `${evaluation.avgDetectionLatencyMs} ms`],
             ].map(([label, val]) => (
               <div key={label} className="px-5 py-4">
                 <dt className="text-[var(--sx-text-muted)]">{label}</dt>

@@ -14,13 +14,13 @@ import type {
   SecurityEvent,
   SimulationState,
   UserRecord,
-} from '../src/shared/types';
-import { buildSeedData, createEvidenceObject, DEFAULT_SETTINGS, EVIDENCE_BUCKET } from './seed';
-import { SIMULATION_SCENARIOS } from './simulation';
-import { processSecurityEvent } from '../src/shared/engines/detectionPipeline';
-import { buildIncidentAttackGraph } from '../src/shared/engines/correlationEngine';
-import { updateIdentityBaseline } from '../src/shared/engines/identityDna';
-import { evaluateBenchmarkDataset } from '../src/shared/engines/evaluation';
+} from '../src/shared/types.ts';
+import { buildSeedData, createEvidenceObject, DEFAULT_SETTINGS, EVIDENCE_BUCKET } from './seed.ts';
+import { SIMULATION_SCENARIOS } from './simulation.ts';
+import { processSecurityEvent } from '../src/shared/engines/detectionPipeline.ts';
+import { buildIncidentAttackGraph } from '../src/shared/engines/correlationEngine.ts';
+import { updateIdentityBaseline } from '../src/shared/engines/identityDna.ts';
+import { evaluateBenchmarkDataset } from '../src/shared/engines/evaluation.ts';
 
 export interface PersistentDatabase {
   schemaVersion: number;

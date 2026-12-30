@@ -1,6 +1,6 @@
-import type { FindingRecord, IdentityRecord, SecurityEvent } from '../types';
+import type { FindingRecord, IdentityRecord, SecurityEvent } from '../types.ts';
 import { randomUUID } from 'node:crypto';
-import { severityFromScore } from './identityDna';
+import { severityFromScore } from './identityDna.ts';
 
 const PRIVILEGED_PERMISSION_PATTERNS = [
   /^\*$/,

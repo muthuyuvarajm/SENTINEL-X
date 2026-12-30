@@ -21,6 +21,7 @@ import {
   AlertOctagon,
   KeyRound,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { EdgeConfidence, GraphEdgeRecord, GraphNode, GraphNodeData } from '../shared/types';
 import { severityHex } from '../lib/format';
 import type { ThemeMode } from './Layout';
@@ -46,28 +47,23 @@ function entityIcon(type: GraphNodeData['entityType']) {
   }
 }
 
-function entityTypeLabel(type: GraphNodeData['entityType']) {
+function entityTypeKey(type: GraphNodeData['entityType']) {
   switch (type) {
     case 'identity':
-      return 'Identity';
     case 'api_operation':
-      return 'API Operation';
     case 'permission_change':
-      return 'IAM Change';
     case 'resource':
-      return 'Resource';
     case 'honey_identity':
-      return 'Honey Decoy';
     case 'finding':
-      return 'Finding';
     case 'incident':
-      return 'Incident';
+      return `entityType.${type}`;
     default:
-      return 'Event';
+      return 'entityType.event';
   }
 }
 
 function SentinelCustomNode({ data, selected }: NodeProps<Node<GraphNodeData>>) {
+  const { t } = useTranslation();
   const Icon = entityIcon(data.entityType);
   const accentColor = data.suspicious
     ? severityHex(data.severity ?? 'high')
@@ -97,7 +93,7 @@ function SentinelCustomNode({ data, selected }: NodeProps<Node<GraphNodeData>>) 
         </div>
         <div className="min-w-0 flex-1">
           <div className="text-[11px] text-[var(--sx-text-muted)] leading-none mb-1">
-            {entityTypeLabel(data.entityType)}
+            {t(entityTypeKey(data.entityType))}
           </div>
           <div className="text-xs font-semibold text-[var(--sx-text)] truncate">{data.label}</div>
           <div className="text-[11px] text-[var(--sx-text-muted)] truncate mt-0.5">
@@ -108,7 +104,7 @@ function SentinelCustomNode({ data, selected }: NodeProps<Node<GraphNodeData>>) 
               className="font-mono text-[11px] tabular-nums mt-1.5 font-medium"
               style={{ color: accentColor }}
             >
-              Risk {data.riskScore}/100
+              {t('graphCanvas.riskValue', { score: data.riskScore })}
             </div>
           )}
         </div>
@@ -145,6 +141,7 @@ export function AttackGraphCanvas({
   showMiniMap = true,
   theme = 'dark',
 }: AttackGraphCanvasProps) {
+  const { t } = useTranslation();
   const isDark = theme === 'dark';
 
   const rfNodes = useMemo<Node<GraphNodeData>[]>(() => {
@@ -211,9 +208,9 @@ export function AttackGraphCanvas({
         className={`${heightClass} sx-panel flex items-center justify-center p-6 text-center`}
       >
         <div>
-          <p className="text-sm font-medium text-[var(--sx-text)]">No correlated attack graph yet</p>
+          <p className="text-sm font-medium text-[var(--sx-text)]">{t('graphCanvas.emptyTitle')}</p>
           <p className="text-xs text-[var(--sx-text-muted)] mt-1">
-            Run a simulation scenario to correlate events into a ShadowTrace attack graph.
+            {t('graphCanvas.emptyDesc')}
           </p>
         </div>
       </div>

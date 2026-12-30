@@ -6,8 +6,8 @@ import type {
   IdentityRecord,
   SecurityEvent,
   UserRecord,
-} from '../src/shared/types';
-import { buildBaselineFromEvents } from '../src/shared/engines/identityDna';
+} from '../src/shared/types.ts';
+import { buildBaselineFromEvents } from '../src/shared/engines/identityDna.ts';
 
 export const ACCOUNT_ID = '111122223333';
 export const EVIDENCE_BUCKET = 'sentinel-x-evidence-sim';
@@ -200,7 +200,9 @@ export function buildSeedData(): {
   honeyIdentities: HoneyIdentityRecord[];
   benchmarkEvents: SecurityEvent[];
 } {
-  const now = new Date('2026-12-29T12:00:00.000Z');
+  const todayUtc = new Date().toISOString().slice(0, 10);
+  const now = new Date(`${todayUtc}T12:00:00.000Z`);
+  const yesterdayUtc = new Date(now.getTime() - 86_400_000).toISOString().slice(0, 10);
   const users: UserRecord[] = [
     {
       id: 'usr-analyst-01',
@@ -226,9 +228,9 @@ export function buildSeedData(): {
     const arn = `arn:aws:iam::${ACCOUNT_ID}:role/${bp.name}`;
     const idEvents: SecurityEvent[] = [];
 
-    // 10 historical baseline events spread over 5 days during typical active hours
+    // 10 historical baseline events spread chronologically over the last 5 days
     for (let i = 0; i < 10; i++) {
-      const dayOffset = Math.floor(i / 2) + 1;
+      const dayOffset = 5 - Math.floor(i / 2);
       const hour = bp.hoursUtc[i % bp.hoursUtc.length];
       const dt = new Date(now.getTime() - dayOffset * 86_400_000);
       dt.setUTCHours(hour, (i * 11) % 55, 12, 0);
@@ -252,7 +254,7 @@ export function buildSeedData(): {
       idEvents.push(ev);
     }
 
-    // Keep the most recent 2 events per identity in the active event log + full baseline learning
+    // Keep the most recent 3 events per identity in the active event log + full baseline learning
     events.push(...idEvents.slice(-3));
     for (const ev of idEvents.slice(-3)) {
       evidenceObjects.push(createEvidenceObject(ev));
@@ -339,7 +341,7 @@ export function buildSeedData(): {
   const benchmarkEvents: SecurityEvent[] = [
     ...BLUEPRINTS.slice(0, 8).map((bp, idx) => ({
       eventId: `bm-benign-${idx + 1}`,
-      eventTime: `2026-12-28T${String(bp.hoursUtc[0]).padStart(2, '0')}:15:00.000Z`,
+      eventTime: `${yesterdayUtc}T${String(bp.hoursUtc[0]).padStart(2, '0')}:15:00.000Z`,
       identityId: bp.id,
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/${bp.name}`,
       identityName: bp.name,
@@ -356,7 +358,7 @@ export function buildSeedData(): {
     })),
     {
       eventId: 'bm-benign-9',
-      eventTime: '2026-12-28T11:22:00.000Z',
+      eventTime: `${yesterdayUtc}T11:22:00.000Z`,
       identityId: 'id-payment-service',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/payment-service-role`,
       identityName: 'payment-service-role',
@@ -373,7 +375,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-benign-10',
-      eventTime: '2026-12-28T15:05:00.000Z',
+      eventTime: `${yesterdayUtc}T15:05:00.000Z`,
       identityId: 'id-checkout-lambda',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/checkout-api-lambda`,
       identityName: 'checkout-api-lambda',
@@ -390,7 +392,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-mal-1',
-      eventTime: '2026-12-28T03:18:00.000Z',
+      eventTime: `${yesterdayUtc}T03:18:00.000Z`,
       identityId: 'id-payment-service',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/payment-service-role`,
       identityName: 'payment-service-role',
@@ -409,7 +411,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-mal-2',
-      eventTime: '2026-12-28T03:20:00.000Z',
+      eventTime: `${yesterdayUtc}T03:20:00.000Z`,
       identityId: 'id-payment-service',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/payment-service-role`,
       identityName: 'payment-service-role',
@@ -430,7 +432,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-mal-3',
-      eventTime: '2026-12-28T03:22:00.000Z',
+      eventTime: `${yesterdayUtc}T03:22:00.000Z`,
       identityId: 'id-payment-service',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/payment-service-role`,
       identityName: 'payment-service-role',
@@ -448,7 +450,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-mal-4',
-      eventTime: '2026-12-28T02:45:00.000Z',
+      eventTime: `${yesterdayUtc}T02:45:00.000Z`,
       identityId: 'id-ci-deploy',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/ci-deploy-runner`,
       identityName: 'ci-deploy-runner',
@@ -466,7 +468,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-mal-5',
-      eventTime: '2026-12-28T23:10:00.000Z',
+      eventTime: `${yesterdayUtc}T23:10:00.000Z`,
       identityId: 'id-analytics-etl',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/analytics-etl-role`,
       identityName: 'analytics-etl-role',
@@ -484,7 +486,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-mal-6',
-      eventTime: '2026-12-28T04:12:00.000Z',
+      eventTime: `${yesterdayUtc}T04:12:00.000Z`,
       identityId: 'id-inventory-read',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/inventory-read-role`,
       identityName: 'inventory-read-role',
@@ -502,7 +504,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-mal-7',
-      eventTime: '2026-12-28T22:08:00.000Z',
+      eventTime: `${yesterdayUtc}T22:08:00.000Z`,
       identityId: 'id-backup-sync',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/backup-sync-agent`,
       identityName: 'backup-sync-agent',
@@ -520,7 +522,7 @@ export function buildSeedData(): {
     },
     {
       eventId: 'bm-mal-8',
-      eventTime: '2026-12-28T01:55:00.000Z',
+      eventTime: `${yesterdayUtc}T01:55:00.000Z`,
       identityId: 'id-billing-export',
       identityArn: `arn:aws:iam::${ACCOUNT_ID}:role/billing-export-role`,
       identityName: 'billing-export-role',

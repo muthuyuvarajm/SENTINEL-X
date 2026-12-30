@@ -14,13 +14,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: npm
-      - run: npm ci
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
       - name: TypeScript typecheck
         run: npm run lint
-      - name: Run pure engine unit tests
-        run: npx --yes tsx --test src/shared/engines/engines.test.ts
-      - name: Run API integration & regression tests
-        run: npx --yes tsx --test server/api.test.ts
+      - name: Run engine and API tests
+        run: npm test
       - name: Build production frontend
         run: npm run build

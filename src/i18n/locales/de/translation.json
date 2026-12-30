@@ -1,0 +1,622 @@
+{
+  "common": {
+    "all": "Alle",
+    "cancel": "Abbrechen",
+    "clear": "Löschen",
+    "close": "Schließen",
+    "copied": "Kopiert",
+    "copyArn": "ARN kopieren",
+    "copyJson": "JSON",
+    "copySha256": "SHA-256",
+    "exportCsv": "CSV exportieren",
+    "exportJson": "JSON exportieren",
+    "guide": "Anleitung",
+    "loading": "Lädt…",
+    "reset": "Zurücksetzen",
+    "resetFilters": "Filter zurücksetzen",
+    "retry": "Erneut versuchen",
+    "running": "Läuft…",
+    "simulatedOnly": "Nur Simulation",
+    "startSimulation": "Simulation starten",
+    "stepEvent": "Einzelschritt",
+    "runScenario": "Szenario starten",
+    "dismissNotification": "Benachrichtigung schließen",
+    "utc": "UTC",
+    "time": "Zeit",
+    "timeUtc": "Zeit (UTC)",
+    "status": "Status",
+    "severity": "Schweregrad",
+    "risk": "Risiko",
+    "action": "Aktion",
+    "actions": "Aktionen",
+    "identity": "Identität",
+    "incident": "Vorfall",
+    "events": "Ereignisse",
+    "findings": "Funde",
+    "roles": "Rollen",
+    "decoys": "Köder",
+    "region": "Region",
+    "sourceIp": "Quell-IP",
+    "origin": "Quelle",
+    "operation": "Operation",
+    "timestamp": "Zeitstempel",
+    "team": "Team",
+    "type": "Typ",
+    "sort": "Sortieren"
+  },
+  "language": {
+    "label": "Sprache",
+    "selectAria": "Website-Sprache auswählen",
+    "menuAria": "Verfügbare Sprachen",
+    "searchPlaceholder": "Sprache suchen…",
+    "noResults": "Keine passende Sprache gefunden.",
+    "current": "Aktiv",
+    "hint": "Auswahl wird lokal im Browser gespeichert"
+  },
+  "nav": {
+    "brand": "Sentinel X",
+    "mainNavAria": "Hauptnavigation",
+    "mobileNavAria": "Mobile Navigation",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen",
+    "quickJump": "Schnellsuche…",
+    "howToUse": "Bedienung",
+    "howToUseTitle": "Bedienung von Sentinel X",
+    "resetLab": "Labor zurücksetzen",
+    "switchToLight": "Zum hellen Modus wechseln",
+    "switchToDark": "Zum dunklen Modus wechseln",
+    "lightMode": "Heller Modus",
+    "darkMode": "Dunkler Modus",
+    "switchToLightFull": "Zum hellen Modus wechseln",
+    "switchToDarkFull": "Zum dunklen Modus wechseln",
+    "roleSocLead": "SOC-Leitung",
+    "roleAnalyst": "Analyst",
+    "roleLab": "Labor",
+    "groups": {
+      "Operations": "Betrieb",
+      "Detection": "Erkennung",
+      "Investigation": "Untersuchung",
+      "Platform": "Plattform"
+    },
+    "pages": {
+      "overview": "Sicherheitsübersicht",
+      "identities": "Identitätsanalyse",
+      "graph": "Angriffsgraph-Explorer",
+      "investigation": "Vorfallsuntersuchung",
+      "deception": "Täuschungszentrum",
+      "responses": "Reaktionszentrum",
+      "settings": "Systemeinstellungen"
+    },
+    "short": {
+      "overview": "Übersicht",
+      "identities": "Identitäten",
+      "graph": "Angriffsgraph",
+      "investigation": "Vorfälle",
+      "deception": "Täuschung",
+      "responses": "Reaktionen",
+      "settings": "Einstellungen"
+    }
+  },
+  "severity": {
+    "critical": "Kritisch",
+    "high": "Hoch",
+    "moderate": "Mittel",
+    "low": "Niedrig"
+  },
+  "category": {
+    "behavioral_anomaly": "Verhaltensanomalie",
+    "permission_drift": "Berechtigungsdrift",
+    "honey_interaction": "Honey-Köder-Zugriff",
+    "attack_path": "Angriffspfad"
+  },
+  "decoyType": {
+    "iam_role_canary": "IAM-Rollen-Canary",
+    "service_account_canary": "Servicekonto-Canary",
+    "secret_alias_canary": "Secret-Alias-Canary"
+  },
+  "identityType": {
+    "iam_role": "IAM-Rolle",
+    "lambda_role": "Lambda-Rolle",
+    "service_user": "Servicebenutzer",
+    "ci_runner": "CI-Runner",
+    "ecs_task": "ECS-Task"
+  },
+  "responseAction": {
+    "restrict_identity": "Identität einschränken",
+    "review_permissions": "Berechtigungen prüfen",
+    "revoke_session": "Sitzung widerrufen",
+    "investigate_resource": "Ressource prüfen"
+  },
+  "status": {
+    "pending": "Ausstehend",
+    "approved": "Genehmigt",
+    "rejected": "Abgelehnt",
+    "open": "Offen",
+    "investigating": "In Analyse",
+    "contained": "Eingedämmt",
+    "resolved": "Gelöst",
+    "armed": "Scharf",
+    "triggered": "Ausgelöst",
+    "active": "Aktiv",
+    "restricted_sim": "Eingeschränkt (Sim)",
+    "completed": "Abgeschlossen",
+    "idle": "Bereit",
+    "running": "Läuft",
+    "allowed": "Erlaubt",
+    "denied": "Verweigert",
+    "observed": "Beobachtet",
+    "inferred": "Abgeleitet",
+    "high": "Hoch",
+    "medium": "Mittel",
+    "low": "Niedrig"
+  },
+  "origin": {
+    "all": "Alle",
+    "simulated": "Simuliert",
+    "simulatedAttack": "Simulierter Angriff",
+    "baseline": "Baseline",
+    "ingested": "Erfasst"
+  },
+  "entityType": {
+    "identity": "Identität",
+    "api_operation": "API-Operation",
+    "permission_change": "IAM-Änderung",
+    "resource": "Ressource",
+    "honey_identity": "Honey-Köder",
+    "finding": "Fund",
+    "incident": "Vorfall",
+    "event": "Ereignis"
+  },
+  "resetDialog": {
+    "title": "Simulierte Labordatenbank zurücksetzen?",
+    "description": "Dadurch werden simulierte Angriffe, Vorfälle, Köder-Logs und offene Reaktionen gelöscht und der saubere Ausgangszustand wiederhergestellt.",
+    "confirm": "Labordaten zurücksetzen"
+  },
+  "commandPalette": {
+    "ariaLabel": "Schnellsuche",
+    "placeholder": "Aktion ausführen oder zu Seite, Identität oder Vorfall springen…",
+    "noResults": "Keine passenden Aktionen, Seiten, Identitäten oder Vorfälle.",
+    "footerHint": "Mit ↑↓ navigieren und mit Enter ausführen",
+    "groups": {
+      "quickActions": "Schnellaktionen",
+      "navigation": "Navigation",
+      "incidents": "Vorfälle",
+      "identities": "Identitäten"
+    },
+    "actions": {
+      "runSimulation": "Angriffssimulation starten",
+      "runSimulationMeta": "Simulieren",
+      "stepSimulation": "Nächstes Simulationsereignis ausführen",
+      "stepSimulationMeta": "Schrittweise",
+      "switchToLight": "Zum hellen Slate-Design wechseln",
+      "switchToDark": "Zum dunklen Obsidian-Design wechseln",
+      "appearanceMeta": "Darstellung",
+      "openGuide": "Bedienungsanleitung öffnen",
+      "helpMeta": "Hilfe",
+      "resetLab": "Labordatenbank zurücksetzen",
+      "confirmMeta": "Bestätigen"
+    }
+  },
+  "howToUse": {
+    "title": "Bedienung von Sentinel X",
+    "subtitle": "Kurzanleitung zum Erkennen von Abweichungen, Rekonstruieren von Angriffen und Prüfen simulierter Reaktionen.",
+    "closeAria": "Anleitung schließen",
+    "shortcutsTitle": "Tastenkürzel & Tipps",
+    "shortcutPalette": "Schnellsuche & Aktionen",
+    "shortcutClose": "Beliebiges Fenster schließen",
+    "historyHint": "Vor/Zurück im Browser und Neuladen erhalten die aktuelle Seite über URL-Hashes.",
+    "safetyTitle": "Sicherer Simulationsmodus",
+    "safetyDescription": "Alle Telemetriedaten, Köder und Freigaben laufen lokal mit synthetischen Daten. Es werden keine echten AWS-IAM-Rollen geändert.",
+    "safetyResetPrefix": "Nutzen Sie jederzeit",
+    "safetyResetSuffix": "für die Rückkehr zur sauberen Baseline.",
+    "gotIt": "Verstanden",
+    "runDemo": "Demo-Szenario starten",
+    "steps": {
+      "s1Title": "Simulierten Cloud-Angriff erzeugen",
+      "s1Desc": "Klicken Sie oben auf Simulation starten oder wählen Sie ein Szenario in der Übersicht.",
+      "s2Title": "Nach Schweregrad filtern",
+      "s2Desc": "Nutzen Sie die Schweregrad-Leiste (Kritisch, Hoch, Mittel, Niedrig) zur synchronisierten Filterung.",
+      "s3Title": "Identity DNA & Berechtigungsdrift prüfen",
+      "s3Desc": "Wählen Sie eine Rolle, um UTC-Baseline, IAM-Diff (= / +) und ARN zu prüfen.",
+      "s4Title": "ShadowTrace-Angriffsgraph verfolgen",
+      "s4Desc": "Wechseln Sie zwischen Beobachtet und Abgeleitet, suchen Sie Knoten und kopieren Sie SHA-256 oder JSON.",
+      "s5Title": "Ursache analysieren & Beweise exportieren",
+      "s5Desc": "Klicken Sie auf Risikofaktoren (B, P, A, D, C), klappen Sie Ereignisse auf und exportieren Sie JSON/CSV.",
+      "s6Title": "Köder & sichere Reaktionen verwalten",
+      "s6Desc": "Prüfen Sie Canary-Alarme im Täuschungszentrum und genehmigen Sie simulierte Maßnahmen."
+    }
+  },
+  "severityFilter": {
+    "ariaLabel": "Vorfälle und Identitäten nach Schweregrad filtern",
+    "groupAria": "Risiko-Schweregrade",
+    "label": "Schweregrad",
+    "showing": "Anzeige",
+    "incidentsWord": "Vorfälle",
+    "identitiesWord": "Identitäten",
+    "unitHint": "(Vorfall/ID)",
+    "tooltip": "{{severity}}: {{incidents}} Vorfall/Vorfälle, {{identities}} Identität(en)"
+  },
+  "graphCanvas": {
+    "riskValue": "Risiko {{score}}/100",
+    "emptyTitle": "Noch kein korrelierter Angriffsgraph",
+    "emptyDesc": "Starten Sie ein Simulationsszenario, um Ereignisse in ShadowTrace zu korrelieren."
+  },
+  "overview": {
+    "eyebrow": "Sentinel X · Simuliertes Labor (Synthetische CloudTrail-Telemetrie)",
+    "headline": "Abweichung erkennen. Angriff rekonstruieren. Reaktion empfehlen.",
+    "subheadline": "Einheitliche Identitäts-zu-Vorfall-Korrelation über Baselines, IAM-Drift, Honey-Identitäten und menschliche Freigaben.",
+    "scenarioLabel": "Simulationsszenario",
+    "scenarioMeta": "{{steps}} Schritte · Ziel:",
+    "kpi": {
+      "monitoredIdentities": "Überwachte Identitäten",
+      "highRiskSub": "{{count}} hohes Risiko",
+      "activeIncidents": "Aktive Vorfälle",
+      "awaitingApprovalSub": "{{count}} warten auf Freigabe",
+      "criticalFindings": "Kritische Funde",
+      "totalFindingsSub": "{{count}} Funde gesamt",
+      "decoyInteractions": "Köder-Interaktionen",
+      "syntheticEventsSub": "{{count}} synthetische Ereignisse"
+    },
+    "progress": {
+      "lastScenario": "Letztes Szenario: {{name}}",
+      "summary": "Fortschritt {{current}}/{{total}} Schritte · Status:",
+      "target": "Ziel: {{name}}",
+      "exploreGraph": "Angriffsgraph öffnen"
+    },
+    "charts": {
+      "riskDistribution": "Risikoverteilung nach Identität",
+      "rolesCount": "{{count}} Rollen",
+      "eventVolume": "Sicherheitsereignis-Volumen",
+      "eventVolumeSub": "Baseline vs. verdächtige Erkennungen (UTC)",
+      "normalSeries": "Baseline / Normal",
+      "suspiciousSeries": "Als verdächtig markiert"
+    },
+    "incidents": {
+      "title": "Korrelierte Vorfälle",
+      "openInvestigation": "Untersuchung öffnen",
+      "emptyTitle": "Keine aktiven Vorfälle",
+      "emptyDesc": "Alle überwachten Identitäten entsprechen ihrer Identity DNA Baseline.",
+      "filteredEmptyTitle": "Keine Vorfälle für die gewählten Schweregrade",
+      "filteredEmptyDesc": "Passen Sie den Filter oben an oder setzen Sie ihn zurück.",
+      "runSelected": "Ausgewähltes Szenario starten",
+      "clearFilter": "Filter zurücksetzen",
+      "investigate": "Untersuchen",
+      "inspectIdentityTitle": "Identity DNA für {{name}} öffnen",
+      "metaLine": "{{events}} Ereignisse · {{findings}} Funde ·"
+    },
+    "identities": {
+      "title": "Überwachte Identitäten",
+      "shownCount": "{{shown}} von {{total}} Rollen angezeigt",
+      "openIntelligence": "Identitätsanalyse öffnen",
+      "emptyFiltered": "Keine Identitäten für die gewählten Schweregrade"
+    },
+    "signalMix": {
+      "title": "Funde nach Signal",
+      "subtitle": "Verteilung über Identity DNA, IAM-Drift und Honey-Köder."
+    },
+    "benchmarks": {
+      "title": "Gemessene Erkennungs-Benchmarks",
+      "subtitle": "Live-Auswertung auf {{count}} synthetischen Test-Ereignissen.",
+      "precisionRecall": "Präzision / Trefferquote",
+      "f1Score": "F1-Wert",
+      "falsePositiveRate": "Fehlalarmrate",
+      "avgLatency": "Ø Latenz",
+      "loading": "Benchmarks werden geladen…"
+    },
+    "recentEvents": {
+      "title": "Aktuelle Sicherheitsereignisse",
+      "shownCount": "{{shown}} von {{total}} aktuellen Ereignissen",
+      "searchAria": "Aktuelle Ereignisse filtern",
+      "searchPlaceholder": "Identität, Aktion, IP filtern…",
+      "empty": "Keine Ereignisse entsprechen dem aktiven Filter."
+    }
+  },
+  "identities": {
+    "title": "Identitätsanalyse",
+    "subtitle": "Identity DNA Verhaltensprofile, versionierte Baselines und IAM-Berechtigungsdrift.",
+    "searchAria": "Identitäten suchen",
+    "searchPlaceholder": "Rollen oder Teams suchen…",
+    "filterAll": "Alle",
+    "filterElevated": "Erhöht",
+    "filterBaseline": "Baseline",
+    "inventoryTitle": "Maschinenidentitäten",
+    "sortHighestRisk": "Höchstes Risiko",
+    "sortAZ": "A–Z",
+    "emptyFiltered": "Keine Identitäten entsprechen dem aktiven Filter.",
+    "loadingProfile": "Identity DNA Profil wird geladen…",
+    "copyArnAria": "Identitäts-ARN kopieren",
+    "investigateLinked": "Verknüpften Vorfall untersuchen ({{id}})",
+    "recalculate": "Baseline neu berechnen",
+    "updating": "Aktualisiere…",
+    "approveDriftLabel": "Aktuelle Abweichungen in Baseline genehmigen",
+    "stats": {
+      "riskScore": "Risikowert",
+      "baselineVersion": "Baseline-Version",
+      "meanDailyEvents": "Ø Ereignisse/Tag",
+      "baselineSamples": "Baseline-Stichproben"
+    },
+    "hourly": {
+      "title": "Gelerntes Stundenprofil (UTC)",
+      "meta": "Spitze: {{peak}}:00 UTC · Std.-Abw.: {{std}} · Regionen: {{regions}}"
+    },
+    "permissions": {
+      "title": "Berechtigungen vs. Baseline",
+      "driftedCount": "{{count}} abgewichene Berechtigung(en)",
+      "matchesBaseline": "Entspricht Baseline",
+      "approvedTitle": "Baseline v{{version}} genehmigt",
+      "currentTitle": "Aktuell beobachtet",
+      "unbaselined": "nicht in Baseline"
+    },
+    "history": {
+      "title": "Baseline-Versionsverlauf",
+      "versionCount": "{{count}} Version(en)",
+      "active": "Aktiv",
+      "samplesPerms": "{{samples}} Proben · {{perms}} Berecht."
+    },
+    "findings": {
+      "title": "Identitätsfunde",
+      "recorded": "{{count}} erfasst",
+      "empty": "Keine Abweichungen, Drift oder Köder-Treffer für diese Identität.",
+      "confidence": "Konfidenz: {{value}}"
+    },
+    "feedback": {
+      "approved": "Baseline auf v{{version}} aktualisiert und Berechtigungen genehmigt.",
+      "preserved": "Baseline auf v{{version}} aktualisiert; ungenehmigte Drift bleibt markiert."
+    },
+    "errors": {
+      "loadFailed": "Identität konnte nicht geladen werden",
+      "recalcFailed": "Neuberechnung fehlgeschlagen."
+    }
+  },
+  "graph": {
+    "title": "Angriffsgraph-Explorer",
+    "subtitle": "ShadowTrace korreliert Identitäten, API-Aufrufe, IAM-Änderungen, Ressourcen und Köder zu Angriffspfaden.",
+    "selectAria": "Vorfallsgraph auswählen",
+    "noIncidents": "Keine korrelierten Vorfälle",
+    "edgesAll": "Alle Kanten",
+    "edgesObserved": "Beobachtet",
+    "edgesInferred": "Abgeleitet",
+    "legendObserved": "Beobachteter Fakt",
+    "legendInferred": "Abgeleitete Folge",
+    "searchAria": "Knoten im Graphen suchen",
+    "searchPlaceholder": "Knoten suchen (z. B. honey, IAM)…",
+    "openFullInvestigation": "Vollständige Untersuchung",
+    "matches": "Treffer:",
+    "loading": "ShadowTrace-Angriffsgraph wird aufgebaut…",
+    "inspector": {
+      "title": "Knoten- & Beweisinspektor",
+      "subtitle": "Wählen Sie einen Knoten für Attribute und simulierte S3-Beweismetadaten.",
+      "clearAria": "Knotenauswahl aufheben",
+      "rootCause": "Ursachenhypothese",
+      "topology": "Graphtopologie",
+      "topologyValue": "{{nodes}} Knoten · {{edges}} Kanten",
+      "attackStages": "Beobachtete Angriffsphasen",
+      "noSelection": "Kein Vorfallsgraph ausgewählt.",
+      "inspectDna": "Identity DNA prüfen",
+      "evidenceTitle": "Beweisobjekt (simuliertes S3)"
+    },
+    "errors": {
+      "loadFailed": "Angriffsgraph konnte nicht geladen werden."
+    }
+  },
+  "investigation": {
+    "title": "Vorfallsuntersuchung",
+    "subtitle": "Beweisgestützte Ursachenanalyse, erklärbare Risikoberechnung, Zeitachse und verknüpfte Reaktionen.",
+    "chooseAria": "Vorfall auswählen",
+    "noMatching": "Keine passenden Vorfälle",
+    "emptyTitle": "Keine Vorfälle zur Untersuchung",
+    "emptyDesc": "Starten Sie ein Simulationsszenario, um eine Vorfallsakte zu erstellen.",
+    "goToOverview": "Zur Sicherheitsübersicht",
+    "matchingIdentities": "Identitäten nach Schweregrad ({{count}})",
+    "viewAllIdentities": "Alle Identitäten anzeigen",
+    "noMatchingIdentities": "Keine Identität entspricht dem gewählten Filter.",
+    "filteredEmptyTitle": "Keine Vorfälle für die gewählten Schweregrade",
+    "filteredEmptyDesc": "Passen Sie den Filter oben an oder löschen Sie ihn.",
+    "loading": "Untersuchungsakte wird geladen…",
+    "gaugeAria": "Risikowert {{score}} von 100",
+    "explainableRisk": "Erklärbares Risiko",
+    "decoyFloorActive": "Köder-Minimum aktiv",
+    "primaryIdentity": "Hauptidentität:",
+    "statusLabel": "Status:",
+    "attackSequence": "Korrelierte Angriffssequenz",
+    "rootCause": "Ursachenhypothese",
+    "recommendedNext": "Empfohlener nächster Schritt",
+    "reviewLinkedResponses": "Verknüpfte Reaktionen ({{count}})",
+    "riskCalcTitle": "Erklärbare Risikoberechnung",
+    "confidenceLine": "Konfidenz: {{confidence}} · Quelle: deterministische Korrelations-Engine",
+    "limitationPrefix": "Einschränkung: {{text}}",
+    "timeline": {
+      "title": "Chronologische Ereigniszeitachse",
+      "subtitle": "Ereignis anklicken für Details",
+      "eventId": "Ereignis-ID",
+      "resources": "Ressourcen",
+      "userAgent": "User Agent",
+      "fullTimestamp": "Zeitstempel (UTC gesamt)"
+    },
+    "graphTitle": "Korrelierter Angriffsgraph",
+    "openFullExplorer": "Vollständigen Explorer öffnen",
+    "evidenceTitle": "Beweisreferenzen (simuliertes S3)",
+    "linkedResponsesTitle": "Verknüpfte Reaktionsempfehlungen",
+    "noLinkedResponses": "Noch keine Empfehlungen verknüpft.",
+    "errors": {
+      "loadFailed": "Vorfall konnte nicht geladen werden."
+    }
+  },
+  "deception": {
+    "title": "Täuschungszentrum",
+    "subtitle": "Privilegienfreie synthetische Honey-Identitäten zur kontrollierten Erkennung. Echte AWS-Rechte werden nie vergeben.",
+    "summary": {
+      "totalDecoys": "Köder gesamt",
+      "armedCanaries": "Scharfe Canaries",
+      "triggeredAlerts": "Ausgelöste Alarme",
+      "realPrivileges": "Echte Rechte vergeben"
+    },
+    "form": {
+      "title": "Synthetische Honey-Identität erstellen",
+      "subtitle": "Alle Köder sind auf null echte Rechte gesperrt.",
+      "nameLabel": "Ködername",
+      "namePlaceholder": "z. B. prod-root-billing-canary",
+      "nameHint": "Automatisch vorangestellt:",
+      "typeLabel": "Ködertyp",
+      "placementLabel": "Platzierungskontext",
+      "placementPlaceholder": "z. B. Nicht-produktiver Rollenkatalog",
+      "descLabel": "Überwachungszweck",
+      "descPlaceholder": "Beschreiben Sie, welche Aktivität dieser Köder erkennt.",
+      "arnPreview": "Vorschau synthetischer ARN",
+      "creating": "Erstelle…",
+      "submit": "Honey-Identität erstellen"
+    },
+    "inventory": {
+      "title": "Inventar synthetischer Köder",
+      "countMeta": "{{count}} Köder · 0 echte Rechte",
+      "decoyIdentifier": "Köder-Kennung",
+      "hits": "Treffer",
+      "createdBy": "Erstellt von",
+      "copyArnAria": "ARN für {{name}} kopieren",
+      "copyArnTitle": "Synthetischen ARN kopieren"
+    },
+    "events": {
+      "title": "Priorisierte Köder-Ereignisse",
+      "countMeta": "{{count}} Ereignisse",
+      "emptyTitle": "Keine Köder-Interaktionen erfasst",
+      "emptyDesc": "Starten Sie ein Szenario, um kontrollierte Canary-Alarme auszulösen.",
+      "decoy": "Köder",
+      "actor": "Akteur",
+      "openIncident": "Vorfall öffnen"
+    },
+    "validation": {
+      "nameMin": "Der Ködername muss mindestens 3 Zeichen haben.",
+      "placementMin": "Geben Sie den Platzierungsort an.",
+      "descMin": "Beschreiben Sie kurz den Überwachungszweck."
+    },
+    "feedback": {
+      "created": "Synthetischer Köder '{{name}}' ohne echte Rechte erstellt."
+    },
+    "errors": {
+      "createFailed": "Honey-Identität konnte nicht erstellt werden."
+    }
+  },
+  "responses": {
+    "title": "Reaktionszentrum",
+    "subtitle": "Menschliche Freigaben für Vorfallsreaktionen. Eindämmung erfolgt rein simuliert — keine Live-IAM-Richtlinien werden geändert.",
+    "summary": {
+      "pendingReview": "Prüfung ausstehend",
+      "approvedSimulated": "Genehmigt (Simuliert)",
+      "rejected": "Abgelehnt"
+    },
+    "pending": {
+      "title": "Ausstehende menschliche Freigaben",
+      "awaitingCount": "{{filtered}} von {{total}} warten auf Prüfung",
+      "emptyTitle": "Keine offenen Freigaben",
+      "emptyDesc": "Bei kritischen Vorfällen erscheinen sichere Reaktionsempfehlungen hier.",
+      "filteredEmpty": "Keine offenen Aktionen für diesen Schweregrad.",
+      "showAll": "Alle anzeigen",
+      "inspectIncident": "Vorfall prüfen ({{id}})",
+      "noteAria": "Prüfnotiz für {{title}}",
+      "notePlaceholder": "Optionale Begründung…",
+      "reject": "Ablehnen",
+      "approve": "Genehmigen (Simulieren)"
+    },
+    "quickRationales": {
+      "confirmed": "Verdächtige Aktivität bestätigt",
+      "maintenance": "Geplante Wartung / Fehlalarm",
+      "escalated": "An Vorfallsleitung eskaliert"
+    },
+    "history": {
+      "title": "Audit-Verlauf der Reaktionen",
+      "decidedCount": "{{count}} entschieden",
+      "emptyAll": "Noch keine Maßnahmen genehmigt oder abgelehnt.",
+      "emptyFiltered": "Keine {{filter}} Aktionen erfasst.",
+      "reviewer": "Prüfer",
+      "outcome": "Simuliertes Ergebnis"
+    },
+    "feedback": {
+      "approved": "Simulierte Maßnahme genehmigt und im Audit-Verlauf protokolliert.",
+      "rejected": "Empfehlung abgelehnt und protokolliert."
+    },
+    "errors": {
+      "decisionFailed": "Entscheidung konnte nicht gespeichert werden."
+    }
+  },
+  "settings": {
+    "title": "Systemeinstellungen",
+    "subtitle": "Erscheinungsbild, Schwellenwerte, Umgebungsstatus, logische DynamoDB-Zähler und Benchmarks verwalten.",
+    "appearance": {
+      "title": "Darstellung",
+      "subtitle": "Wechseln Sie zwischen Obsidian Dark und Slate Light auf allen Ansichten.",
+      "dark": "Obsidian Dunkel",
+      "light": "Slate Hell"
+    },
+    "thresholds": {
+      "title": "Erkennungsschwellen & Scoring",
+      "subtitle": "Änderungen gelten sofort für neue Ereignisbewertungen.",
+      "loading": "Schwellenwerte werden geladen…",
+      "zScore": "Z-Score-Anomaliegrenze",
+      "window": "Korrelationsfenster (Min.)",
+      "offHours": "Off-Hours-Risikobonus",
+      "decoyFloor": "Köder-Alarm-Mindestwert",
+      "high": "Schwelle für Hoch",
+      "critical": "Schwelle für Kritisch",
+      "autoRecommend": "Menschlich freigegebene Empfehlungen bei hohen und kritischen Vorfällen automatisch vormerken",
+      "saving": "Speichert…",
+      "save": "Schwellenwerte speichern",
+      "confirmReset": "Erneut klicken zum Bestätigen",
+      "resetDb": "Labordatenbank zurücksetzen"
+    },
+    "runtime": {
+      "title": "Laufzeit & AWS-Integrationsbereitschaft",
+      "copySpec": "Spec kopieren",
+      "hideSpec": "OpenAPI ausblenden",
+      "previewSpec": "OpenAPI anzeigen",
+      "loadingSpec": "OpenAPI-Spezifikation wird geladen…",
+      "specError": "/api/v1/openapi.json konnte nicht geladen werden.",
+      "modeLabel": "Aktiver Laufzeitmodus",
+      "modeValue": "local_synthetic (keine AWS-Zugangsdaten nötig)",
+      "authLabel": "Authentifizierungsgrenze",
+      "authCognito": "Amazon Cognito JWT",
+      "authLocal": "Lokaler Bearer-Sitzungs-Emulator",
+      "aiLabel": "KI-Erklärungen (optional)",
+      "aiBedrock": "Amazon Bedrock aktiv",
+      "aiFallback": "Deterministische Engine-Rückfalllogik",
+      "bucketLabel": "Beweis-Bucket (simuliertes S3)"
+    },
+    "tables": {
+      "title": "Logische DynamoDB-Tabellenzähler"
+    },
+    "evaluation": {
+      "title": "Gemessene Evaluationsmetriken",
+      "sampleMeta": "{{total}} Stichproben ({{malicious}} bösartig / {{benign}} gutartig)",
+      "precision": "Präzision",
+      "recall": "Trefferquote",
+      "f1Score": "F1-Wert",
+      "falsePositiveRate": "Fehlalarmrate",
+      "correlationAccuracy": "Korrelationsgenauigkeit",
+      "avgLatency": "Ø Latenz"
+    },
+    "feedback": {
+      "saved": "Schwellenwerte gespeichert und live angewendet."
+    },
+    "errors": {
+      "loadFailed": "Einstellungen konnten nicht geladen werden.",
+      "thresholdOrder": "Der hohe Schwellenwert muss unter dem kritischen liegen.",
+      "saveFailed": "Speichern fehlgeschlagen."
+    }
+  },
+  "toasts": {
+    "stepIngested": "Schritt erfasst: {{title}} ({{stage}}).",
+    "scenarioCompleted": "Szenario abgeschlossen: {{name}}.",
+    "simulationFailed": "Simulation fehlgeschlagen.",
+    "labReset": "Labor auf saubere Baseline zurückgesetzt.",
+    "resetFailed": "Zurücksetzen fehlgeschlagen.",
+    "baselineUpdated": "Identity DNA Baseline aktualisiert.",
+    "thresholdsSaved": "Erkennungsschwellen gespeichert.",
+    "eventsExported": "{{count}} Ereignisse als CSV exportiert.",
+    "dossierExported": "Akte {{id}} exportiert.",
+    "auditExported": "{{count}} Audit-Einträge als CSV exportiert.",
+    "decoyArnCopied": "Köder-ARN kopiert.",
+    "languageChanged": "Sprache auf {{language}} geändert."
+  },
+  "errors": {
+    "apiUnreachable": "Sentinel X Backend-API nicht erreichbar."
+  }
+}

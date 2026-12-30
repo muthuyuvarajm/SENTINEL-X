@@ -3,9 +3,9 @@ import express, { type Request, type Response, type NextFunction } from 'express
 import path from 'node:path';
 import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { z } from 'zod';
-import { SentinelStore } from './server/store';
-import { SIMULATION_SCENARIOS } from './server/simulation';
-import { EVIDENCE_BUCKET } from './server/seed';
+import { SentinelStore } from './server/store.ts';
+import { SIMULATION_SCENARIOS } from './server/simulation.ts';
+import { EVIDENCE_BUCKET } from './server/seed.ts';
 
 const PORT = Number(process.env.PORT || 3000);
 const isProduction = process.env.NODE_ENV === 'production';
@@ -72,7 +72,7 @@ const SimulationRunSchema = z.object({
   mode: z.enum(['full', 'step']).default('full'),
 });
 
-// Simple sliding-window rate limiter (per IP, 180 req/min on /api/v1)
+// Simple sliding-window rate limiter (per IP, 240 req/min on /api/v1)
 const rateBuckets = new Map<string, number[]>();
 const RATE_LIMIT = 240;
 const RATE_WINDOW_MS = 60_000;

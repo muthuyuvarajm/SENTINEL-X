@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Check, Copy, Plus } from 'lucide-react';
 import type { HoneyIdentityRecord, HoneyInteractionEvent } from '../../shared/types';
 import { api } from '../../lib/api';
 import { copyText } from '../../lib/download';
-import { decoyTypeLabel, formatUtcTime, severityColorClass, severityLabel } from '../../lib/format';
+import { decoyTypeLabel, formatUtcTime, severityColorClass, severityLabel, statusLabel } from '../../lib/format';
 
 interface DeceptionPageProps {
   honeyIdentities: HoneyIdentityRecord[];
@@ -22,6 +23,7 @@ export function DeceptionPage({
   onInspectIdentityByName,
   onNotify,
 }: DeceptionPageProps) {
+  const { t } = useTranslation();
   const [name, setName] = useState('');
   const [decoyType, setDecoyType] = useState<HoneyIdentityRecord['decoyType']>('iam_role_canary');
   const [placement, setPlacement] = useState('');
@@ -34,7 +36,7 @@ export function DeceptionPage({
   const handleCopyArn = async (id: string, arn: string) => {
     await copyText(arn);
     setCopiedId(id);
-    onNotify?.('Synthetic decoy ARN copied to clipboard.', 'info');
+    onNotify?.(t('toasts.decoyArnCopied'), 'info');
     window.setTimeout(() => setCopiedId(null), 1600);
   };
 
@@ -60,15 +62,15 @@ export function DeceptionPage({
     setSuccess(null);
 
     if (name.trim().length < 3) {
-      setError('Decoy name must be at least 3 characters (letters, numbers, hyphens, underscores).');
+      setError(t('deception.validation.nameMin'));
       return;
     }
     if (placement.trim().length < 3) {
-      setError('Specify where the synthetic decoy identifier is placed.');
+      setError(t('deception.validation.placementMin'));
       return;
     }
     if (description.trim().length < 5) {
-      setError('Provide a short description of what this canary monitors.');
+      setError(t('deception.validation.descMin'));
       return;
     }
 
@@ -80,13 +82,13 @@ export function DeceptionPage({
         placement: placement.trim(),
         description: description.trim(),
       });
-      setSuccess(`Created synthetic decoy '${res.honeyIdentity.name}' with zero real permissions.`);
+      setSuccess(t('deception.feedback.created', { name: res.honeyIdentity.name }));
       setName('');
       setPlacement('');
       setDescription('');
       onRefresh();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to create synthetic honey identity.');
+      setError(err instanceof Error ? err.message : t('deception.errors.createFailed'));
     } finally {
       setSubmitting(false);
     }
@@ -95,23 +97,23 @@ export function DeceptionPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">Deception Center</h1>
+        <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">{t('deception.title')}</h1>
         <p className="text-sm text-[var(--sx-text-muted)] mt-1">
-          Non-privileged synthetic honey identities designed strictly for controlled decoy monitoring. Real AWS credentials and IAM permissions are never granted.
+          {t('deception.subtitle')}
         </p>
       </div>
 
       {/* Hairline Summary Strip */}
       <section className="sx-panel grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--sx-border)]">
         {[
-          { label: 'Total Decoys', value: honeyIdentities.length, tone: 'text-[var(--sx-text)]' },
-          { label: 'Armed Canaries', value: armedCount, tone: 'text-[#15803D] dark:text-[#4ADE80]' },
+          { label: t('deception.summary.totalDecoys'), value: honeyIdentities.length, tone: 'text-[var(--sx-text)]' },
+          { label: t('deception.summary.armedCanaries'), value: armedCount, tone: 'text-[#15803D] dark:text-[#4ADE80]' },
           {
-            label: 'Triggered Alerts',
+            label: t('deception.summary.triggeredAlerts'),
             value: triggeredCount,
             tone: triggeredCount > 0 ? 'text-[#DC2626] dark:text-[#F87171]' : 'text-[var(--sx-text)]',
           },
-          { label: 'Real Privileges Granted', value: 0, tone: 'text-[var(--sx-accent)]' },
+          { label: t('deception.summary.realPrivileges'), value: 0, tone: 'text-[var(--sx-accent)]' },
         ].map((item) => (
           <div key={item.label} className="px-5 py-4">
             <p className="text-xs text-[var(--sx-text-muted)]">{item.label}</p>
@@ -126,9 +128,9 @@ export function DeceptionPage({
         {/* Create Decoy Form */}
         <form onSubmit={handleSubmit} noValidate className="sx-panel p-6 space-y-4">
           <div className="space-y-1">
-            <h2 className="text-sm font-semibold text-[var(--sx-text)]">Create Synthetic Honey Identity</h2>
+            <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('deception.form.title')}</h2>
             <p className="text-xs text-[var(--sx-text-muted)]">
-              All decoys are locked to zero real privileges (simulated canary ARNs only).
+              {t('deception.form.subtitle')}
             </p>
           </div>
 
@@ -151,24 +153,24 @@ export function DeceptionPage({
 
           <div className="space-y-1.5">
             <label htmlFor="honey-name" className="block text-xs font-medium text-[var(--sx-text-secondary)]">
-              Decoy Name
+              {t('deception.form.nameLabel')}
             </label>
             <input
               id="honey-name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="e.g. prod-root-billing-canary"
+              placeholder={t('deception.form.namePlaceholder')}
               className="sx-input w-full px-3 py-2 text-xs min-h-[38px]"
             />
             <p className="text-[11px] text-[var(--sx-text-muted)]">
-              Automatically prefixed with <span className="font-mono text-[var(--sx-text-secondary)]">honey-</span>.
+              {t('deception.form.nameHint')} <span className="font-mono text-[var(--sx-text-secondary)]">honey-</span>.
             </p>
           </div>
 
           <div className="space-y-1.5">
             <label htmlFor="honey-type" className="block text-xs font-medium text-[var(--sx-text-secondary)]">
-              Decoy Type
+              {t('deception.form.typeLabel')}
             </label>
             <select
               id="honey-type"
@@ -176,42 +178,42 @@ export function DeceptionPage({
               onChange={(e) => setDecoyType(e.target.value as HoneyIdentityRecord['decoyType'])}
               className="sx-input w-full px-3 py-2 text-xs min-h-[38px]"
             >
-              <option value="iam_role_canary">IAM Role Canary</option>
-              <option value="service_account_canary">Service Account Canary</option>
-              <option value="secret_alias_canary">Secret Alias Canary</option>
+              <option value="iam_role_canary">{decoyTypeLabel('iam_role_canary', t)}</option>
+              <option value="service_account_canary">{decoyTypeLabel('service_account_canary', t)}</option>
+              <option value="secret_alias_canary">{decoyTypeLabel('secret_alias_canary', t)}</option>
             </select>
           </div>
 
           <div className="space-y-1.5">
             <label htmlFor="honey-placement" className="block text-xs font-medium text-[var(--sx-text-secondary)]">
-              Placement Context
+              {t('deception.form.placementLabel')}
             </label>
             <input
               id="honey-placement"
               type="text"
               value={placement}
               onChange={(e) => setPlacement(e.target.value)}
-              placeholder="e.g. Non-production role catalog"
+              placeholder={t('deception.form.placementPlaceholder')}
               className="sx-input w-full px-3 py-2 text-xs min-h-[38px]"
             />
           </div>
 
           <div className="space-y-1.5">
             <label htmlFor="honey-desc" className="block text-xs font-medium text-[var(--sx-text-secondary)]">
-              Monitoring Purpose
+              {t('deception.form.descLabel')}
             </label>
             <textarea
               id="honey-desc"
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder="Describe what suspicious interaction this decoy detects."
+              placeholder={t('deception.form.descPlaceholder')}
               className="sx-input w-full px-3 py-2 text-xs"
             />
           </div>
 
           <div className="pt-2 border-t border-[var(--sx-border)] space-y-1">
-            <p className="text-[11px] text-[var(--sx-text-muted)]">Generated Synthetic ARN Preview</p>
+            <p className="text-[11px] text-[var(--sx-text-muted)]">{t('deception.form.arnPreview')}</p>
             <p className="font-mono text-[11px] text-[var(--sx-accent)] break-all leading-relaxed">
               {previewArn}
             </p>
@@ -223,7 +225,7 @@ export function DeceptionPage({
             className="sx-btn-primary w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs disabled:opacity-60 min-h-[40px]"
           >
             <Plus className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{submitting ? 'Creating…' : 'Create Honey Identity'}</span>
+            <span>{submitting ? t('deception.form.creating') : t('deception.form.submit')}</span>
           </button>
         </form>
 
@@ -231,20 +233,20 @@ export function DeceptionPage({
         <div className="min-w-0 space-y-6">
           <section className="sx-panel overflow-hidden">
             <div className="px-5 py-4 border-b border-[var(--sx-border)] flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[var(--sx-text)]">Synthetic Decoy Inventory</h2>
+              <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('deception.inventory.title')}</h2>
               <span className="text-xs text-[var(--sx-text-muted)] tabular-nums">
-                {honeyIdentities.length} decoys · 0 real permissions
+                {t('deception.inventory.countMeta', { count: honeyIdentities.length })}
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-[var(--sx-border)] text-[var(--sx-text-muted)]">
-                    <th className="py-2.5 pl-5 pr-3 font-medium">Decoy Identifier</th>
-                    <th className="py-2.5 px-3 font-medium">Type</th>
-                    <th className="py-2.5 px-3 font-medium">Status</th>
-                    <th className="py-2.5 px-3 font-medium text-right">Hits</th>
-                    <th className="py-2.5 pl-3 pr-5 font-medium">Created By</th>
+                    <th className="py-2.5 pl-5 pr-3 font-medium">{t('deception.inventory.decoyIdentifier')}</th>
+                    <th className="py-2.5 px-3 font-medium">{t('common.type')}</th>
+                    <th className="py-2.5 px-3 font-medium">{t('common.status')}</th>
+                    <th className="py-2.5 px-3 font-medium text-right">{t('deception.inventory.hits')}</th>
+                    <th className="py-2.5 pl-3 pr-5 font-medium">{t('deception.inventory.createdBy')}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--sx-border)]">
@@ -264,8 +266,8 @@ export function DeceptionPage({
                           <button
                             type="button"
                             onClick={() => void handleCopyArn(h.id, h.syntheticArn)}
-                            aria-label={`Copy ARN for ${h.name}`}
-                            title="Copy synthetic ARN"
+                            aria-label={t('deception.inventory.copyArnAria', { name: h.name })}
+                            title={t('deception.inventory.copyArnTitle')}
                             className="text-[var(--sx-text-muted)] hover:text-[var(--sx-accent)] shrink-0 transition-colors"
                           >
                             {copiedId === h.id ? (
@@ -277,7 +279,7 @@ export function DeceptionPage({
                         </div>
                       </td>
                       <td className="py-3 px-3 text-[var(--sx-text-secondary)] whitespace-nowrap">
-                        {decoyTypeLabel(h.decoyType)}
+                        {decoyTypeLabel(h.decoyType, t)}
                       </td>
                       <td
                         className={`py-3 px-3 font-medium whitespace-nowrap ${
@@ -286,7 +288,7 @@ export function DeceptionPage({
                             : 'text-[#15803D] dark:text-[#4ADE80]'
                         }`}
                       >
-                        {h.status === 'triggered' ? 'Triggered' : 'Armed'}
+                        {statusLabel(h.status === 'triggered' ? 'triggered' : 'armed', t)}
                       </td>
                       <td className="py-3 px-3 text-right font-mono tabular-nums text-[var(--sx-text)]">
                         {h.interactionCount}
@@ -301,14 +303,16 @@ export function DeceptionPage({
 
           <section className="sx-panel overflow-hidden">
             <div className="px-5 py-4 border-b border-[var(--sx-border)] flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-[var(--sx-text)]">High-Priority Decoy Interaction Events</h2>
-              <span className="text-xs text-[var(--sx-text-muted)] tabular-nums">{honeyEvents.length} events</span>
+              <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('deception.events.title')}</h2>
+              <span className="text-xs text-[var(--sx-text-muted)] tabular-nums">
+                {t('deception.events.countMeta', { count: honeyEvents.length })}
+              </span>
             </div>
             {honeyEvents.length === 0 ? (
               <div className="p-8 text-center">
-                <p className="text-sm text-[var(--sx-text)] font-medium">No decoy interactions recorded</p>
+                <p className="text-sm text-[var(--sx-text)] font-medium">{t('deception.events.emptyTitle')}</p>
                 <p className="text-xs text-[var(--sx-text-muted)] mt-1">
-                  Run a simulation scenario to trigger controlled interaction alerts against a synthetic canary.
+                  {t('deception.events.emptyDesc')}
                 </p>
               </div>
             ) : (
@@ -316,12 +320,12 @@ export function DeceptionPage({
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-[var(--sx-border)] text-[var(--sx-text-muted)]">
-                      <th className="py-2.5 pl-4 pr-2.5 font-medium whitespace-nowrap">Time (UTC)</th>
-                      <th className="py-2.5 px-2.5 font-medium">Decoy</th>
-                      <th className="py-2.5 px-2.5 font-medium">Actor</th>
-                      <th className="py-2.5 px-2.5 font-medium">Action</th>
-                      <th className="py-2.5 px-2.5 font-medium">Severity</th>
-                      <th className="py-2.5 pl-2.5 pr-4 font-medium text-right whitespace-nowrap">Incident</th>
+                      <th className="py-2.5 pl-4 pr-2.5 font-medium whitespace-nowrap">{t('common.timeUtc')}</th>
+                      <th className="py-2.5 px-2.5 font-medium">{t('deception.events.decoy')}</th>
+                      <th className="py-2.5 px-2.5 font-medium">{t('deception.events.actor')}</th>
+                      <th className="py-2.5 px-2.5 font-medium">{t('common.action')}</th>
+                      <th className="py-2.5 px-2.5 font-medium">{t('common.severity')}</th>
+                      <th className="py-2.5 pl-2.5 pr-4 font-medium text-right whitespace-nowrap">{t('common.incident')}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--sx-border)]">
@@ -354,7 +358,7 @@ export function DeceptionPage({
                         </td>
                         <td className="py-3 px-2.5 text-[var(--sx-text-secondary)] whitespace-nowrap">{ev.action}</td>
                         <td className={`py-3 px-2.5 font-medium whitespace-nowrap ${severityColorClass(ev.severity)}`}>
-                          {severityLabel(ev.severity)}
+                          {severityLabel(ev.severity, t)}
                         </td>
                         <td className="py-3 pl-2.5 pr-4 text-right">
                           {ev.incidentId ? (
@@ -363,7 +367,7 @@ export function DeceptionPage({
                               onClick={() => onInspectIncident(ev.incidentId!)}
                               className="text-[var(--sx-accent)] hover:opacity-80 font-medium whitespace-nowrap transition-opacity"
                             >
-                              Open Incident
+                              {t('deception.events.openIncident')}
                             </button>
                           ) : (
                             <span className="text-[var(--sx-text-muted)]">—</span>

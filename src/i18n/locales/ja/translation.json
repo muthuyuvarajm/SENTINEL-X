@@ -1,0 +1,622 @@
+{
+  "common": {
+    "all": "すべて",
+    "cancel": "キャンセル",
+    "clear": "クリア",
+    "close": "閉じる",
+    "copied": "コピー完了",
+    "copyArn": "ARN をコピー",
+    "copyJson": "JSON",
+    "copySha256": "SHA-256",
+    "exportCsv": "CSV 出力",
+    "exportJson": "JSON 出力",
+    "guide": "ガイド",
+    "loading": "読み込み中…",
+    "reset": "リセット",
+    "resetFilters": "フィルターをリセット",
+    "retry": "再試行",
+    "running": "実行中…",
+    "simulatedOnly": "シミュレーション専用",
+    "startSimulation": "シミュレーション開始",
+    "stepEvent": "1ステップ実行",
+    "runScenario": "シナリオ実行",
+    "dismissNotification": "通知を閉じる",
+    "utc": "UTC",
+    "time": "時刻",
+    "timeUtc": "時刻 (UTC)",
+    "status": "ステータス",
+    "severity": "深刻度",
+    "risk": "リスク",
+    "action": "アクション",
+    "actions": "操作",
+    "identity": "ID",
+    "incident": "インシデント",
+    "events": "イベント",
+    "findings": "検出事項",
+    "roles": "ロール",
+    "decoys": "デコイ",
+    "region": "リージョン",
+    "sourceIp": "送信元 IP",
+    "origin": "発生元",
+    "operation": "操作",
+    "timestamp": "タイムスタンプ",
+    "team": "チーム",
+    "type": "種別",
+    "sort": "並び替え"
+  },
+  "language": {
+    "label": "言語",
+    "selectAria": "Webサイトの言語を選択",
+    "menuAria": "利用可能な言語",
+    "searchPlaceholder": "言語を検索…",
+    "noResults": "一致する言語が見つかりません。",
+    "current": "選択中",
+    "hint": "設定はブラウザにローカル保存されます"
+  },
+  "nav": {
+    "brand": "Sentinel X",
+    "mainNavAria": "メインナビゲーション",
+    "mobileNavAria": "モバイルナビゲーション",
+    "openMenu": "ナビゲーションメニューを開く",
+    "closeMenu": "ナビゲーションメニューを閉じる",
+    "quickJump": "クイック検索…",
+    "howToUse": "使い方ガイド",
+    "howToUseTitle": "Sentinel X の使い方",
+    "resetLab": "ラボをリセット",
+    "switchToLight": "ライトモードへ切り替え",
+    "switchToDark": "ダークモードへ切り替え",
+    "lightMode": "ライトモード",
+    "darkMode": "ダークモード",
+    "switchToLightFull": "ライトモードに切り替える",
+    "switchToDarkFull": "ダークモードに切り替える",
+    "roleSocLead": "SOC リード",
+    "roleAnalyst": "アナリスト",
+    "roleLab": "ラボ",
+    "groups": {
+      "Operations": "運用",
+      "Detection": "検出",
+      "Investigation": "調査",
+      "Platform": "プラットフォーム"
+    },
+    "pages": {
+      "overview": "セキュリティ概要",
+      "identities": "ID インテリジェンス",
+      "graph": "攻撃グラフエクスプローラー",
+      "investigation": "インシデント調査",
+      "deception": "ディセプションセンター",
+      "responses": "レスポンスセンター",
+      "settings": "システム設定"
+    },
+    "short": {
+      "overview": "概要",
+      "identities": "ID",
+      "graph": "攻撃グラフ",
+      "investigation": "インシデント",
+      "deception": "ディセプション",
+      "responses": "対応",
+      "settings": "設定"
+    }
+  },
+  "severity": {
+    "critical": "重大",
+    "high": "高",
+    "moderate": "中",
+    "low": "低"
+  },
+  "category": {
+    "behavioral_anomaly": "振る舞い異常",
+    "permission_drift": "権限ドリフト",
+    "honey_interaction": "ハニーデコイ接触",
+    "attack_path": "攻撃パス"
+  },
+  "decoyType": {
+    "iam_role_canary": "IAM ロールカナリア",
+    "service_account_canary": "サービスアカウントカナリア",
+    "secret_alias_canary": "シークレットエイリアスカナリア"
+  },
+  "identityType": {
+    "iam_role": "IAM ロール",
+    "lambda_role": "Lambda ロール",
+    "service_user": "サービスユーザー",
+    "ci_runner": "CI ランナー",
+    "ecs_task": "ECS タスク"
+  },
+  "responseAction": {
+    "restrict_identity": "ID を制限",
+    "review_permissions": "権限を確認",
+    "revoke_session": "セッションを失効",
+    "investigate_resource": "リソースを調査"
+  },
+  "status": {
+    "pending": "承認待ち",
+    "approved": "承認済み",
+    "rejected": "却下",
+    "open": "未対応",
+    "investigating": "調査中",
+    "contained": "封じ込め済み",
+    "resolved": "解決済み",
+    "armed": "待機中",
+    "triggered": "検知済み",
+    "active": "有効",
+    "restricted_sim": "制限中 (Sim)",
+    "completed": "完了",
+    "idle": "待機",
+    "running": "実行中",
+    "allowed": "許可",
+    "denied": "拒否",
+    "observed": "観測済み",
+    "inferred": "推測",
+    "high": "高",
+    "medium": "中",
+    "low": "低"
+  },
+  "origin": {
+    "all": "すべて",
+    "simulated": "シミュレーション",
+    "simulatedAttack": "模擬攻撃",
+    "baseline": "ベースライン",
+    "ingested": "取り込み"
+  },
+  "entityType": {
+    "identity": "ID",
+    "api_operation": "API 操作",
+    "permission_change": "IAM 変更",
+    "resource": "リソース",
+    "honey_identity": "ハニーデコイ",
+    "finding": "検出事項",
+    "incident": "インシデント",
+    "event": "イベント"
+  },
+  "resetDialog": {
+    "title": "シミュレーション用ラボ DB をリセットしますか？",
+    "description": "模擬攻撃イベント、相関インシデント、デコイ操作ログ、承認待ち対応を消去し、初期ベースラインに戻します。",
+    "confirm": "ラボデータをリセット"
+  },
+  "commandPalette": {
+    "ariaLabel": "クイック検索パレット",
+    "placeholder": "操作を実行、またはページ・ID・インシデントへ移動…",
+    "noResults": "一致する操作、ページ、ID、インシデントがありません。",
+    "footerHint": "↑↓ で移動、Enter で実行",
+    "groups": {
+      "quickActions": "クイック操作",
+      "navigation": "ナビゲーション",
+      "incidents": "インシデント",
+      "identities": "ID"
+    },
+    "actions": {
+      "runSimulation": "攻撃シミュレーションを実行",
+      "runSimulationMeta": "実行",
+      "stepSimulation": "次のシミュレーションイベントを実行",
+      "stepSimulationMeta": "逐次",
+      "switchToLight": "ライト Slate テーマに切り替え",
+      "switchToDark": "ダーク Obsidian テーマに切り替え",
+      "appearanceMeta": "外観",
+      "openGuide": "使い方ガイドを開く",
+      "helpMeta": "ヘルプ",
+      "resetLab": "ラボ DB をリセット",
+      "confirmMeta": "確認"
+    }
+  },
+  "howToUse": {
+    "title": "Sentinel X の使い方",
+    "subtitle": "異常検出、攻撃経路の再構築、シミュレーション対応の承認フローを素早く把握できます。",
+    "closeAria": "ガイドを閉じる",
+    "shortcutsTitle": "ショートカットとヒント",
+    "shortcutPalette": "クイック検索・操作",
+    "shortcutClose": "モーダルを閉じる",
+    "historyHint": "ブラウザの戻る/進むおよび再読み込み時は URL ハッシュで表示位置を保持します。",
+    "safetyTitle": "安全なシミュレーションモード",
+    "safetyDescription": "テレメトリ、ハニーデコイ、封じ込め承認はすべてローカルの合成データで動作し、本番 AWS IAM ロールは一切変更されません。",
+    "safetyResetPrefix": "いつでも",
+    "safetyResetSuffix": "から初期ベースラインデータへ戻せます。",
+    "gotIt": "了解",
+    "runDemo": "デモシナリオを実行",
+    "steps": {
+      "s1Title": "模擬クラウド攻撃を生成",
+      "s1Desc": "上部バーの「シミュレーション開始」をクリックするか、概要画面からシナリオを実行します。",
+      "s2Title": "深刻度でフィルター",
+      "s2Desc": "概要・調査画面の深刻度フィルター（重大・高・中・低）で対象を絞り込みます。",
+      "s3Title": "Identity DNA と権限ドリフトを確認",
+      "s3Desc": "ロール名をクリックして UTC ベースライン、IAM 差分 (= / +)、ARN を確認します。",
+      "s4Title": "ShadowTrace 攻撃グラフを追跡",
+      "s4Desc": "観測済み・推測エッジの切り替え、ノード検索、S3 証跡の SHA-256 / JSON コピーが可能です。",
+      "s5Title": "根本原因を調査して証跡を出力",
+      "s5Desc": "リスク要因 (B, P, A, D, C) をクリックして寄与度を確認し、JSON / CSV を出力できます。",
+      "s6Title": "デコイと安全な対応を管理",
+      "s6Desc": "権限ゼロのカナリア警告を確認し、レスポンスセンターで模擬封じ込めを承認/却下します。"
+    }
+  },
+  "severityFilter": {
+    "ariaLabel": "リスク深刻度でインシデントと ID を絞り込み",
+    "groupAria": "リスク深刻度レベル",
+    "label": "深刻度",
+    "showing": "表示中",
+    "incidentsWord": "インシデント",
+    "identitiesWord": "ID",
+    "unitHint": "(件/ID)",
+    "tooltip": "{{severity}}: インシデント {{incidents}} 件 / ID {{identities}} 件"
+  },
+  "graphCanvas": {
+    "riskValue": "リスク {{score}}/100",
+    "emptyTitle": "相関攻撃グラフはまだありません",
+    "emptyDesc": "シミュレーションシナリオを実行して ShadowTrace グラフを生成してください。"
+  },
+  "overview": {
+    "eyebrow": "Sentinel X · シミュレーションラボ環境（合成 CloudTrail テレメトリ）",
+    "headline": "逸脱を検出し、攻撃を再構築し、対応を推奨する。",
+    "subheadline": "振る舞いベースライン、IAM 権限ドリフト、ハニーデコイ、人手承認ワークフローを統合した ID 起点のインシデント相関。",
+    "scenarioLabel": "シミュレーションシナリオ",
+    "scenarioMeta": "{{steps}} ステップ · 対象:",
+    "kpi": {
+      "monitoredIdentities": "監視対象 ID",
+      "highRiskSub": "高リスク {{count}} 件",
+      "activeIncidents": "有効なインシデント",
+      "awaitingApprovalSub": "承認待ち {{count}} 件",
+      "criticalFindings": "重大な検出",
+      "totalFindingsSub": "合計 {{count}} 件",
+      "decoyInteractions": "デコイ接触数",
+      "syntheticEventsSub": "合成イベント {{count}} 件"
+    },
+    "progress": {
+      "lastScenario": "直近シナリオ: {{name}}",
+      "summary": "進捗 {{current}}/{{total}} ステップ · 状態:",
+      "target": "対象: {{name}}",
+      "exploreGraph": "攻撃グラフを開く"
+    },
+    "charts": {
+      "riskDistribution": "ID リスク分布",
+      "rolesCount": "{{count}} ロール",
+      "eventVolume": "セキュリティイベント量",
+      "eventVolumeSub": "ベースライン vs 不審検知 (UTC)",
+      "normalSeries": "ベースライン / 正常",
+      "suspiciousSeries": "不審フラグ"
+    },
+    "incidents": {
+      "title": "相関インシデント",
+      "openInvestigation": "調査ビューを開く",
+      "emptyTitle": "有効なインシデントはありません",
+      "emptyDesc": "すべての監視対象 ID が Identity DNA ベースラインに一致しています。",
+      "filteredEmptyTitle": "選択した深刻度に一致するインシデントがありません",
+      "filteredEmptyDesc": "上の深刻度フィルターを調整またはクリアしてください。",
+      "runSelected": "選択中のシナリオを実行",
+      "clearFilter": "フィルターをクリア",
+      "investigate": "調査する",
+      "inspectIdentityTitle": "{{name}} の Identity DNA を確認",
+      "metaLine": "イベント {{events}} 件 · 検出 {{findings}} 件 ·"
+    },
+    "identities": {
+      "title": "監視対象 ID",
+      "shownCount": "{{total}} 件中 {{shown}} 件を表示",
+      "openIntelligence": "ID インテリジェンスを開く",
+      "emptyFiltered": "選択した深刻度に一致する ID がありません"
+    },
+    "signalMix": {
+      "title": "シグナル別検出数",
+      "subtitle": "Identity DNA、IAM ドリフト、ハニーデコイの内訳。"
+    },
+    "benchmarks": {
+      "title": "実測検出ベンチマーク",
+      "subtitle": "ラベル付き合成イベント {{count}} 件でのライブ評価。",
+      "precisionRecall": "適合率 / 再現率",
+      "f1Score": "F1 スコア",
+      "falsePositiveRate": "誤検知率",
+      "avgLatency": "平均レイテンシ",
+      "loading": "ベンチマークを読み込み中…"
+    },
+    "recentEvents": {
+      "title": "最近のセキュリティイベント",
+      "shownCount": "{{total}} 件中 {{shown}} 件を表示",
+      "searchAria": "最近のイベントを絞り込み",
+      "searchPlaceholder": "ID・操作・IP で絞り込み…",
+      "empty": "条件に一致するイベントがありません。"
+    }
+  },
+  "identities": {
+    "title": "ID インテリジェンス",
+    "subtitle": "Identity DNA 振る舞いプロファイル、バージョン管理ベースライン、IAM 権限ドリフト追跡。",
+    "searchAria": "ID を検索",
+    "searchPlaceholder": "ロールまたはチームを検索…",
+    "filterAll": "すべて",
+    "filterElevated": "高リスク",
+    "filterBaseline": "ベースライン",
+    "inventoryTitle": "マシン ID 一覧",
+    "sortHighestRisk": "リスク高順",
+    "sortAZ": "A–Z",
+    "emptyFiltered": "条件に一致する ID がありません。",
+    "loadingProfile": "Identity DNA プロファイルを読み込み中…",
+    "copyArnAria": "ID の ARN をコピー",
+    "investigateLinked": "関連インシデントを調査 ({{id}})",
+    "recalculate": "ベースライン再計算",
+    "updating": "更新中…",
+    "approveDriftLabel": "現在の追加権限をベースラインとして承認",
+    "stats": {
+      "riskScore": "リスクスコア",
+      "baselineVersion": "ベースライン版",
+      "meanDailyEvents": "平均日次イベント",
+      "baselineSamples": "サンプル数"
+    },
+    "hourly": {
+      "title": "学習済み時間帯別アクティビティ (UTC)",
+      "meta": "ピーク: {{peak}}:00 UTC · 標準偏差: {{std}} · リージョン: {{regions}}"
+    },
+    "permissions": {
+      "title": "権限 vs ベースライン",
+      "driftedCount": "{{count}} 件の権限ドリフト",
+      "matchesBaseline": "ベースライン一致",
+      "approvedTitle": "ベースライン v{{version}} 承認済み",
+      "currentTitle": "現在の観測値",
+      "unbaselined": "未登録"
+    },
+    "history": {
+      "title": "ベースライン履歴",
+      "versionCount": "{{count}} バージョン",
+      "active": "有効",
+      "samplesPerms": "{{samples}} サンプル · {{perms}} 権限"
+    },
+    "findings": {
+      "title": "ID 検出事項",
+      "recorded": "{{count}} 件記録",
+      "empty": "この ID に異常や権限ドリフト、デコイ接触は記録されていません。",
+      "confidence": "信頼度: {{value}}"
+    },
+    "feedback": {
+      "approved": "現在の権限を承認してベースラインを v{{version}} に更新しました。",
+      "preserved": "ベースラインを v{{version}} に更新しました（未承認のドリフトは継続検出されます）。"
+    },
+    "errors": {
+      "loadFailed": "ID の読み込みに失敗しました",
+      "recalcFailed": "ベースライン再計算に失敗しました。"
+    }
+  },
+  "graph": {
+    "title": "攻撃グラフエクスプローラー",
+    "subtitle": "ShadowTrace が ID、API 操作、IAM 変更、リソース、デコイ検知を時系列の攻撃経路に相関付けます。",
+    "selectAria": "インシデントグラフを選択",
+    "noIncidents": "相関インシデントなし",
+    "edgesAll": "全エッジ",
+    "edgesObserved": "観測済み",
+    "edgesInferred": "推測",
+    "legendObserved": "観測事実",
+    "legendInferred": "推測シーケンス",
+    "searchAria": "グラフ内ノードを検索",
+    "searchPlaceholder": "ノードを検索 (例: honey, IAM)…",
+    "openFullInvestigation": "詳細調査を開く",
+    "matches": "一致:",
+    "loading": "ShadowTrace 攻撃グラフを再構築中…",
+    "inspector": {
+      "title": "ノード・証跡インスペクター",
+      "subtitle": "ノードを選択して属性と模擬 S3 証跡メタデータを確認できます。",
+      "clearAria": "選択ノードを解除",
+      "rootCause": "根本原因仮説",
+      "topology": "グラフトポロジー",
+      "topologyValue": "ノード {{nodes}} · エッジ {{edges}}",
+      "attackStages": "観測された攻撃ステージ",
+      "noSelection": "グラフが選択されていません。",
+      "inspectDna": "Identity DNA を確認",
+      "evidenceTitle": "証跡オブジェクト（模擬 S3）"
+    },
+    "errors": {
+      "loadFailed": "攻撃グラフを読み込めませんでした。"
+    }
+  },
+  "investigation": {
+    "title": "インシデント調査",
+    "subtitle": "根拠付きの根本原因仮説、説明可能なリスク算出内訳、展開可能なタイムライン、関連対応。",
+    "chooseAria": "インシデントを選択",
+    "noMatching": "一致するインシデントなし",
+    "emptyTitle": "調査可能なインシデントがありません",
+    "emptyDesc": "シミュレーションシナリオを実行して相関インシデントを生成してください。",
+    "goToOverview": "セキュリティ概要へ",
+    "matchingIdentities": "深刻度一致の ID ({{count}})",
+    "viewAllIdentities": "すべての ID を表示",
+    "noMatchingIdentities": "選択中の深刻度フィルターに一致する ID がありません。",
+    "filteredEmptyTitle": "選択した深刻度に一致するインシデントがありません",
+    "filteredEmptyDesc": "上の深刻度フィルターを調整またはクリアしてください。",
+    "loading": "調査ファイルを読み込み中…",
+    "gaugeAria": "リスクスコア 100 点中 {{score}}",
+    "explainableRisk": "説明可能リスク",
+    "decoyFloorActive": "デコイ下限適用中",
+    "primaryIdentity": "主対象 ID:",
+    "statusLabel": "状態:",
+    "attackSequence": "相関攻撃シーケンス",
+    "rootCause": "根本原因仮説",
+    "recommendedNext": "推奨される次の対応",
+    "reviewLinkedResponses": "関連する対応を確認 ({{count}})",
+    "riskCalcTitle": "説明可能リスク算出",
+    "confidenceLine": "信頼度: {{confidence}} · 算出元: 決定論的相関エンジン",
+    "limitationPrefix": "制約: {{text}}",
+    "timeline": {
+      "title": "時系列イベントタイムライン",
+      "subtitle": "イベントをクリックして詳細を展開",
+      "eventId": "イベント ID",
+      "resources": "リソース",
+      "userAgent": "User Agent",
+      "fullTimestamp": "タイムスタンプ (UTC)"
+    },
+    "graphTitle": "相関攻撃グラフ",
+    "openFullExplorer": "フルエクスプローラーを開く",
+    "evidenceTitle": "証跡参照（模擬 S3）",
+    "linkedResponsesTitle": "関連する対応推奨",
+    "noLinkedResponses": "関連付けられた対応推奨はまだありません。",
+    "errors": {
+      "loadFailed": "インシデントを読み込めませんでした。"
+    }
+  },
+  "deception": {
+    "title": "ディセプションセンター",
+    "subtitle": "監視専用の権限ゼロ合成ハニー ID です。実際の AWS 認証情報や IAM 権限は一切付与されません。",
+    "summary": {
+      "totalDecoys": "デコイ総数",
+      "armedCanaries": "待機カナリア",
+      "triggeredAlerts": "検知アラート",
+      "realPrivileges": "付与された実権限"
+    },
+    "form": {
+      "title": "合成ハニー ID を作成",
+      "subtitle": "すべてのデコイは実権限ゼロ（模擬カナリア ARN のみ）に固定されます。",
+      "nameLabel": "デコイ名",
+      "namePlaceholder": "例: prod-root-billing-canary",
+      "nameHint": "自動で先頭に付与:",
+      "typeLabel": "デコイ種別",
+      "placementLabel": "配置コンテキスト",
+      "placementPlaceholder": "例: 非本番ロールカタログ",
+      "descLabel": "監視目的",
+      "descPlaceholder": "どの不審操作を検知するデコイか記入してください。",
+      "arnPreview": "生成される合成 ARN プレビュー",
+      "creating": "作成中…",
+      "submit": "ハニー ID を作成"
+    },
+    "inventory": {
+      "title": "合成デコイ一覧",
+      "countMeta": "{{count}} デコイ · 実権限 0",
+      "decoyIdentifier": "デコイ識別子",
+      "hits": "ヒット",
+      "createdBy": "作成者",
+      "copyArnAria": "{{name}} の ARN をコピー",
+      "copyArnTitle": "合成 ARN をコピー"
+    },
+    "events": {
+      "title": "優先度の高いデコイ接触イベント",
+      "countMeta": "{{count}} 件",
+      "emptyTitle": "デコイ接触は記録されていません",
+      "emptyDesc": "シナリオを実行して合成カナリアへのアラートを発生させてください。",
+      "decoy": "デコイ",
+      "actor": "実行元",
+      "openIncident": "インシデントを開く"
+    },
+    "validation": {
+      "nameMin": "デコイ名は 3 文字以上で入力してください。",
+      "placementMin": "合成デコイの配置先を指定してください。",
+      "descMin": "監視目的を簡潔に入力してください。"
+    },
+    "feedback": {
+      "created": "実権限ゼロの合成デコイ '{{name}}' を作成しました。"
+    },
+    "errors": {
+      "createFailed": "合成ハニー ID を作成できませんでした。"
+    }
+  },
+  "responses": {
+    "title": "レスポンスセンター",
+    "subtitle": "人間参加型のインシデント対応承認です。封じ込めはシミュレーション専用で、本番 AWS IAM ポリシーは自動変更されません。",
+    "summary": {
+      "pendingReview": "承認待ち",
+      "approvedSimulated": "承認済み (模擬)",
+      "rejected": "却下"
+    },
+    "pending": {
+      "title": "承認待ちの推奨対応",
+      "awaitingCount": "{{total}} 件中 {{filtered}} 件が承認待ち",
+      "emptyTitle": "承認待ちの対応はありません",
+      "emptyDesc": "高リスクインシデントが検出されると安全な対応案がここに追加されます。",
+      "filteredEmpty": "選択した深刻度に一致する対応待ち項目はありません。",
+      "showAll": "すべて表示",
+      "inspectIncident": "関連インシデントを確認 ({{id}})",
+      "noteAria": "{{title}} のレビューメモ",
+      "notePlaceholder": "承認または却下の理由（任意）…",
+      "reject": "却下",
+      "approve": "承認（シミュレーション）"
+    },
+    "quickRationales": {
+      "confirmed": "不審な活動を確認済み",
+      "maintenance": "計画メンテナンス / 誤検知",
+      "escalated": "インシデント責任者へエスカレーション"
+    },
+    "history": {
+      "title": "対応監査履歴",
+      "decidedCount": "{{count}} 件処理済み",
+      "emptyAll": "承認または却下された対応はまだありません。",
+      "emptyFiltered": "{{filter}} の履歴はありません。",
+      "reviewer": "承認者",
+      "outcome": "シミュレーション結果"
+    },
+    "feedback": {
+      "approved": "模擬封じ込めを承認し、監査履歴に記録しました。",
+      "rejected": "推奨対応を却下し、監査履歴に記録しました。"
+    },
+    "errors": {
+      "decisionFailed": "判断を記録できませんでした。"
+    }
+  },
+  "settings": {
+    "title": "システム設定",
+    "subtitle": "外観、検出しきい値、環境状態、論理 DynamoDB テーブル件数、実測ベンチマークを設定・確認できます。",
+    "appearance": {
+      "title": "インターフェース外観",
+      "subtitle": "すべての画面とグラフで Obsidian Dark / Slate Light を切り替えます。",
+      "dark": "ダーク Obsidian",
+      "light": "ライト Slate"
+    },
+    "thresholds": {
+      "title": "検出しきい値・スコアリング",
+      "subtitle": "変更は新規イベント評価に即時反映されます。",
+      "loading": "しきい値を読み込み中…",
+      "zScore": "Z-Score 異常しきい値",
+      "window": "相関ウィンドウ（分）",
+      "offHours": "時間外リスク加算",
+      "decoyFloor": "デコイ検知最低スコア",
+      "high": "高リスクしきい値",
+      "critical": "重大リスクしきい値",
+      "autoRecommend": "高・重大インシデント時に承認待ち対応推奨を自動登録する",
+      "saving": "保存中…",
+      "save": "しきい値を保存",
+      "confirmReset": "もう一度クリックして確定",
+      "resetDb": "ラボ DB をリセット"
+    },
+    "runtime": {
+      "title": "ランタイムと AWS 連携準備状況",
+      "copySpec": "仕様をコピー",
+      "hideSpec": "OpenAPI を隠す",
+      "previewSpec": "OpenAPI を表示",
+      "loadingSpec": "OpenAPI 仕様を読み込み中…",
+      "specError": "/api/v1/openapi.json を読み込めませんでした。",
+      "modeLabel": "実行モード",
+      "modeValue": "local_synthetic（AWS 認証情報不要）",
+      "authLabel": "認証境界",
+      "authCognito": "Amazon Cognito JWT",
+      "authLocal": "ローカル Bearer セッションエミュレーター",
+      "aiLabel": "AI 説明（任意）",
+      "aiBedrock": "Amazon Bedrock 有効",
+      "aiFallback": "決定論エンジンフォールバック",
+      "bucketLabel": "証跡バケット（模擬 S3）"
+    },
+    "tables": {
+      "title": "論理 DynamoDB テーブル件数"
+    },
+    "evaluation": {
+      "title": "実測評価メトリクス",
+      "sampleMeta": "ラベル付き {{total}} 件（悪意 {{malicious}} / 正常 {{benign}}）",
+      "precision": "適合率",
+      "recall": "再現率",
+      "f1Score": "F1 スコア",
+      "falsePositiveRate": "誤検知率",
+      "correlationAccuracy": "相関精度",
+      "avgLatency": "平均レイテンシ"
+    },
+    "feedback": {
+      "saved": "検出しきい値を保存し、ライブ評価に反映しました。"
+    },
+    "errors": {
+      "loadFailed": "設定を読み込めませんでした。",
+      "thresholdOrder": "高リスクしきい値は重大しきい値より低く設定してください。",
+      "saveFailed": "設定の保存に失敗しました。"
+    }
+  },
+  "toasts": {
+    "stepIngested": "ステップ取り込み: {{title}} ({{stage}})",
+    "scenarioCompleted": "シナリオ完了: {{name}}",
+    "simulationFailed": "シミュレーションに失敗しました。",
+    "labReset": "ラボを初期ベースラインにリセットしました。",
+    "resetFailed": "リセットに失敗しました。",
+    "baselineUpdated": "Identity DNA ベースラインを更新しました。",
+    "thresholdsSaved": "検出しきい値を保存しました。",
+    "eventsExported": "{{count}} 件のイベントを CSV 出力しました。",
+    "dossierExported": "{{id}} の調査資料を出力しました。",
+    "auditExported": "{{count}} 件の監査履歴を CSV 出力しました。",
+    "decoyArnCopied": "合成デコイ ARN をコピーしました。",
+    "languageChanged": "表示言語を {{language}} に切り替えました。"
+  },
+  "errors": {
+    "apiUnreachable": "Sentinel X バックエンド API に接続できません。"
+  }
+}

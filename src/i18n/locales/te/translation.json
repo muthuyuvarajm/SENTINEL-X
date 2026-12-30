@@ -1,0 +1,622 @@
+{
+  "common": {
+    "all": "అన్నీ",
+    "cancel": "రద్దు చేయి",
+    "clear": "క్లియర్",
+    "close": "మూసివేయి",
+    "copied": "కాపీ అయింది",
+    "copyArn": "ARN కాపీ చేయి",
+    "copyJson": "JSON",
+    "copySha256": "SHA-256",
+    "exportCsv": "CSV ఎగుమతి",
+    "exportJson": "JSON ఎగుమతి",
+    "guide": "గైడ్",
+    "loading": "లోడ్ అవుతోంది…",
+    "reset": "రీసెట్",
+    "resetFilters": "ఫిల్టర్లను రీసెట్ చేయి",
+    "retry": "మళ్లీ ప్రయత్నించు",
+    "running": "నడుస్తోంది…",
+    "simulatedOnly": "సిమ్యులేషన్ మాత్రమే",
+    "startSimulation": "సిమ్యులేషన్ ప్రారంభించు",
+    "stepEvent": "స్టెప్ ఈవెంట్",
+    "runScenario": "సినారియో నడుపు",
+    "dismissNotification": "నోటిఫికేషన్ మూసివేయి",
+    "utc": "UTC",
+    "time": "సమయం",
+    "timeUtc": "సమయం (UTC)",
+    "status": "స్థితి",
+    "severity": "తీవ్రత",
+    "risk": "ప్రమాదం",
+    "action": "చర్య",
+    "actions": "చర్యలు",
+    "identity": "గుర్తింపు",
+    "incident": "సంఘటన",
+    "events": "ఈవెంట్లు",
+    "findings": "కనుగొనబడినవి",
+    "roles": "రోల్స్",
+    "decoys": "డీకాయ్‌లు",
+    "region": "ప్రాంతం",
+    "sourceIp": "మూల IP",
+    "origin": "మూలం",
+    "operation": "ఆపరేషన్",
+    "timestamp": "టైమ్‌స్టాంప్",
+    "team": "బృందం",
+    "type": "రకం",
+    "sort": "క్రమం"
+  },
+  "language": {
+    "label": "భాష",
+    "selectAria": "వెబ్‌సైట్ భాషను ఎంచుకోండి",
+    "menuAria": "అందుబాటులో ఉన్న భాషలు",
+    "searchPlaceholder": "భాషను వెతకండి…",
+    "noResults": "సరిపోయే భాషలు కనుగొనబడలేదు.",
+    "current": "సక్రియం",
+    "hint": "ప్రాధాన్యత బ్రౌజర్‌లో స్థానికంగా సేవ్ చేయబడుతుంది"
+  },
+  "nav": {
+    "brand": "Sentinel X",
+    "mainNavAria": "ప్రధాన నావిగేషన్",
+    "mobileNavAria": "మొబైల్ నావిగేషన్",
+    "openMenu": "నావిగేషన్ మెనూ తెరువు",
+    "closeMenu": "నావిగేషన్ మెనూ మూసివేయి",
+    "quickJump": "త్వరిత శోధన…",
+    "howToUse": "ఎలా ఉపయోగించాలి",
+    "howToUseTitle": "Sentinel X ఎలా ఉపయోగించాలి",
+    "resetLab": "ల్యాబ్ రీసెట్",
+    "switchToLight": "లైట్ మోడ్‌కు మారు",
+    "switchToDark": "డార్క్ మోడ్‌కు మారు",
+    "lightMode": "లైట్ మోడ్",
+    "darkMode": "డార్క్ మోడ్",
+    "switchToLightFull": "లైట్ మోడ్‌కు మారండి",
+    "switchToDarkFull": "డార్క్ మోడ్‌కు మారండి",
+    "roleSocLead": "SOC లీడ్",
+    "roleAnalyst": "అనలిస్ట్",
+    "roleLab": "ల్యాబ్",
+    "groups": {
+      "Operations": "ఆపరేషన్లు",
+      "Detection": "గుర్తింపు",
+      "Investigation": "విచారణ",
+      "Platform": "ప్లాట్‌ఫారమ్"
+    },
+    "pages": {
+      "overview": "భద్రతా అవలోకనం",
+      "identities": "గుర్తింపు మేధస్సు",
+      "graph": "అటాక్ గ్రాఫ్ ఎక్స్‌ప్లోరర్",
+      "investigation": "సంఘటన విచారణ",
+      "deception": "డిసెప్షన్ సెంటర్",
+      "responses": "ప్రతిస్పందన కేంద్రం",
+      "settings": "సిస్టమ్ సెట్టింగ్‌లు"
+    },
+    "short": {
+      "overview": "అవలోకనం",
+      "identities": "గుర్తింపులు",
+      "graph": "అటాక్ గ్రాఫ్",
+      "investigation": "సంఘటనలు",
+      "deception": "డిసెప్షన్",
+      "responses": "ప్రతిస్పందనలు",
+      "settings": "సెట్టింగ్‌లు"
+    }
+  },
+  "severity": {
+    "critical": "క్లిష్టమైన",
+    "high": "అధిక",
+    "moderate": "మధ్యస్థ",
+    "low": "తక్కువ"
+  },
+  "category": {
+    "behavioral_anomaly": "ప్రవర్తనా వైవిధ్యం",
+    "permission_drift": "అనుమతి మార్పు",
+    "honey_interaction": "హనీ డీకాయ్ చర్య",
+    "attack_path": "దాడి మార్గం"
+  },
+  "decoyType": {
+    "iam_role_canary": "IAM Role కేనరీ",
+    "service_account_canary": "సేవా ఖాతా కేనరీ",
+    "secret_alias_canary": "సీక్రెట్ అలియాస్ కేనరీ"
+  },
+  "identityType": {
+    "iam_role": "IAM Role",
+    "lambda_role": "Lambda Role",
+    "service_user": "సేవా వినియోగదారు",
+    "ci_runner": "CI Runner",
+    "ecs_task": "ECS Task"
+  },
+  "responseAction": {
+    "restrict_identity": "గుర్తింపును పరిమితం చేయి",
+    "review_permissions": "అనుమతులను సమీక్షించు",
+    "revoke_session": "సెషన్ రద్దు చేయి",
+    "investigate_resource": "వనరును విచారించు"
+  },
+  "status": {
+    "pending": "పెండింగ్",
+    "approved": "ఆమోదించబడింది",
+    "rejected": "తిరస్కరించబడింది",
+    "open": "తెరిచి ఉంది",
+    "investigating": "విచారణలో",
+    "contained": "నియంత్రించబడింది",
+    "resolved": "పరిష్కరించబడింది",
+    "armed": "సిద్ధంగా ఉంది",
+    "triggered": "ట్రిగ్గర్ అయింది",
+    "active": "సక్రియం",
+    "restricted_sim": "పరిమితం (Sim)",
+    "completed": "పూర్తయింది",
+    "idle": "నిష్క్రియం",
+    "running": "నడుస్తోంది",
+    "allowed": "అనుమతి",
+    "denied": "తిరస్కరించబడింది",
+    "observed": "గమనించినది",
+    "inferred": "ఊహించినది",
+    "high": "అధిక",
+    "medium": "మధ్యస్థ",
+    "low": "తక్కువ"
+  },
+  "origin": {
+    "all": "అన్నీ",
+    "simulated": "సిమ్యులేటెడ్",
+    "simulatedAttack": "సిమ్యులేటెడ్ దాడి",
+    "baseline": "బేస్‌లైన్",
+    "ingested": "సేకరించినవి"
+  },
+  "entityType": {
+    "identity": "గుర్తింపు",
+    "api_operation": "API ఆపరేషన్",
+    "permission_change": "IAM మార్పు",
+    "resource": "వనరు",
+    "honey_identity": "హనీ డీకాయ్",
+    "finding": "కనుగొనబడినది",
+    "incident": "సంఘటన",
+    "event": "ఈవెంట్"
+  },
+  "resetDialog": {
+    "title": "సిమ్యులేటెడ్ ల్యాబ్ డేటాబేస్‌ను రీసెట్ చేయాలా?",
+    "description": "ఇది సిమ్యులేటెడ్ దాడి ఈవెంట్లు, సంఘటనలు, డీకాయ్ లాగ్‌లు మరియు పెండింగ్ ప్రతిస్పందనలను తొలగించి శుభ్రమైన బేస్‌లైన్ డేటాను పునరుద్ధరిస్తుంది.",
+    "confirm": "ల్యాబ్ డేటా రీసెట్ చేయి"
+  },
+  "commandPalette": {
+    "ariaLabel": "త్వరిత శోధన",
+    "placeholder": "చర్యను నడపండి లేదా పేజీ, గుర్తింపు, సంఘటనకు వెళ్లండి…",
+    "noResults": "సరిపోయే చర్యలు, పేజీలు, గుర్తింపులు లేదా సంఘటనలు లేవు.",
+    "footerHint": "నావిగేట్ చేయడానికి ↑↓ బాణాలు, నడపడానికి Enter వాడండి",
+    "groups": {
+      "quickActions": "త్వరిత చర్యలు",
+      "navigation": "నావిగేషన్",
+      "incidents": "సంఘటనలు",
+      "identities": "గుర్తింపులు"
+    },
+    "actions": {
+      "runSimulation": "దాడి సిమ్యులేషన్ సినారియో నడుపు",
+      "runSimulationMeta": "సిమ్యులేట్",
+      "stepSimulation": "తదుపరి సిమ్యులేషన్ ఈవెంట్",
+      "stepSimulationMeta": "దశలవారీగా",
+      "switchToLight": "లైట్ Slate థీమ్‌కు మారు",
+      "switchToDark": "డార్క్ Obsidian థీమ్‌కు మారు",
+      "appearanceMeta": "రూపం",
+      "openGuide": "ఉపయోగ గైడ్ తెరువు",
+      "helpMeta": "సహాయం",
+      "resetLab": "ల్యాబ్ డేటాబేస్ రీసెట్",
+      "confirmMeta": "నిర్ధారించండి"
+    }
+  },
+  "howToUse": {
+    "title": "Sentinel X ఎలా ఉపయోగించాలి",
+    "subtitle": "వైవిధ్యాలను గుర్తించడానికి, దాడి మార్గాలను పునర్నిర్మించడానికి మరియు సిమ్యులేటెడ్ ప్రతిస్పందనలను సమీక్షించడానికి గైడ్.",
+    "closeAria": "గైడ్ మూసివేయి",
+    "shortcutsTitle": "షార్ట్‌కట్‌లు & చిట్కాలు",
+    "shortcutPalette": "త్వరిత శోధన & చర్యలు",
+    "shortcutClose": "ఏ మోడల్‌నైనా మూసివేయి",
+    "historyHint": "URL hash ద్వారా బ్రౌజర్ Back/Forward మరియు రిఫ్రెష్ మీ ప్రస్తుత పేజీని భద్రపరుస్తాయి.",
+    "safetyTitle": "సురక్షిత సిమ్యులేషన్ మోడ్",
+    "safetyDescription": "అన్ని టెలిమెట్రీ, హనీ గుర్తింపులు మరియు ఆమోదాలు స్థానిక సింథటిక్ డేటాతో మాత్రమే నడుస్తాయి. నిజమైన AWS IAM రోల్స్ మార్చబడవు.",
+    "safetyResetPrefix": "శుభ్రమైన బేస్‌లైన్‌కు ఎప్పుడైనా తిరిగి రావడానికి",
+    "safetyResetSuffix": "వాడండి.",
+    "gotIt": "అర్థమైంది",
+    "runDemo": "డెమో సినారియో నడుపు",
+    "steps": {
+      "s1Title": "సిమ్యులేటెడ్ క్లౌడ్ దాడిని రూపొందించండి",
+      "s1Desc": "పై బార్‌లో సిమ్యులేషన్ ప్రారంభించు క్లిక్ చేయండి లేదా అవలోకనం పేజీలో సినారియోను నడపండి.",
+      "s2Title": "తీవ్రత ఆధారంగా ఫిల్టర్ చేయండి",
+      "s2Desc": "అవలోకనం లేదా విచారణ పేజీలో తీవ్రత ఫిల్టర్‌తో సంఘటనలు మరియు గుర్తింపులను వడపోత వేయండి.",
+      "s3Title": "Identity DNA & అనుమతి మార్పులను పరిశీలించండి",
+      "s3Desc": "ఏదైనా రోల్ పేరుపై క్లిక్ చేసి UTC బేస్‌లైన్, IAM మార్పులు (= / +), ARN కాపీ చూడండి.",
+      "s4Title": "ShadowTrace అటాక్ గ్రాఫ్‌ను ట్రేస్ చేయండి",
+      "s4Desc": "గమనించిన vs ఊహించిన సంబంధాలను మార్చండి, నోడ్‌ను వెతకండి, S3 SHA-256 హ్యాష్ కాపీ చేయండి.",
+      "s5Title": "మూల కారణాన్ని విచారించి ఆధారాలను ఎగుమతి చేయండి",
+      "s5Desc": "రిస్క్ అంశాలను (B, P, A, D, C) క్లిక్ చేయండి, టైమ్‌లైన్ విస్తరించండి, JSON/CSV డౌన్‌లోడ్ చేయండి.",
+      "s6Title": "డీకాయ్‌లు & సురక్షిత ప్రతిస్పందనలను నిర్వహించండి",
+      "s6Desc": "డిసెప్షన్ సెంటర్‌లో హెచ్చరికలు చూసి ప్రతిస్పందన కేంద్రంలో సిమ్యులేటెడ్ చర్యలను ఆమోదించండి."
+    }
+  },
+  "severityFilter": {
+    "ariaLabel": "ప్రమాద తీవ్రత ప్రకారం సంఘటనలు మరియు గుర్తింపులను ఫిల్టర్ చేయి",
+    "groupAria": "ప్రమాద తీవ్రత స్థాయిలు",
+    "label": "తీవ్రత",
+    "showing": "చూపిస్తున్నవి",
+    "incidentsWord": "సంఘటనలు",
+    "identitiesWord": "గుర్తింపులు",
+    "unitHint": "(సంఘటన/గుర్తింపు)",
+    "tooltip": "{{severity}}: {{incidents}} సంఘటన, {{identities}} గుర్తింపు"
+  },
+  "graphCanvas": {
+    "riskValue": "ప్రమాదం {{score}}/100",
+    "emptyTitle": "ఇంకా అటాక్ గ్రాఫ్ లేదు",
+    "emptyDesc": "ShadowTrace అటాక్ గ్రాఫ్ రూపొందించడానికి సిమ్యులేషన్ సినారియో నడపండి."
+  },
+  "overview": {
+    "eyebrow": "Sentinel X · సిమ్యులేటెడ్ ల్యాబ్ పర్యావరణం (సింథటిక్ CloudTrail టెలిమెట్రీ)",
+    "headline": "వైవిధ్యాన్ని గుర్తించండి. దాడిని పునర్నిర్మించండి. ప్రతిస్పందనను సూచించండి.",
+    "subheadline": "ప్రవర్తనా బేస్‌లైన్లు, IAM అనుమతి మార్పులు, సింథటిక్ హనీ గుర్తింపులు మరియు మానవ-ఆమోదిత ప్రతిస్పందనల సమగ్ర అనుసంధానం.",
+    "scenarioLabel": "సిమ్యులేషన్ సినారియో",
+    "scenarioMeta": "{{steps}} దశలు · లక్ష్యం:",
+    "kpi": {
+      "monitoredIdentities": "పర్యవేక్షణలో గుర్తింపులు",
+      "highRiskSub": "{{count}} అధిక ప్రమాదం",
+      "activeIncidents": "సక్రియ సంఘటనలు",
+      "awaitingApprovalSub": "{{count}} ఆమోదం కోసం వేచి ఉంది",
+      "criticalFindings": "క్లిష్టమైన కనుగొనబడినవి",
+      "totalFindingsSub": "మొత్తం {{count}} కనుగొనబడినవి",
+      "decoyInteractions": "డీకాయ్ చర్యలు",
+      "syntheticEventsSub": "{{count}} సింథటిక్ ఈవెంట్లు"
+    },
+    "progress": {
+      "lastScenario": "చివరి సినారియో: {{name}}",
+      "summary": "పురోగతి {{current}}/{{total}} దశలు · స్థితి:",
+      "target": "లక్ష్యం: {{name}}",
+      "exploreGraph": "అటాక్ గ్రాఫ్ చూడండి"
+    },
+    "charts": {
+      "riskDistribution": "గుర్తింపు ప్రమాద పంపిణీ",
+      "rolesCount": "{{count}} రోల్స్",
+      "eventVolume": "భద్రతా ఈవెంట్ పరిమాణం",
+      "eventVolumeSub": "బేస్‌లైన్ vs అనుమానాస్పద గుర్తింపులు (UTC)",
+      "normalSeries": "బేస్‌లైన్ / సాధారణం",
+      "suspiciousSeries": "అనుమానాస్పదం"
+    },
+    "incidents": {
+      "title": "అనుసంధానిత సంఘటనలు",
+      "openInvestigation": "విచారణ వీక్షణ తెరువు",
+      "emptyTitle": "సక్రియ సంఘటనలు లేవు",
+      "emptyDesc": "అన్ని గుర్తింపులు తమ Identity DNA బేస్‌లైన్‌తో సరిపోలుతున్నాయి.",
+      "filteredEmptyTitle": "ఎంచుకున్న తీవ్రతలకు సంఘటనలు లేవు",
+      "filteredEmptyDesc": "ఇతర సంఘటనలను చూడటానికి తీవ్రత ఫిల్టర్ మార్చండి లేదా క్లియర్ చేయండి.",
+      "runSelected": "ఎంచుకున్న సినారియో నడుపు",
+      "clearFilter": "తీవ్రత ఫిల్టర్ క్లియర్",
+      "investigate": "విచారించు",
+      "inspectIdentityTitle": "{{name}} Identity DNA పరిశీలించు",
+      "metaLine": "{{events}} ఈవెంట్లు · {{findings}} కనుగొనబడినవి ·"
+    },
+    "identities": {
+      "title": "పర్యవేక్షణలో గుర్తింపులు",
+      "shownCount": "{{total}} లో {{shown}} రోల్స్ చూపిస్తున్నాయి",
+      "openIntelligence": "గుర్తింపు మేధస్సు తెరువు",
+      "emptyFiltered": "ఎంచుకున్న తీవ్రతలకు గుర్తింపులు లేవు"
+    },
+    "signalMix": {
+      "title": "సిగ్నల్ వారీగా కనుగొనబడినవి",
+      "subtitle": "Identity DNA, IAM మార్పులు మరియు హనీ డీకాయ్‌లలో పంపిణీ."
+    },
+    "benchmarks": {
+      "title": "కొలవబడిన గుర్తింపు బెంచ్‌మార్క్‌లు",
+      "subtitle": "{{count}} లేబుల్ చేసిన సింథటిక్ ఈవెంట్లపై ప్రత్యక్ష మూల్యాంకనం.",
+      "precisionRecall": "ఖచ్చితత్వం / రీకాల్",
+      "f1Score": "F1 స్కోర్",
+      "falsePositiveRate": "తప్పుడు పాజిటివ్ రేటు",
+      "avgLatency": "సగటు జాప్యం",
+      "loading": "బెంచ్‌మార్క్‌లు లోడ్ అవుతున్నాయి…"
+    },
+    "recentEvents": {
+      "title": "ఇటీవలి భద్రతా ఈవెంట్లు",
+      "shownCount": "{{total}} లో {{shown}} ఇటీవలి ఈవెంట్లు",
+      "searchAria": "ఇటీవలి ఈవెంట్లను ఫిల్టర్ చేయి",
+      "searchPlaceholder": "గుర్తింపు, చర్య, IP ఫిల్టర్…",
+      "empty": "సక్రియ ఫిల్టర్‌కు సరిపోయే ఈవెంట్లు లేవు."
+    }
+  },
+  "identities": {
+    "title": "గుర్తింపు మేధస్సు",
+    "subtitle": "Identity DNA ప్రవర్తనా వేలిముద్రలు, బేస్‌లైన్ వెర్షన్లు మరియు IAM అనుమతి మార్పు ట్రాకింగ్.",
+    "searchAria": "గుర్తింపులను వెతకండి",
+    "searchPlaceholder": "రోల్స్ లేదా బృందాలను వెతకండి…",
+    "filterAll": "అన్నీ",
+    "filterElevated": "అధిక",
+    "filterBaseline": "బేస్‌లైన్",
+    "inventoryTitle": "మెషిన్ గుర్తింపులు",
+    "sortHighestRisk": "అత్యధిక ప్రమాదం",
+    "sortAZ": "A–Z",
+    "emptyFiltered": "ఫిల్టర్‌కు సరిపోయే గుర్తింపులు లేవు.",
+    "loadingProfile": "Identity DNA ప్రొఫైల్ లోడ్ అవుతోంది…",
+    "copyArnAria": "గుర్తింపు ARN కాపీ చేయి",
+    "investigateLinked": "సంబంధిత సంఘటనను విచారించు ({{id}})",
+    "recalculate": "బేస్‌లైన్ మళ్లీ లెక్కించు",
+    "updating": "నవీకరిస్తోంది…",
+    "approveDriftLabel": "ప్రస్తుత మారిన అనుమతులను బేస్‌లైన్‌లో ఆమోదించు",
+    "stats": {
+      "riskScore": "ప్రమాద స్కోర్",
+      "baselineVersion": "బేస్‌లైన్ వెర్షన్",
+      "meanDailyEvents": "సగటు రోజువారీ ఈవెంట్లు",
+      "baselineSamples": "బేస్‌లైన్ నమూనాలు"
+    },
+    "hourly": {
+      "title": "నేర్చుకున్న గంటవారీ కార్యాచరణ నమూనా (UTC)",
+      "meta": "పీక్: {{peak}}:00 UTC · Std dev: {{std}} · ప్రాంతాలు: {{regions}}"
+    },
+    "permissions": {
+      "title": "అనుమతులు vs బేస్‌లైన్",
+      "driftedCount": "{{count}} మారిన అనుమతి(లు)",
+      "matchesBaseline": "బేస్‌లైన్‌తో సరిపోతుంది",
+      "approvedTitle": "బేస్‌లైన్ v{{version}} ఆమోదించబడింది",
+      "currentTitle": "ప్రస్తుతం గమనించినవి",
+      "unbaselined": "బేస్‌లైన్‌లో లేదు"
+    },
+    "history": {
+      "title": "బేస్‌లైన్ వెర్షన్ చరిత్ర",
+      "versionCount": "{{count}} వెర్షన్(లు)",
+      "active": "సక్రియం",
+      "samplesPerms": "{{samples}} నమూనాలు · {{perms}} అనుమతులు"
+    },
+    "findings": {
+      "title": "గుర్తింపు కనుగొనబడినవి",
+      "recorded": "{{count}} నమోదు",
+      "empty": "ఈ గుర్తింపుకు ప్రవర్తనా వైవిధ్యాలు, అనుమతి మార్పులు లేదా డీకాయ్ హెచ్చరికలు లేవు.",
+      "confidence": "విశ్వసనీయత: {{value}}"
+    },
+    "feedback": {
+      "approved": "ప్రస్తుత అనుమతుల ఆమోదంతో బేస్‌లైన్ v{{version}} కు నవీకరించబడింది.",
+      "preserved": "బేస్‌లైన్ v{{version}} కు నవీకరించబడింది; ఆమోదించని మార్పు గుర్తించబడింది."
+    },
+    "errors": {
+      "loadFailed": "గుర్తింపు లోడ్ చేయడంలో విఫలమైంది",
+      "recalcFailed": "బేస్‌లైన్ పునఃగణన విఫలమైంది."
+    }
+  },
+  "graph": {
+    "title": "అటాక్ గ్రాఫ్ ఎక్స్‌ప్లోరర్",
+    "subtitle": "ShadowTrace గుర్తింపులు, API ఆపరేషన్లు, IAM మార్పులు, వనరులు మరియు డీకాయ్ ట్రిగ్గర్లను కాలక్రమ దాడి మార్గాలుగా అనుసంధానిస్తుంది.",
+    "selectAria": "సంఘటన గ్రాఫ్ ఎంచుకోండి",
+    "noIncidents": "అనుసంధానిత సంఘటనలు లేవు",
+    "edgesAll": "అన్ని అంచులు",
+    "edgesObserved": "గమనించినవి",
+    "edgesInferred": "ఊహించినవి",
+    "legendObserved": "గమనించిన వాస్తవం",
+    "legendInferred": "ఊహించిన క్రమం",
+    "searchAria": "గ్రాఫ్‌లో నోడ్ వెతకండి",
+    "searchPlaceholder": "నోడ్ కనుగొనండి (ఉదా. honey, IAM)…",
+    "openFullInvestigation": "పూర్తి విచారణ తెరువు",
+    "matches": "సరిపోలినవి:",
+    "loading": "ShadowTrace అటాక్ గ్రాఫ్ రూపొందుతోంది…",
+    "inspector": {
+      "title": "నోడ్ & ఆధారాల ఇన్‌స్పెక్టర్",
+      "subtitle": "లక్షణాలు మరియు సిమ్యులేటెడ్ S3 ఆధారాల మెటాడేటా కోసం ఏదైనా నోడ్ ఎంచుకోండి.",
+      "clearAria": "ఎంచుకున్న నోడ్ క్లియర్ చేయి",
+      "rootCause": "మూల కారణ పరికల్పన",
+      "topology": "గ్రాఫ్ టోపోలజీ",
+      "topologyValue": "{{nodes}} నోడ్‌లు · {{edges}} అంచులు",
+      "attackStages": "గమనించిన దాడి దశలు",
+      "noSelection": "సంఘటన గ్రాఫ్ ఎంచుకోలేదు.",
+      "inspectDna": "Identity DNA పరిశీలించు",
+      "evidenceTitle": "ఆధార వస్తువు (సిమ్యులేటెడ్ S3)"
+    },
+    "errors": {
+      "loadFailed": "అటాక్ గ్రాఫ్ లోడ్ చేయలేకపోయింది."
+    }
+  },
+  "investigation": {
+    "title": "సంఘటన విచారణ",
+    "subtitle": "ఆధారాల ఆధారిత మూల కారణం, వివరించగల ప్రమాద సూత్రం, విస్తరించే టైమ్‌లైన్ మరియు సంబంధిత ప్రతిస్పందనలు.",
+    "chooseAria": "సంఘటనను ఎంచుకోండి",
+    "noMatching": "సరిపోయే సంఘటనలు లేవు",
+    "emptyTitle": "విచారణకు సంఘటనలు అందుబాటులో లేవు",
+    "emptyDesc": "సంఘటన పత్రాన్ని రూపొందించడానికి సిమ్యులేషన్ సినారియో నడపండి.",
+    "goToOverview": "భద్రతా అవలోకనానికి వెళ్లు",
+    "matchingIdentities": "తీవ్రతతో సరిపోలే గుర్తింపులు ({{count}})",
+    "viewAllIdentities": "అన్ని గుర్తింపులను చూడు",
+    "noMatchingIdentities": "ఎంచుకున్న తీవ్రత ఫిల్టర్‌కు గుర్తింపులు లేవు.",
+    "filteredEmptyTitle": "ఎంచుకున్న తీవ్రతలకు సంఘటనలు లేవు",
+    "filteredEmptyDesc": "విచారణ కొనసాగించడానికి తీవ్రత ఫిల్టర్ మార్చండి లేదా క్లియర్ చేయండి.",
+    "loading": "విచారణ పత్రం లోడ్ అవుతోంది…",
+    "gaugeAria": "ప్రమాద స్కోర్ 100లో {{score}}",
+    "explainableRisk": "వివరించగల ప్రమాదం",
+    "decoyFloorActive": "డీకాయ్ కనిష్టం సక్రియం",
+    "primaryIdentity": "ప్రధాన గుర్తింపు:",
+    "statusLabel": "స్థితి:",
+    "attackSequence": "అనుసంధానిత దాడి క్రమం",
+    "rootCause": "మూల కారణ పరికల్పన",
+    "recommendedNext": "సూచించిన తదుపరి చర్య",
+    "reviewLinkedResponses": "సంబంధిత ప్రతిస్పందనలు ({{count}})",
+    "riskCalcTitle": "వివరించగల ప్రమాద గణన",
+    "confidenceLine": "విశ్వసనీయత: {{confidence}} · మూలం: డిటర్మినిస్టిక్ కోరిలేషన్ ఇంజిన్",
+    "limitationPrefix": "పరిమితి: {{text}}",
+    "timeline": {
+      "title": "కాలక్రమ ఈవెంట్ టైమ్‌లైన్",
+      "subtitle": "వివరాల కోసం ఏదైనా ఈవెంట్‌పై క్లిక్ చేయండి",
+      "eventId": "ఈవెంట్ ID",
+      "resources": "వనరులు",
+      "userAgent": "User Agent",
+      "fullTimestamp": "టైమ్‌స్టాంప్ (పూర్తి UTC)"
+    },
+    "graphTitle": "అనుసంధానిత అటాక్ గ్రాఫ్",
+    "openFullExplorer": "పూర్తి ఎక్స్‌ప్లోరర్ తెరువు",
+    "evidenceTitle": "ఆధార సూచనలు (సిమ్యులేటెడ్ S3)",
+    "linkedResponsesTitle": "సంబంధిత ప్రతిస్పందన సూచనలు",
+    "noLinkedResponses": "ఇంకా ప్రతిస్పందన సూచనలు జోడించలేదు.",
+    "errors": {
+      "loadFailed": "సంఘటన లోడ్ చేయలేకపోయింది."
+    }
+  },
+  "deception": {
+    "title": "డిసెప్షన్ సెంటర్",
+    "subtitle": "నియంత్రిత డీకాయ్ పర్యవేక్షణ కోసం అధికారాలు లేని సింథటిక్ హనీ గుర్తింపులు. నిజమైన AWS అనుమతులు ఎప్పుడూ ఇవ్వబడవు.",
+    "summary": {
+      "totalDecoys": "మొత్తం డీకాయ్‌లు",
+      "armedCanaries": "సిద్ధమైన కేనరీలు",
+      "triggeredAlerts": "ట్రిగ్గర్ హెచ్చరికలు",
+      "realPrivileges": "ఇచ్చిన నిజమైన అనుమతులు"
+    },
+    "form": {
+      "title": "సింథటిక్ హనీ గుర్తింపు సృష్టించండి",
+      "subtitle": "అన్ని డీకాయ్‌లు సున్నా నిజమైన అనుమతులతో లాక్ చేయబడ్డాయి.",
+      "nameLabel": "డీకాయ్ పేరు",
+      "namePlaceholder": "ఉదా. prod-root-billing-canary",
+      "nameHint": "స్వయంచాలకంగా చేర్చబడే ప్రిఫిక్స్:",
+      "typeLabel": "డీకాయ్ రకం",
+      "placementLabel": "స్థాన సందర్భం",
+      "placementPlaceholder": "ఉదా. నాన్-ప్రొడక్షన్ రోల్ జాబితా",
+      "descLabel": "పర్యవేక్షణ ఉద్దేశ్యం",
+      "descPlaceholder": "ఈ డీకాయ్ ఏ అనుమానాస్పద చర్యను గుర్తిస్తుందో వివరించండి.",
+      "arnPreview": "సింథటిక్ ARN ప్రివ్యూ",
+      "creating": "సృష్టిస్తోంది…",
+      "submit": "హనీ గుర్తింపు సృష్టించు"
+    },
+    "inventory": {
+      "title": "సింథటిక్ డీకాయ్ జాబితా",
+      "countMeta": "{{count}} డీకాయ్‌లు · 0 నిజమైన అనుమతులు",
+      "decoyIdentifier": "డీకాయ్ గుర్తింపు",
+      "hits": "హిట్లు",
+      "createdBy": "సృష్టించినవారు",
+      "copyArnAria": "{{name}} ARN కాపీ చేయి",
+      "copyArnTitle": "సింథటిక్ ARN కాపీ చేయి"
+    },
+    "events": {
+      "title": "అధిక-ప్రాధాన్యత డీకాయ్ చర్యలు",
+      "countMeta": "{{count}} ఈవెంట్లు",
+      "emptyTitle": "డీకాయ్ చర్యలు నమోదు కాలేదు",
+      "emptyDesc": "కేనరీ హెచ్చరికలను ట్రిగ్గర్ చేయడానికి సిమ్యులేషన్ నడపండి.",
+      "decoy": "డీకాయ్",
+      "actor": "చర్యదారు",
+      "openIncident": "సంఘటన తెరువు"
+    },
+    "validation": {
+      "nameMin": "డీకాయ్ పేరు కనీసం 3 అక్షరాలు ఉండాలి.",
+      "placementMin": "సింథటిక్ డీకాయ్ ఎక్కడ ఉంచబడిందో పేర్కొనండి.",
+      "descMin": "ఈ కేనరీ ఏమి పర్యవేక్షిస్తుందో సంక్షిప్తంగా రాయండి."
+    },
+    "feedback": {
+      "created": "సున్నా నిజమైన అనుమతులతో '{{name}}' సింథటిక్ డీకాయ్ సృష్టించబడింది."
+    },
+    "errors": {
+      "createFailed": "సింథటిక్ హనీ గుర్తింపు సృష్టించలేకపోయింది."
+    }
+  },
+  "responses": {
+    "title": "ప్రతిస్పందన కేంద్రం",
+    "subtitle": "మానవ-ఆమోదిత సంఘటన ప్రతిస్పందనలు. నియంత్రణ పూర్తిగా సిమ్యులేషన్ మోడ్‌లోనే జరుగుతుంది — నిజమైన AWS IAM విధానాలు మారవు.",
+    "summary": {
+      "pendingReview": "సమీక్ష పెండింగ్",
+      "approvedSimulated": "ఆమోదించబడింది (Sim)",
+      "rejected": "తిరస్కరించబడింది"
+    },
+    "pending": {
+      "title": "పెండింగ్ మానవ ఆమోదాలు",
+      "awaitingCount": "{{total}} లో {{filtered}} సమీక్ష కోసం వేచి ఉంది",
+      "emptyTitle": "పెండింగ్ నియంత్రణ ఆమోదాలు లేవు",
+      "emptyDesc": "అధిక ప్రమాద సంఘటనలు వచ్చినప్పుడు సురక్షిత ప్రతిస్పందన సూచనలు ఇక్కడ చేరతాయి.",
+      "filteredEmpty": "ఎంచుకున్న తీవ్రతకు పెండింగ్ చర్యలు లేవు.",
+      "showAll": "అన్నీ చూపించు",
+      "inspectIncident": "సంఘటనను పరిశీలించు ({{id}})",
+      "noteAria": "{{title}} సమీక్ష గమనిక",
+      "notePlaceholder": "ఐచ్ఛిక ఆమోదం లేదా తిరస్కరణ కారణం…",
+      "reject": "తిరస్కరించు",
+      "approve": "ఆమోదించు (సిమ్యులేట్)"
+    },
+    "quickRationales": {
+      "confirmed": "అనుమానాస్పద కార్యకలాపం నిర్ధారించబడింది",
+      "maintenance": "ప్రణాళికాబద్ధ నిర్వహణ / తప్పుడు అలర్ట్",
+      "escalated": "ఇన్సిడెంట్ లీడ్‌కు పంపబడింది"
+    },
+    "history": {
+      "title": "ప్రతిస్పందన ఆడిట్ చరిత్ర",
+      "decidedCount": "{{count}} నిర్ణయించబడ్డాయి",
+      "emptyAll": "ఇంకా ఏ చర్య ఆమోదించబడలేదు లేదా తిరస్కరించబడలేదు.",
+      "emptyFiltered": "ఏ {{filter}} చర్యలు నమోదు కాలేదు.",
+      "reviewer": "సమీక్షకుడు",
+      "outcome": "సిమ్యులేటెడ్ ఫలితం"
+    },
+    "feedback": {
+      "approved": "సిమ్యులేటెడ్ నియంత్రణ చర్య ఆమోదించబడి ఆడిట్ చరిత్రలో నమోదైంది.",
+      "rejected": "సూచన తిరస్కరించబడి ఆడిట్ చరిత్రలో నమోదైంది."
+    },
+    "errors": {
+      "decisionFailed": "నిర్ణయాన్ని నమోదు చేయలేకపోయింది."
+    }
+  },
+  "settings": {
+    "title": "సిస్టమ్ సెట్టింగ్‌లు",
+    "subtitle": "రూపం, గుర్తింపు పరిమితులు, పర్యావరణ స్థితి, DynamoDB పట్టిక సంఖ్యలు మరియు బెంచ్‌మార్క్‌లను కాన్ఫిగర్ చేయండి.",
+    "appearance": {
+      "title": "ఇంటర్‌ఫేస్ రూపం",
+      "subtitle": "అన్ని డ్యాష్‌బోర్డ్‌లు మరియు అటాక్ గ్రాఫ్‌లలో Obsidian Dark మరియు Slate Light మధ్య మారండి.",
+      "dark": "డార్క్ Obsidian",
+      "light": "లైట్ Slate"
+    },
+    "thresholds": {
+      "title": "గుర్తింపు పరిమితులు & స్కోరింగ్",
+      "subtitle": "మార్పులు కొత్త ఈవెంట్ మూల్యాంకనాలకు వెంటనే వర్తిస్తాయి.",
+      "loading": "పరిమితులు లోడ్ అవుతున్నాయి…",
+      "zScore": "Z-Score వైవిధ్య పరిమితి",
+      "window": "కోరిలేషన్ విండో (నిమి)",
+      "offHours": "ఆఫ్-అవర్స్ రిస్క్ బోనస్",
+      "decoyFloor": "డీకాయ్ అలర్ట్ కనిష్ట స్కోర్",
+      "high": "అధిక తీవ్రత పరిమితి",
+      "critical": "క్లిష్టమైన తీవ్రత పరిమితి",
+      "autoRecommend": "అధిక మరియు క్లిష్టమైన సంఘటనలపై మానవ-ఆమోదిత ప్రతిస్పందన సూచనలను స్వయంచాలకంగా సిద్ధం చేయండి",
+      "saving": "సేవ్ అవుతోంది…",
+      "save": "పరిమితులను సేవ్ చేయి",
+      "confirmReset": "రీసెట్ నిర్ధారించడానికి మళ్లీ క్లిక్ చేయండి",
+      "resetDb": "ల్యాబ్ డేటాబేస్ రీసెట్"
+    },
+    "runtime": {
+      "title": "రన్‌టైమ్ & AWS సమగ్రత సిద్ధత",
+      "copySpec": "స్పెక్ కాపీ చేయి",
+      "hideSpec": "OpenAPI స్పెక్ దాచు",
+      "previewSpec": "OpenAPI స్పెక్ ప్రివ్యూ",
+      "loadingSpec": "OpenAPI వివరాలను లోడ్ చేస్తోంది…",
+      "specError": "/api/v1/openapi.json లోడ్ కాలేదు.",
+      "modeLabel": "సక్రియ రన్‌టైమ్ మోడ్",
+      "modeValue": "local_synthetic (AWS ఆధారాలు అవసరం లేదు)",
+      "authLabel": "ప్రామాణీకరణ సరిహద్దు",
+      "authCognito": "Amazon Cognito JWT",
+      "authLocal": "స్థానిక Bearer సెషన్ ఎమ్యులేటర్",
+      "aiLabel": "AI వివరణలు (ఐచ్ఛికం)",
+      "aiBedrock": "Amazon Bedrock సక్రియం",
+      "aiFallback": "డిటర్మినిస్టిక్ ఇంజిన్ ఫాల్‌బ్యాక్",
+      "bucketLabel": "ఆధార బకెట్ (సిమ్యులేటెడ్ S3)"
+    },
+    "tables": {
+      "title": "లాజికల్ DynamoDB పట్టిక రికార్డుల సంఖ్య"
+    },
+    "evaluation": {
+      "title": "కొలవబడిన మూల్యాంకన మెట్రిక్స్",
+      "sampleMeta": "{{total}} నమూనాలు ({{malicious}} హానికర / {{benign}} సురక్షిత)",
+      "precision": "ఖచ్చితత్వం",
+      "recall": "రీకాల్",
+      "f1Score": "F1 స్కోర్",
+      "falsePositiveRate": "తప్పుడు పాజిటివ్ రేటు",
+      "correlationAccuracy": "కోరిలేషన్ ఖచ్చితత్వం",
+      "avgLatency": "సగటు జాప్యం"
+    },
+    "feedback": {
+      "saved": "గుర్తింపు పరిమితులు సేవ్ చేసి వర్తింపజేయబడ్డాయి."
+    },
+    "errors": {
+      "loadFailed": "సెట్టింగ్‌లు లోడ్ చేయలేకపోయింది.",
+      "thresholdOrder": "అధిక తీవ్రత పరిమితి క్లిష్టమైన పరిమితి కంటే తక్కువగా ఉండాలి.",
+      "saveFailed": "సెట్టింగ్‌లు సేవ్ చేయలేకపోయింది."
+    }
+  },
+  "toasts": {
+    "stepIngested": "దశ జోడించబడింది: {{title}} ({{stage}}).",
+    "scenarioCompleted": "సినారియో పూర్తయింది: {{name}}.",
+    "simulationFailed": "సిమ్యులేషన్ విఫలమైంది.",
+    "labReset": "ల్యాబ్ శుభ్రమైన బేస్‌లైన్‌కు రీసెట్ అయింది.",
+    "resetFailed": "రీసెట్ విఫలమైంది.",
+    "baselineUpdated": "Identity DNA బేస్‌లైన్ నవీకరించబడింది.",
+    "thresholdsSaved": "గుర్తింపు పరిమితులు సేవ్ చేయబడ్డాయి.",
+    "eventsExported": "{{count}} భద్రతా ఈవెంట్లు CSV గా ఎగుమతి చేయబడ్డాయి.",
+    "dossierExported": "{{id}} పత్రం ఎగుమతి చేయబడింది.",
+    "auditExported": "{{count}} ఆడిట్ రికార్డులు CSV గా ఎగుమతి చేయబడ్డాయి.",
+    "decoyArnCopied": "సింథటిక్ డీకాయ్ ARN కాపీ అయింది.",
+    "languageChanged": "భాష {{language}} కు మార్చబడింది."
+  },
+  "errors": {
+    "apiUnreachable": "Sentinel X బ్యాక్‌ఎండ్ API అందుబాటులో లేదు."
+  }
+}

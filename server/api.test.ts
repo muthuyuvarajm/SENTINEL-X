@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
-import { createApp } from '../server';
+import { createApp } from '../server.ts';
 
 async function startTestServer(options?: { skipInitialScenario?: boolean }) {
   const app = createApp({ ephemeral: true, skipInitialScenario: options?.skipInitialScenario });

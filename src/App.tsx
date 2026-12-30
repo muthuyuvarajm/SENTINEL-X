@@ -5,8 +5,10 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Layout, type PageId, type ThemeMode } from './components/Layout';
 import { CommandPalette } from './components/CommandPalette';
+import { HowToUseModal } from './components/HowToUseModal';
 import { OverviewPage } from './components/pages/OverviewPage';
 import { IdentityPage } from './components/pages/IdentityPage';
 import { GraphExplorerPage } from './components/pages/GraphExplorerPage';
@@ -23,6 +25,7 @@ import type {
   IdentityRecord,
   IncidentRecord,
   ResponseActionRecord,
+  SeverityLevel,
   SimulationState,
 } from './shared/types';
 
@@ -63,11 +66,14 @@ function getInitialTheme(): ThemeMode {
 }
 
 export default function App() {
+  const { t } = useTranslation();
   const initialRoute = parseHashRoute();
   const [activePage, setActivePage] = useState<PageId>(initialRoute.page);
   const [theme, setTheme] = useState<ThemeMode>(getInitialTheme);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false);
+  const [selectedSeverities, setSelectedSeverities] = useState<SeverityLevel[]>([]);
 
   const [userName, setUserName] = useState('Arjun Menon');
   const [userRole, setUserRole] = useState('admin');
@@ -199,12 +205,12 @@ export default function App() {
       });
     } catch (err) {
       setGlobalError(
-        err instanceof Error ? err.message : 'Unable to reach Sentinel X backend API.'
+        err instanceof Error ? err.message : t('errors.apiUnreachable')
       );
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     ensureSession('admin')
@@ -227,15 +233,15 @@ export default function App() {
       const res = await api.runSimulation(scenarioId, mode);
       await refreshAll();
       if (mode === 'step' && res.step) {
-        showToast(`Ingested step: ${res.step.title} (${res.step.stageLabel}).`, 'info');
+        showToast(t('toasts.stepIngested', { title: res.step.title, stage: res.step.stageLabel }), 'info');
       } else {
         showToast(
-          `Scenario completed: ${res.simulation.lastScenarioName ?? scenarioId}.`,
+          t('toasts.scenarioCompleted', { name: res.simulation.lastScenarioName ?? scenarioId }),
           'success'
         );
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Simulation failed.';
+      const message = err instanceof Error ? err.message : t('toasts.simulationFailed');
       setGlobalError(message);
       showToast(message, 'error');
     } finally {
@@ -251,9 +257,9 @@ export default function App() {
       await api.resetSimulation();
       setSelectedIncidentId(null);
       await refreshAll();
-      showToast('Lab reset to clean baseline telemetry.', 'info');
+      showToast(t('toasts.labReset'), 'info');
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Reset failed.';
+      const message = err instanceof Error ? err.message : t('toasts.resetFailed');
       setGlobalError(message);
       showToast(message, 'error');
     } finally {
@@ -301,9 +307,13 @@ export default function App() {
       onConfirmReset={() => void handleReset()}
       onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
       onOpenCommandPalette={() => setPaletteOpen(true)}
+      onOpenGuide={() => setGuideOpen(true)}
       onQuickSimulate={() =>
         void handleRunScenario(scenarios[0]?.id ?? 'scn-payment-escalation', 'full')
       }
+      onLanguageChanged={(lang) => {
+        showToast(t('toasts.languageChanged', { language: lang.nativeName, lng: lang.code }), 'info');
+      }}
     >
       {globalError && (
         <div
@@ -316,7 +326,7 @@ export default function App() {
             onClick={() => void refreshAll()}
             className="underline font-medium shrink-0"
           >
-            Retry
+            {t('common.retry')}
           </button>
         </div>
       )}
@@ -336,6 +346,9 @@ export default function App() {
             <OverviewPage
               metrics={metrics}
               incidents={incidents}
+              identities={identities}
+              selectedSeverities={selectedSeverities}
+              onChangeSeverities={setSelectedSeverities}
               evaluation={evaluation}
               scenarios={scenarios}
               simulationState={simulationState}
@@ -362,7 +375,7 @@ export default function App() {
               theme={theme}
               onIdentityUpdated={() => {
                 void refreshAll();
-                showToast('Identity DNA baseline updated.', 'success');
+                showToast(t('toasts.baselineUpdated'), 'success');
               }}
             />
           )}
@@ -384,6 +397,9 @@ export default function App() {
           {activePage === 'investigation' && (
             <InvestigationPage
               incidents={incidents}
+              identities={identities}
+              selectedSeverities={selectedSeverities}
+              onChangeSeverities={setSelectedSeverities}
               selectedIncidentId={selectedIncidentId}
               onSelectIncident={(id) => {
                 setSelectedIncidentId(id);
@@ -423,7 +439,7 @@ export default function App() {
               onChangeTheme={setTheme}
               onSettingsUpdated={() => {
                 void refreshAll();
-                showToast('Detection thresholds saved.', 'success');
+                showToast(t('toasts.thresholdsSaved'), 'success');
               }}
               onReset={() => void handleReset()}
             />
@@ -445,9 +461,20 @@ export default function App() {
           void handleRunScenario(scenarios[0]?.id ?? 'scn-payment-escalation', 'step')
         }
         onRequestReset={() => setResetConfirmOpen(true)}
+        onOpenGuide={() => setGuideOpen(true)}
         onNavigate={(page) => navigateTo(page)}
         onSelectIncident={handleInspectIncident}
         onSelectIdentity={handleInspectIdentity}
+      />
+
+      <HowToUseModal
+        open={guideOpen}
+        onClose={() => setGuideOpen(false)}
+        onNavigate={(page) => navigateTo(page)}
+        onRunDemo={() =>
+          void handleRunScenario(scenarios[0]?.id ?? 'scn-payment-escalation', 'full')
+        }
+        isSimulating={isSimulating}
       />
 
       {toast && (
@@ -466,7 +493,7 @@ export default function App() {
           <span className="leading-snug">{toast.text}</span>
           <button
             type="button"
-            aria-label="Dismiss notification"
+            aria-label={t('common.dismissNotification')}
             onClick={() => setToast(null)}
             className="text-[var(--sx-text-muted)] hover:text-[var(--sx-text)] shrink-0"
           >

@@ -1,5 +1,5 @@
-import type { DetectionSettings, RiskAssessment, RiskFactorBreakdown } from '../types';
-import { severityFromScore } from './identityDna';
+import type { DetectionSettings, RiskAssessment, RiskFactorBreakdown } from '../types.ts';
+import { severityFromScore } from './identityDna.ts';
 
 export interface RiskInputs {
   behavioralScore: number; // B (0-100)

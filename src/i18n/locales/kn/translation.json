@@ -1,0 +1,622 @@
+{
+  "common": {
+    "all": "ಎಲ್ಲಾ",
+    "cancel": "ರದ್ದುಮಾಡಿ",
+    "clear": "ತೆರವುಗೊಳಿಸಿ",
+    "close": "ಮುಚ್ಚಿ",
+    "copied": "ನಕಲಿಸಲಾಗಿದೆ",
+    "copyArn": "ARN ನಕಲಿಸಿ",
+    "copyJson": "JSON",
+    "copySha256": "SHA-256",
+    "exportCsv": "CSV ರಫ್ತು",
+    "exportJson": "JSON ರಫ್ತು",
+    "guide": "ಮಾರ್ಗದರ್ಶಿ",
+    "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+    "reset": "ಮರುಹೊಂದಿಸಿ",
+    "resetFilters": "ಫಿಲ್ಟರ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ",
+    "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+    "running": "ಚಾಲನೆಯಲ್ಲಿದೆ…",
+    "simulatedOnly": "ಸಿಮ್ಯುಲೇಶನ್ ಮಾತ್ರ",
+    "startSimulation": "ಸಿಮ್ಯುಲೇಶನ್ ಪ್ರಾರಂಭಿಸಿ",
+    "stepEvent": "ಹಂತ ಘಟನೆ",
+    "runScenario": "ಸನ್ನಿವೇಶ ಚಲಾಯಿಸಿ",
+    "dismissNotification": "ಅಧಿಸೂಚನೆ ಮುಚ್ಚಿ",
+    "utc": "UTC",
+    "time": "ಸಮಯ",
+    "timeUtc": "ಸಮಯ (UTC)",
+    "status": "ಸ್ಥಿತಿ",
+    "severity": "ತೀವ್ರತೆ",
+    "risk": "ಅಪಾಯ",
+    "action": "ಕ್ರಿಯೆ",
+    "actions": "ಕ್ರಿಯೆಗಳು",
+    "identity": "ಗುರುತು",
+    "incident": "ಘಟನೆ",
+    "events": "ಘಟನೆಗಳು",
+    "findings": "ಕಂಡುಹಿಡಿದವು",
+    "roles": "ಪಾತ್ರಗಳು",
+    "decoys": "ಡಿಕಾಯ್‌ಗಳು",
+    "region": "ಪ್ರದೇಶ",
+    "sourceIp": "ಮೂಲ IP",
+    "origin": "ಮೂಲ",
+    "operation": "ಕಾರ್ಯಾಚರಣೆ",
+    "timestamp": "ಸಮಯಮುದ್ರೆ",
+    "team": "ತಂಡ",
+    "type": "ಪ್ರಕಾರ",
+    "sort": "ವಿಂಗಡಿಸಿ"
+  },
+  "language": {
+    "label": "ಭಾಷೆ",
+    "selectAria": "ವೆಬ್‌ಸೈಟ್ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "menuAria": "ಲಭ್ಯವಿರುವ ಭಾಷೆಗಳು",
+    "searchPlaceholder": "ಭಾಷೆಯನ್ನು ಹುಡುಕಿ…",
+    "noResults": "ಹೊಂದಾಣಿಕೆಯ ಭಾಷೆಗಳು ಕಂಡುಬಂದಿಲ್ಲ.",
+    "current": "ಸಕ್ರಿಯ",
+    "hint": "ಆದ್ಯತೆಯನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಸ್ಥಳೀಯವಾಗಿ ಉಳಿಸಲಾಗುತ್ತದೆ"
+  },
+  "nav": {
+    "brand": "Sentinel X",
+    "mainNavAria": "ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್",
+    "mobileNavAria": "ಮೊಬೈಲ್ ನ್ಯಾವಿಗೇಷನ್",
+    "openMenu": "ನ್ಯಾವಿಗೇಷನ್ ಮೆನು ತೆರೆಯಿರಿ",
+    "closeMenu": "ನ್ಯಾವಿಗೇಷನ್ ಮೆನು ಮುಚ್ಚಿ",
+    "quickJump": "ತ್ವರಿತ ಹುಡುಕಾಟ…",
+    "howToUse": "ಬಳಸುವ ವಿಧಾನ",
+    "howToUseTitle": "Sentinel X ಬಳಸುವ ವಿಧಾನ",
+    "resetLab": "ಲ್ಯಾಬ್ ಮರುಹೊಂದಿಸಿ",
+    "switchToLight": "ಲೈಟ್ ಮೋಡ್‌ಗೆ ಬದಲಾಯಿಸಿ",
+    "switchToDark": "ಡಾರ್ಕ್ ಮೋಡ್‌ಗೆ ಬದಲಾಯಿಸಿ",
+    "lightMode": "ಲೈಟ್ ಮೋಡ್",
+    "darkMode": "ಡಾರ್ಕ್ ಮೋಡ್",
+    "switchToLightFull": "ಲೈಟ್ ಮೋಡ್‌ಗೆ ಬದಲಾಯಿಸಿ",
+    "switchToDarkFull": "ಡಾರ್ಕ್ ಮೋಡ್‌ಗೆ ಬದಲಾಯಿಸಿ",
+    "roleSocLead": "SOC ಲೀಡ್",
+    "roleAnalyst": "ವಿಶ್ಲೇಷಕ",
+    "roleLab": "ಲ್ಯಾಬ್",
+    "groups": {
+      "Operations": "ಕಾರ್ಯಾಚರಣೆಗಳು",
+      "Detection": "ಪತ್ತೆ",
+      "Investigation": "ತನಿಖೆ",
+      "Platform": "ವೇದಿಕೆ"
+    },
+    "pages": {
+      "overview": "ಭದ್ರತಾ ಅವಲೋಕನ",
+      "identities": "ಗುರುತಿನ ಬುದ್ಧಿಮತ್ತೆ",
+      "graph": "ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್ ಎಕ್ಸ್‌ಪ್ಲೋರರ್",
+      "investigation": "ಘಟನಾ ತನಿಖೆ",
+      "deception": "ಡಿಸೆಪ್ಷನ್ ಕೇಂದ್ರ",
+      "responses": "ಪ್ರತಿಕ್ರಿಯೆ ಕೇಂದ್ರ",
+      "settings": "ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+    },
+    "short": {
+      "overview": "ಅವಲೋಕನ",
+      "identities": "ಗುರುತುಗಳು",
+      "graph": "ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್",
+      "investigation": "ಘಟನೆಗಳು",
+      "deception": "ಡಿಸೆಪ್ಷನ್",
+      "responses": "ಪ್ರತಿಕ್ರಿಯೆಗಳು",
+      "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+    }
+  },
+  "severity": {
+    "critical": "ಗಂಭೀರ",
+    "high": "ಹೆಚ್ಚು",
+    "moderate": "ಮಧ್ಯಮ",
+    "low": "ಕಡಿಮೆ"
+  },
+  "category": {
+    "behavioral_anomaly": "ನಡವಳಿಕೆ ವೈಪರೀತ್ಯ",
+    "permission_drift": "ಅನುಮತಿ ವ್ಯತ್ಯಾಸ",
+    "honey_interaction": "ಹನಿ ಡಿಕಾಯ್ ಸಂಪರ್ಕ",
+    "attack_path": "ದಾಳಿ ಮಾರ್ಗ"
+  },
+  "decoyType": {
+    "iam_role_canary": "IAM Role ಕ್ಯಾನರಿ",
+    "service_account_canary": "ಸೇವಾ ಖಾತೆ ಕ್ಯಾನರಿ",
+    "secret_alias_canary": "ಸೀಕ್ರೆಟ್ ಅಲಿಯಾಸ್ ಕ್ಯಾನರಿ"
+  },
+  "identityType": {
+    "iam_role": "IAM Role",
+    "lambda_role": "Lambda Role",
+    "service_user": "ಸೇವಾ ಬಳಕೆದಾರ",
+    "ci_runner": "CI Runner",
+    "ecs_task": "ECS Task"
+  },
+  "responseAction": {
+    "restrict_identity": "ಗುರುತನ್ನು ನಿರ್ಬಂಧಿಸಿ",
+    "review_permissions": "ಅನುಮತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ",
+    "revoke_session": "ಸೆಷನ್ ರದ್ದುಗೊಳಿಸಿ",
+    "investigate_resource": "ಸಂಪನ್ಮೂಲವನ್ನು ತನಿಖೆ ಮಾಡಿ"
+  },
+  "status": {
+    "pending": "ಬಾಕಿ ಇದೆ",
+    "approved": "ಅನುಮೋದಿಸಲಾಗಿದೆ",
+    "rejected": "ತಿರಸ್ಕರಿಸಲಾಗಿದೆ",
+    "open": "ತೆರೆದಿದೆ",
+    "investigating": "ತನಿಖೆಯಲ್ಲಿದೆ",
+    "contained": "ನಿಯಂತ್ರಿತವಾಗಿದೆ",
+    "resolved": "ಪರಿಹರಿಸಲಾಗಿದೆ",
+    "armed": "ಸಿದ್ಧವಾಗಿದೆ",
+    "triggered": "ಟ್ರಿಗರ್ ಆಗಿದೆ",
+    "active": "ಸಕ್ರಿಯ",
+    "restricted_sim": "ನಿರ್ಬಂಧಿತ (Sim)",
+    "completed": "ಪೂರ್ಣಗೊಂಡಿದೆ",
+    "idle": "ನಿಷ್ಕ್ರಿಯ",
+    "running": "ಚಾಲನೆಯಲ್ಲಿದೆ",
+    "allowed": "ಅನುಮತಿ",
+    "denied": "ನಿರಾಕರಿಸಲಾಗಿದೆ",
+    "observed": "ಗಮನಿಸಿದ",
+    "inferred": "ಊಹಿಸಿದ",
+    "high": "ಹೆಚ್ಚು",
+    "medium": "ಮಧ್ಯಮ",
+    "low": "ಕಡಿಮೆ"
+  },
+  "origin": {
+    "all": "ಎಲ್ಲಾ",
+    "simulated": "ಸಿಮ್ಯುಲೇಟೆಡ್",
+    "simulatedAttack": "ಸಿಮ್ಯುಲೇಟೆಡ್ ದಾಳಿ",
+    "baseline": "ಬೇಸ್‌ಲೈನ್",
+    "ingested": "ಸ್ವೀಕರಿಸಿದ"
+  },
+  "entityType": {
+    "identity": "ಗುರುತು",
+    "api_operation": "API ಕಾರ್ಯಾಚರಣೆ",
+    "permission_change": "IAM ಬದಲಾವಣೆ",
+    "resource": "ಸಂಪನ್ಮೂಲ",
+    "honey_identity": "ಹನಿ ಡಿಕಾಯ್",
+    "finding": "ಕಂಡುಹಿಡಿದದ್ದು",
+    "incident": "ಘಟನೆ",
+    "event": "ಈವೆಂಟ್"
+  },
+  "resetDialog": {
+    "title": "ಸಿಮ್ಯುಲೇಟೆಡ್ ಲ್ಯಾಬ್ ಡೇಟಾಬೇಸ್ ಮರುಹೊಂದಿಸುವುದೇ?",
+    "description": "ಇದು ಸಿಮ್ಯುಲೇಟೆಡ್ ದಾಳಿ ಘಟನೆಗಳು, ಸಂಬಂಧಿತ ಘಟನೆಗಳು, ಡಿಕಾಯ್ ಲಾಗ್‌ಗಳು ಮತ್ತು ಬಾಕಿ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ತೆರವುಗೊಳಿಸಿ ಶುದ್ಧ ಬೇಸ್‌ಲೈನ್ ಮರುಸ್ಥಾಪಿಸುತ್ತದೆ.",
+    "confirm": "ಲ್ಯಾಬ್ ಡೇಟಾ ಮರುಹೊಂದಿಸಿ"
+  },
+  "commandPalette": {
+    "ariaLabel": "ತ್ವರಿತ ಹುಡುಕಾಟ",
+    "placeholder": "ಕ್ರಿಯೆ ಚಲಾಯಿಸಿ ಅಥವಾ ಪುಟ, ಗುರುತು, ಘಟನೆಗೆ ಜಿಗಿಯಿರಿ…",
+    "noResults": "ಹೊಂದಾಣಿಕೆಯ ಕ್ರಿಯೆಗಳು, ಪುಟಗಳು, ಗುರುತುಗಳು ಅಥವಾ ಘಟನೆಗಳಿಲ್ಲ.",
+    "footerHint": "ನ್ಯಾವಿಗೇಟ್ ಮಾಡಲು ↑↓ ಮತ್ತು ಚಲಾಯಿಸಲು Enter ಒತ್ತಿರಿ",
+    "groups": {
+      "quickActions": "ತ್ವರಿತ ಕ್ರಿಯೆಗಳು",
+      "navigation": "ನ್ಯಾವಿಗೇಷನ್",
+      "incidents": "ಘಟನೆಗಳು",
+      "identities": "ಗುರುತುಗಳು"
+    },
+    "actions": {
+      "runSimulation": "ದಾಳಿ ಸಿಮ್ಯುಲೇಶನ್ ಸನ್ನಿವೇಶ ಚಲಾಯಿಸಿ",
+      "runSimulationMeta": "ಸಿಮ್ಯುಲೇಟ್",
+      "stepSimulation": "ಮುಂದಿನ ಸಿಮ್ಯುಲೇಶನ್ ಘಟನೆ",
+      "stepSimulationMeta": "ಹಂತಹಂತವಾಗಿ",
+      "switchToLight": "ಲೈಟ್ Slate ಥೀಮ್‌ಗೆ ಬದಲಾಯಿಸಿ",
+      "switchToDark": "ಡಾರ್ಕ್ Obsidian ಥೀಮ್‌ಗೆ ಬದಲಾಯಿಸಿ",
+      "appearanceMeta": "ನೋಟ",
+      "openGuide": "ಬಳಸುವ ಮಾರ್ಗದರ್ಶಿ ತೆರೆಯಿರಿ",
+      "helpMeta": "ಸಹಾಯ",
+      "resetLab": "ಲ್ಯಾಬ್ ಡೇಟಾಬೇಸ್ ಮರುಹೊಂದಿಸಿ",
+      "confirmMeta": "ದೃಢೀಕರಿಸಿ"
+    }
+  },
+  "howToUse": {
+    "title": "Sentinel X ಬಳಸುವ ವಿಧಾನ",
+    "subtitle": "ವ್ಯತ್ಯಾಸಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಲು, ದಾಳಿ ಮಾರ್ಗಗಳನ್ನು ಪುನರ್ನಿರ್ಮಿಸಲು ಮತ್ತು ಸಿಮ್ಯುಲೇಟೆಡ್ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲು ಮಾರ್ಗದರ್ಶಿ.",
+    "closeAria": "ಮಾರ್ಗದರ್ಶಿ ಮುಚ್ಚಿ",
+    "shortcutsTitle": "ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು & ಸಲಹೆಗಳು",
+    "shortcutPalette": "ತ್ವರಿತ ಹುಡುಕಾಟ & ಕ್ರಿಯೆಗಳು",
+    "shortcutClose": "ಯಾವುದೇ ವಿಂಡೋ ಮುಚ್ಚಿ",
+    "historyHint": "URL hash ಮೂಲಕ ಬ್ರೌಸರ್ Back/Forward ಮತ್ತು ರಿಫ್ರೆಶ್ ನಿಮ್ಮ ಪುಟವನ್ನು ಉಳಿಸಿಕೊಳ್ಳುತ್ತವೆ.",
+    "safetyTitle": "ಸುರಕ್ಷಿತ ಸಿಮ್ಯುಲೇಶನ್ ಮೋಡ್",
+    "safetyDescription": "ಎಲ್ಲಾ ಟೆಲಿಮೆಟ್ರಿ, ಹನಿ ಗುರುತುಗಳು ಮತ್ತು ಅನುಮೋದನೆಗಳು ಸ್ಥಳೀಯ ಸಿಂಥೆಟಿಕ್ ಡೇಟಾದಲ್ಲಿ ನಡೆಯುತ್ತವೆ. ನಿಜವಾದ AWS IAM ಪಾತ್ರಗಳು ಬದಲಾಗುವುದಿಲ್ಲ.",
+    "safetyResetPrefix": "ಶುದ್ಧ ಬೇಸ್‌ಲೈನ್‌ಗೆ ಮರಳಲು ಯಾವಾಗಲೂ",
+    "safetyResetSuffix": "ಬಳಸಿ.",
+    "gotIt": "ಅರ್ಥವಾಯಿತು",
+    "runDemo": "ಡೆಮೊ ಸನ್ನಿವೇಶ ಚಲಾಯಿಸಿ",
+    "steps": {
+      "s1Title": "ಸಿಮ್ಯುಲೇಟೆಡ್ ಕ್ಲೌಡ್ ದಾಳಿಯನ್ನು ರಚಿಸಿ",
+      "s1Desc": "ಮೇಲಿನ ಬಾರ್‌ನಲ್ಲಿ ಸಿಮ್ಯುಲೇಶನ್ ಪ್ರಾರಂಭಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ ಅಥವಾ ಅವಲೋಕನದಿಂದ ಸನ್ನಿವೇಶ ಚಲಾಯಿಸಿ.",
+      "s2Title": "ತೀವ್ರತೆಯ ಪ್ರಕಾರ ಫಿಲ್ಟರ್ ಮಾಡಿ",
+      "s2Desc": "ಅವಲೋಕನ ಅಥವಾ ತನಿಖೆ ಪುಟದಲ್ಲಿ ತೀವ್ರತೆ ಫಿಲ್ಟರ್ ಬಳಸಿ ಘಟನೆಗಳು ಮತ್ತು ಗುರುತುಗಳನ್ನು ವಿಂಗಡಿಸಿ.",
+      "s3Title": "Identity DNA & ಅನುಮತಿ ವ್ಯತ್ಯಾಸ ನೋಡಿ",
+      "s3Desc": "ಯಾವುದೇ ರೋಲ್ ಕ್ಲಿಕ್ ಮಾಡಿ UTC ಬೇಸ್‌ಲೈನ್, IAM ವ್ಯತ್ಯಾಸ (= / +) ಮತ್ತು ARN ನಕಲಿಸಿ.",
+      "s4Title": "ShadowTrace ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್ ಟ್ರೇಸ್ ಮಾಡಿ",
+      "s4Desc": "ಗಮನಿಸಿದ vs ಊಹಿಸಿದ ಸಂಬಂಧಗಳನ್ನು ಬದಲಾಯಿಸಿ, ನೋಡ್ ಹುಡುಕಿ, S3 SHA-256 ಹ್ಯಾಶ್ ನಕಲಿಸಿ.",
+      "s5Title": "ಮೂಲ ಕಾರಣ ತನಿಖೆ & ಸಾಕ್ಷ್ಯ ರಫ್ತು",
+      "s5Desc": "ಅಂಶ ಟ್ಯಾಗ್‌ಗಳನ್ನು (B, P, A, D, C) ಕ್ಲಿಕ್ ಮಾಡಿ, ಟೈಮ್‌ಲೈನ್ ವಿಸ್ತರಿಸಿ, JSON/CSV ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+      "s6Title": "ಡಿಕಾಯ್ & ಸುರಕ್ಷಿತ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ",
+      "s6Desc": "ಡಿಸೆಪ್ಷನ್ ಕೇಂದ್ರದಲ್ಲಿ ಎಚ್ಚರಿಕೆಗಳನ್ನು ನೋಡಿ ಪ್ರತಿಕ್ರಿಯೆ ಕೇಂದ್ರದಲ್ಲಿ ಸಿಮ್ಯುಲೇಟೆಡ್ ಕ್ರಿಯೆ ಅನುಮೋದಿಸಿ."
+    }
+  },
+  "severityFilter": {
+    "ariaLabel": "ಅಪಾಯದ ತೀವ್ರತೆ ಪ್ರಕಾರ ಘಟನೆಗಳು ಮತ್ತು ಗುರುತುಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ",
+    "groupAria": "ಅಪಾಯದ ತೀವ್ರತಾ ಮಟ್ಟಗಳು",
+    "label": "ತೀವ್ರತೆ",
+    "showing": "ತೋರಿಸುತ್ತಿರುವುದು",
+    "incidentsWord": "ಘಟನೆಗಳು",
+    "identitiesWord": "ಗುರುತುಗಳು",
+    "unitHint": "(ಘಟನೆ/ಗುರುತು)",
+    "tooltip": "{{severity}}: {{incidents}} ಘಟನೆ, {{identities}} ಗುರುತು"
+  },
+  "graphCanvas": {
+    "riskValue": "ಅಪಾಯ {{score}}/100",
+    "emptyTitle": "ಇನ್ನೂ ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್ ಇಲ್ಲ",
+    "emptyDesc": "ShadowTrace ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್ ರಚಿಸಲು ಸಿಮ್ಯುಲೇಶನ್ ಸನ್ನಿವೇಶ ಚಲಾಯಿಸಿ."
+  },
+  "overview": {
+    "eyebrow": "Sentinel X · ಸಿಮ್ಯುಲೇಟೆಡ್ ಲ್ಯಾಬ್ ಪರಿಸರ (ಸಿಂಥೆಟಿಕ್ CloudTrail ಟೆಲಿಮೆಟ್ರಿ)",
+    "headline": "ವ್ಯತ್ಯಾಸವನ್ನು ಪತ್ತೆಮಾಡಿ. ದಾಳಿಯನ್ನು ಪುನರ್ನಿರ್ಮಿಸಿ. ಪ್ರತಿಕ್ರಿಯೆಯನ್ನು ಶಿಫಾರಸು ಮಾಡಿ.",
+    "subheadline": "ನಡವಳಿಕೆ ಬೇಸ್‌ಲೈನ್‌ಗಳು, IAM ಅನುಮತಿ ವ್ಯತ್ಯಾಸ, ಹನಿ ಗುರುತುಗಳು ಮತ್ತು ಮಾನವ-ಅನುಮೋದಿತ ಪ್ರತಿಕ್ರಿಯೆಗಳ ಏಕೀಕೃತ ಸಂಯೋಜನೆ.",
+    "scenarioLabel": "ಸಿಮ್ಯುಲೇಶನ್ ಸನ್ನಿವೇಶ",
+    "scenarioMeta": "{{steps}} ಹಂತಗಳು · ಗುರಿ:",
+    "kpi": {
+      "monitoredIdentities": "ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿರುವ ಗುರುತುಗಳು",
+      "highRiskSub": "{{count}} ಹೆಚ್ಚಿನ ಅಪಾಯ",
+      "activeIncidents": "ಸಕ್ರಿಯ ಘಟನೆಗಳು",
+      "awaitingApprovalSub": "{{count}} ಅನುಮೋದನೆಗೆ ಬಾಕಿ",
+      "criticalFindings": "ಗಂಭೀರ ಕಂಡುಹಿಡಿದವು",
+      "totalFindingsSub": "ಒಟ್ಟು {{count}} ಕಂಡುಹಿಡಿದವು",
+      "decoyInteractions": "ಡಿಕಾಯ್ ಸಂಪರ್ಕಗಳು",
+      "syntheticEventsSub": "{{count}} ಸಿಂಥೆಟಿಕ್ ಘಟನೆಗಳು"
+    },
+    "progress": {
+      "lastScenario": "ಕೊನೆಯ ಸನ್ನಿವೇಶ: {{name}}",
+      "summary": "ಪ್ರಗತಿ {{current}}/{{total}} ಹಂತಗಳು · ಸ್ಥಿತಿ:",
+      "target": "ಗುರಿ: {{name}}",
+      "exploreGraph": "ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್ ನೋಡಿ"
+    },
+    "charts": {
+      "riskDistribution": "ಗುರುತು ಅಪಾಯ ಹಂಚಿಕೆ",
+      "rolesCount": "{{count}} ಪಾತ್ರಗಳು",
+      "eventVolume": "ಭದ್ರತಾ ಘಟನೆಗಳ ಪ್ರಮಾಣ",
+      "eventVolumeSub": "ಬೇಸ್‌ಲೈನ್ vs ಅನುಮಾನಾಸ್ಪದ ಪತ್ತೆಗಳು (UTC)",
+      "normalSeries": "ಬೇಸ್‌ಲೈನ್ / ಸಾಮಾನ್ಯ",
+      "suspiciousSeries": "ಅನುಮಾನಾಸ್ಪದ"
+    },
+    "incidents": {
+      "title": "ಸಂಬಂಧಿತ ಘಟನೆಗಳು",
+      "openInvestigation": "ತನಿಖಾ ನೋಟ ತೆರೆಯಿರಿ",
+      "emptyTitle": "ಸಕ್ರಿಯ ಘಟನೆಗಳಿಲ್ಲ",
+      "emptyDesc": "ಎಲ್ಲಾ ಗುರುತುಗಳು ತಮ್ಮ Identity DNA ಬೇಸ್‌ಲೈನ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತವೆ.",
+      "filteredEmptyTitle": "ಆಯ್ಕೆಮಾಡಿದ ತೀವ್ರತೆಗಳಿಗೆ ಘಟನೆಗಳಿಲ್ಲ",
+      "filteredEmptyDesc": "ಇತರ ಘಟನೆಗಳನ್ನು ನೋಡಲು ತೀವ್ರತೆ ಫಿಲ್ಟರ್ ಬದಲಾಯಿಸಿ ಅಥವಾ ತೆರವುಗೊಳಿಸಿ.",
+      "runSelected": "ಆಯ್ಕೆಮಾಡಿದ ಸನ್ನಿವೇಶ ಚಲಾಯಿಸಿ",
+      "clearFilter": "ತೀವ್ರತೆ ಫಿಲ್ಟರ್ ತೆರವುಗೊಳಿಸಿ",
+      "investigate": "ತನಿಖೆ ಮಾಡಿ",
+      "inspectIdentityTitle": "{{name}} Identity DNA ಪರಿಶೀಲಿಸಿ",
+      "metaLine": "{{events}} ಘಟನೆಗಳು · {{findings}} ಕಂಡುಹಿಡಿದವು ·"
+    },
+    "identities": {
+      "title": "ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿರುವ ಗುರುತುಗಳು",
+      "shownCount": "{{total}} ರಲ್ಲಿ {{shown}} ಪಾತ್ರಗಳು ತೋರಿಸಲ್ಪಟ್ಟಿವೆ",
+      "openIntelligence": "ಗುರುತಿನ ಬುದ್ಧಿಮತ್ತೆ ತೆರೆಯಿರಿ",
+      "emptyFiltered": "ಆಯ್ಕೆಮಾಡಿದ ತೀವ್ರತೆಗಳಿಗೆ ಗುರುತುಗಳಿಲ್ಲ"
+    },
+    "signalMix": {
+      "title": "ಸಿಗ್ನಲ್ ಪ್ರಕಾರ ಕಂಡುಹಿಡಿದವು",
+      "subtitle": "Identity DNA, IAM ವ್ಯತ್ಯಾಸ ಮತ್ತು ಹನಿ ಡಿಕಾಯ್‌ಗಳ ನಡುವೆ ಹಂಚಿಕೆ."
+    },
+    "benchmarks": {
+      "title": "ಅಳೆದ ಪತ್ತೆ ಮಾನದಂಡಗಳು",
+      "subtitle": "{{count}} ಲೇಬಲ್ ಮಾಡಿದ ಸಿಂಥೆಟಿಕ್ ಘಟನೆಗಳ ಮೇಲೆ ನೇರ ಮೌಲ್ಯಮಾಪನ.",
+      "precisionRecall": "ನಿಖರತೆ / ರೀಕಾಲ್",
+      "f1Score": "F1 ಸ್ಕೋರ್",
+      "falsePositiveRate": "ತಪ್ಪು ಪಾಸಿಟಿವ್ ದರ",
+      "avgLatency": "ಸರಾಸರಿ ವಿಳಂಬ",
+      "loading": "ಮಾನದಂಡಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…"
+    },
+    "recentEvents": {
+      "title": "ಇತ್ತೀಚಿನ ಭದ್ರತಾ ಘಟನೆಗಳು",
+      "shownCount": "{{total}} ರಲ್ಲಿ {{shown}} ಇತ್ತೀಚಿನ ಘಟನೆಗಳು",
+      "searchAria": "ಇತ್ತೀಚಿನ ಘಟನೆಗಳನ್ನು ಫಿಲ್ಟರ್ ಮಾಡಿ",
+      "searchPlaceholder": "ಗುರುತು, ಕ್ರಿಯೆ, IP ಹುಡುಕಿ…",
+      "empty": "ಸಕ್ರಿಯ ಫಿಲ್ಟರ್‌ಗೆ ಹೊಂದಾಣಿಕೆಯ ಘಟನೆಗಳಿಲ್ಲ."
+    }
+  },
+  "identities": {
+    "title": "ಗುರುತಿನ ಬುದ್ಧಿಮತ್ತೆ",
+    "subtitle": "Identity DNA ನಡವಳಿಕೆ ಗುರುತುಗಳು, ಬೇಸ್‌ಲೈನ್ ಆವೃತ್ತಿಗಳು ಮತ್ತು IAM ಅನುಮತಿ ವ್ಯತ್ಯಾಸ ಟ್ರ್ಯಾಕಿಂಗ್.",
+    "searchAria": "ಗುರುತುಗಳನ್ನು ಹುಡುಕಿ",
+    "searchPlaceholder": "ಪಾತ್ರಗಳು ಅಥವಾ ತಂಡಗಳನ್ನು ಹುಡುಕಿ…",
+    "filterAll": "ಎಲ್ಲಾ",
+    "filterElevated": "ಹೆಚ್ಚಿನ",
+    "filterBaseline": "ಬೇಸ್‌ಲೈನ್",
+    "inventoryTitle": "ಯಂತ್ರ ಗುರುತುಗಳು",
+    "sortHighestRisk": "ಅತಿ ಹೆಚ್ಚು ಅಪಾಯ",
+    "sortAZ": "A–Z",
+    "emptyFiltered": "ಫಿಲ್ಟರ್‌ಗೆ ಹೊಂದಾಣಿಕೆಯ ಗುರುತುಗಳಿಲ್ಲ.",
+    "loadingProfile": "Identity DNA ಪ್ರೊಫೈಲ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+    "copyArnAria": "ಗುರುತಿನ ARN ನಕಲಿಸಿ",
+    "investigateLinked": "ಸಂಬಂಧಿತ ಘಟನೆ ತನಿಖೆ ಮಾಡಿ ({{id}})",
+    "recalculate": "ಬೇಸ್‌ಲೈನ್ ಮರುಲೆಕ್ಕಾಚಾರ",
+    "updating": "ನವೀಕರಿಸಲಾಗುತ್ತಿದೆ…",
+    "approveDriftLabel": "ಪ್ರಸ್ತುತ ಬದಲಾದ ಅನುಮತಿಗಳನ್ನು ಬೇಸ್‌ಲೈನ್‌ಗೆ ಅನುಮೋದಿಸಿ",
+    "stats": {
+      "riskScore": "ಅಪಾಯ ಸ್ಕೋರ್",
+      "baselineVersion": "ಬೇಸ್‌ಲೈನ್ ಆವೃತ್ತಿ",
+      "meanDailyEvents": "ಸರಾಸರಿ ದೈನಂದಿನ ಘಟನೆಗಳು",
+      "baselineSamples": "ಬೇಸ್‌ಲೈನ್ ಮಾದರಿಗಳು"
+    },
+    "hourly": {
+      "title": "ಕಲಿತ ಗಂಟೆಯ ಚಟುವಟಿಕೆ ಮಾದರಿ (UTC)",
+      "meta": "ಗರಿಷ್ಠ: {{peak}}:00 UTC · Std dev: {{std}} · ಪ್ರದೇಶಗಳು: {{regions}}"
+    },
+    "permissions": {
+      "title": "ಅನುಮತಿಗಳು vs ಬೇಸ್‌ಲೈನ್",
+      "driftedCount": "{{count}} ಬದಲಾದ ಅನುಮತಿ(ಗಳು)",
+      "matchesBaseline": "ಬೇಸ್‌ಲೈನ್‌ಗೆ ಹೊಂದಿಕೆಯಾಗುತ್ತದೆ",
+      "approvedTitle": "ಬೇಸ್‌ಲೈನ್ v{{version}} ಅನುಮೋದಿತ",
+      "currentTitle": "ಪ್ರಸ್ತುತ ಗಮನಿಸಿದ",
+      "unbaselined": "ಬೇಸ್‌ಲೈನ್‌ನಲ್ಲಿಲ್ಲ"
+    },
+    "history": {
+      "title": "ಬೇಸ್‌ಲೈನ್ ಆವೃತ್ತಿ ಇತಿಹಾಸ",
+      "versionCount": "{{count}} ಆವೃತ್ತಿ(ಗಳು)",
+      "active": "ಸಕ್ರಿಯ",
+      "samplesPerms": "{{samples}} ಮಾದರಿಗಳು · {{perms}} ಅನುಮತಿಗಳು"
+    },
+    "findings": {
+      "title": "ಗುರುತಿನ ಕಂಡುಹಿಡಿದವು",
+      "recorded": "{{count}} ದಾಖಲಾಗಿದೆ",
+      "empty": "ಈ ಗುರುತಿಗೆ ಯಾವುದೇ ನಡವಳಿಕೆ ವೈಪರೀತ್ಯ, ಅನುಮತಿ ವ್ಯತ್ಯಾಸ ಅಥವಾ ಡಿಕಾಯ್ ಎಚ್ಚರಿಕೆಗಳಿಲ್ಲ.",
+      "confidence": "ವಿಶ್ವಾಸಾರ್ಹತೆ: {{value}}"
+    },
+    "feedback": {
+      "approved": "ಪ್ರಸ್ತುತ ಅನುಮತಿಗಳ ಅನುಮೋದನೆಯೊಂದಿಗೆ ಬೇಸ್‌ಲೈನ್ v{{version}} ಗೆ ನವೀಕರಿಸಲಾಗಿದೆ.",
+      "preserved": "ಬೇಸ್‌ಲೈನ್ v{{version}} ಗೆ ನವೀಕರಿಸಲಾಗಿದೆ; ಅನುಮೋದನೆಯಿಲ್ಲದ ವ್ಯತ್ಯಾಸ ಗುರುತಿಸಲ್ಪಟ್ಟಿದೆ."
+    },
+    "errors": {
+      "loadFailed": "ಗುರುತನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ",
+      "recalcFailed": "ಬೇಸ್‌ಲೈನ್ ಮರುಲೆಕ್ಕಾಚಾರ ವಿಫಲವಾಗಿದೆ."
+    }
+  },
+  "graph": {
+    "title": "ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್ ಎಕ್ಸ್‌ಪ್ಲೋರರ್",
+    "subtitle": "ShadowTrace ಗುರುತುಗಳು, API ಕಾರ್ಯಾಚರಣೆಗಳು, IAM ಬದಲಾವಣೆಗಳು, ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಡಿಕಾಯ್ ಟ್ರಿಗರ್‌ಗಳನ್ನು ದಾಳಿ ಮಾರ್ಗಗಳಾಗಿ ಸಂಯೋಜಿಸುತ್ತದೆ.",
+    "selectAria": "ಘಟನೆ ಗ್ರಾಫ್ ಆಯ್ಕೆಮಾಡಿ",
+    "noIncidents": "ಸಂಬಂಧಿತ ಘಟನೆಗಳಿಲ್ಲ",
+    "edgesAll": "ಎಲ್ಲಾ ಅಂಚುಗಳು",
+    "edgesObserved": "ಗಮನಿಸಿದ",
+    "edgesInferred": "ಊಹಿಸಿದ",
+    "legendObserved": "ಗಮನಿಸಿದ ಸತ್ಯ",
+    "legendInferred": "ಊಹಿಸಿದ ಅನುಕ್ರಮ",
+    "searchAria": "ಗ್ರಾಫ್‌ನಲ್ಲಿ ನೋಡ್ ಹುಡುಕಿ",
+    "searchPlaceholder": "ನೋಡ್ ಹುಡುಕಿ (ಉದಾ. honey, IAM)…",
+    "openFullInvestigation": "ಪೂರ್ಣ ತನಿಖೆ ತೆರೆಯಿರಿ",
+    "matches": "ಹೊಂದಾಣಿಕೆಗಳು:",
+    "loading": "ShadowTrace ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್ ನಿರ್ಮಿಸಲಾಗುತ್ತಿದೆ…",
+    "inspector": {
+      "title": "ನೋಡ್ & ಸಾಕ್ಷ್ಯ ಇನ್‌ಸ್ಪೆಕ್ಟರ್",
+      "subtitle": "ಗುಣಲಕ್ಷಣಗಳು ಮತ್ತು ಸಿಮ್ಯುಲೇಟೆಡ್ S3 ಸಾಕ್ಷ್ಯ ಮೆಟಾಡೇಟಾ ನೋಡಲು ಯಾವುದೇ ನೋಡ್ ಆಯ್ಕೆಮಾಡಿ.",
+      "clearAria": "ಆಯ್ಕೆಮಾಡಿದ ನೋಡ್ ತೆರವುಗೊಳಿಸಿ",
+      "rootCause": "ಮೂಲ ಕಾರಣ ಊಹೆ",
+      "topology": "ಗ್ರಾಫ್ ಟೋಪಾಲಜಿ",
+      "topologyValue": "{{nodes}} ನೋಡ್‌ಗಳು · {{edges}} ಅಂಚುಗಳು",
+      "attackStages": "ಗಮನಿಸಿದ ದಾಳಿ ಹಂತಗಳು",
+      "noSelection": "ಘಟನೆ ಗ್ರಾಫ್ ಆಯ್ಕೆಮಾಡಿಲ್ಲ.",
+      "inspectDna": "Identity DNA ಪರಿಶೀಲಿಸಿ",
+      "evidenceTitle": "ಸಾಕ್ಷ್ಯ ವಸ್ತು (ಸಿಮ್ಯುಲೇಟೆಡ್ S3)"
+    },
+    "errors": {
+      "loadFailed": "ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್ ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ."
+    }
+  },
+  "investigation": {
+    "title": "ಘಟನಾ ತನಿಖೆ",
+    "subtitle": "ಸಾಕ್ಷ್ಯಾಧಾರಿತ ಮೂಲ ಕಾರಣ ಊಹೆ, ವಿವರಿಸಬಹುದಾದ ಅಪಾಯ ಸೂತ್ರ, ವಿಸ್ತರಿಸಬಹುದಾದ ಟೈಮ್‌ಲೈನ್ ಮತ್ತು ಸಂಬಂಧಿತ ಪ್ರತಿಕ್ರಿಯೆಗಳು.",
+    "chooseAria": "ಘಟನೆ ಆಯ್ಕೆಮಾಡಿ",
+    "noMatching": "ಹೊಂದಾಣಿಕೆಯ ಘಟನೆಗಳಿಲ್ಲ",
+    "emptyTitle": "ತನಿಖೆಗೆ ಘಟನೆಗಳು ಲಭ್ಯವಿಲ್ಲ",
+    "emptyDesc": "ಘಟನೆ ವರದಿಯನ್ನು ರಚಿಸಲು ಸಿಮ್ಯುಲೇಶನ್ ಸನ್ನಿವೇಶ ಚಲಾಯಿಸಿ.",
+    "goToOverview": "ಭದ್ರತಾ ಅವಲೋಕನಕ್ಕೆ ಹೋಗಿ",
+    "matchingIdentities": "ತೀವ್ರತೆಗೆ ಹೊಂದುವ ಗುರುತುಗಳು ({{count}})",
+    "viewAllIdentities": "ಎಲ್ಲಾ ಗುರುತುಗಳನ್ನು ನೋಡಿ",
+    "noMatchingIdentities": "ಆಯ್ಕೆಮಾಡಿದ ತೀವ್ರತೆ ಫಿಲ್ಟರ್‌ಗೆ ಗುರುತುಗಳಿಲ್ಲ.",
+    "filteredEmptyTitle": "ಆಯ್ಕೆಮಾಡಿದ ತೀವ್ರತೆಗಳಿಗೆ ಘಟನೆಗಳಿಲ್ಲ",
+    "filteredEmptyDesc": "ತನಿಖೆ ಮುಂದುವರಿಸಲು ತೀವ್ರತೆ ಫಿಲ್ಟರ್ ಬದಲಾಯಿಸಿ ಅಥವಾ ತೆರವುಗೊಳಿಸಿ.",
+    "loading": "ತನಿಖಾ ವರದಿ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+    "gaugeAria": "ಅಪಾಯ ಸ್ಕೋರ್ 100 ರಲ್ಲಿ {{score}}",
+    "explainableRisk": "ವಿವರಿಸಬಹುದಾದ ಅಪಾಯ",
+    "decoyFloorActive": "ಡಿಕಾಯ್ ಕನಿಷ್ಠ ಸಕ್ರಿಯ",
+    "primaryIdentity": "ಪ್ರಮುಖ ಗುರುತು:",
+    "statusLabel": "ಸ್ಥಿತಿ:",
+    "attackSequence": "ಸಂಬಂಧಿತ ದಾಳಿ ಅನುಕ್ರಮ",
+    "rootCause": "ಮೂಲ ಕಾರಣ ಊಹೆ",
+    "recommendedNext": "ಶಿಫಾರಸು ಮಾಡಿದ ಮುಂದಿನ ಕ್ರಿಯೆ",
+    "reviewLinkedResponses": "ಸಂಬಂಧಿತ ಪ್ರತಿಕ್ರಿಯೆಗಳು ({{count}})",
+    "riskCalcTitle": "ವಿವರಿಸಬಹುದಾದ ಅಪಾಯ ಲೆಕ್ಕಾಚಾರ",
+    "confidenceLine": "ವಿಶ್ವಾಸಾರ್ಹತೆ: {{confidence}} · ಮೂಲ: ಡಿಟರ್ಮಿನಿಸ್ಟಿಕ್ ಕೋರಿಲೇಷನ್ ಎಂಜಿನ್",
+    "limitationPrefix": "ಮಿತಿ: {{text}}",
+    "timeline": {
+      "title": "ಕಾಲಾನುಕ್ರಮ ಘಟನಾ ಟೈಮ್‌ಲೈನ್",
+      "subtitle": "ವಿವರಗಳಿಗಾಗಿ ಯಾವುದೇ ಘಟನೆಯನ್ನು ಕ್ಲಿಕ್ ಮಾಡಿ",
+      "eventId": "ಈವೆಂಟ್ ID",
+      "resources": "ಸಂಪನ್ಮೂಲಗಳು",
+      "userAgent": "User Agent",
+      "fullTimestamp": "ಸಮಯಮುದ್ರೆ (ಪೂರ್ಣ UTC)"
+    },
+    "graphTitle": "ಸಂಬಂಧಿತ ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್",
+    "openFullExplorer": "ಪೂರ್ಣ ಎಕ್ಸ್‌ಪ್ಲೋರರ್ ತೆರೆಯಿರಿ",
+    "evidenceTitle": "ಸಾಕ್ಷ್ಯ ಉಲ್ಲೇಖಗಳು (ಸಿಮ್ಯುಲೇಟೆಡ್ S3)",
+    "linkedResponsesTitle": "ಸಂಬಂಧಿತ ಪ್ರತಿಕ್ರಿಯೆ ಶಿಫಾರಸುಗಳು",
+    "noLinkedResponses": "ಇನ್ನೂ ಯಾವುದೇ ಪ್ರತಿಕ್ರಿಯೆ ಶಿಫಾರಸುಗಳು ಸೇರಿಲ್ಲ.",
+    "errors": {
+      "loadFailed": "ಘಟನೆ ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ."
+    }
+  },
+  "deception": {
+    "title": "ಡಿಸೆಪ್ಷನ್ ಕೇಂದ್ರ",
+    "subtitle": "ನಿಯಂತ್ರಿತ ಡಿಕಾಯ್ ಮೇಲ್ವಿಚಾರಣೆಗಾಗಿ ಅಧಿಕಾರರಹಿತ ಸಿಂಥೆಟಿಕ್ ಹನಿ ಗುರುತುಗಳು. ನಿಜವಾದ AWS ಅನುಮತಿಗಳನ್ನು ಎಂದಿಗೂ ನೀಡಲಾಗುವುದಿಲ್ಲ.",
+    "summary": {
+      "totalDecoys": "ಒಟ್ಟು ಡಿಕಾಯ್‌ಗಳು",
+      "armedCanaries": "ಸಿದ್ಧ ಕ್ಯಾನರಿಗಳು",
+      "triggeredAlerts": "ಟ್ರಿಗರ್ ಎಚ್ಚರಿಕೆಗಳು",
+      "realPrivileges": "ನೀಡಿದ ನಿಜವಾದ ಅನುಮತಿಗಳು"
+    },
+    "form": {
+      "title": "ಸಿಂಥೆಟಿಕ್ ಹನಿ ಗುರುತನ್ನು ರಚಿಸಿ",
+      "subtitle": "ಎಲ್ಲಾ ಡಿಕಾಯ್‌ಗಳು ಶೂನ್ಯ ನಿಜವಾದ ಅನುಮತಿಗಳಿಗೆ ಲಾಕ್ ಆಗಿವೆ.",
+      "nameLabel": "ಡಿಕಾಯ್ ಹೆಸರು",
+      "namePlaceholder": "ಉದಾ. prod-root-billing-canary",
+      "nameHint": "ಸ್ವಯಂಚಾಲಿತ ಪೂರ್ವಪ್ರತ್ಯಯ:",
+      "typeLabel": "ಡಿಕಾಯ್ ಪ್ರಕಾರ",
+      "placementLabel": "ಸ್ಥಾನ ಸಂದರ್ಭ",
+      "placementPlaceholder": "ಉದಾ. ನಾನ್-ಪ್ರೊಡಕ್ಷನ್ ರೋಲ್ ಪಟ್ಟಿ",
+      "descLabel": "ಮೇಲ್ವಿಚಾರಣೆ ಉದ್ದೇಶ",
+      "descPlaceholder": "ಈ ಡಿಕಾಯ್ ಯಾವ ಅನುಮಾನಾಸ್ಪದ ಕ್ರಿಯೆಯನ್ನು ಪತ್ತೆಹಚ್ಚುತ್ತದೆ ಎಂದು ವಿವರಿಸಿ.",
+      "arnPreview": "ಸಿಂಥೆಟಿಕ್ ARN ಮುನ್ನೋಟ",
+      "creating": "ರಚಿಸಲಾಗುತ್ತಿದೆ…",
+      "submit": "ಹನಿ ಗುರುತನ್ನು ರಚಿಸಿ"
+    },
+    "inventory": {
+      "title": "ಸಿಂಥೆಟಿಕ್ ಡಿಕಾಯ್ ಪಟ್ಟಿ",
+      "countMeta": "{{count}} ಡಿಕಾಯ್‌ಗಳು · 0 ನಿಜವಾದ ಅನುಮತಿಗಳು",
+      "decoyIdentifier": "ಡಿಕಾಯ್ ಗುರುತಿಸುವಿಕೆ",
+      "hits": "ಹಿಟ್‌ಗಳು",
+      "createdBy": "ರಚಿಸಿದವರು",
+      "copyArnAria": "{{name}} ARN ನಕಲಿಸಿ",
+      "copyArnTitle": "ಸಿಂಥೆಟಿಕ್ ARN ನಕಲಿಸಿ"
+    },
+    "events": {
+      "title": "ಹೆಚ್ಚಿನ ಆದ್ಯತೆಯ ಡಿಕಾಯ್ ಸಂಪರ್ಕಗಳು",
+      "countMeta": "{{count}} ಘಟನೆಗಳು",
+      "emptyTitle": "ಯಾವುದೇ ಡಿಕಾಯ್ ಸಂಪರ್ಕ ದಾಖಲಾಗಿಲ್ಲ",
+      "emptyDesc": "ಕ್ಯಾನರಿ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಟ್ರಿಗರ್ ಮಾಡಲು ಸಿಮ್ಯುಲೇಶನ್ ಚಲಾಯಿಸಿ.",
+      "decoy": "ಡಿಕಾಯ್",
+      "actor": "ಕಾರ್ಯಕರ್ತ",
+      "openIncident": "ಘಟನೆ ತೆರೆಯಿರಿ"
+    },
+    "validation": {
+      "nameMin": "ಡಿಕಾಯ್ ಹೆಸರು ಕನಿಷ್ಠ 3 ಅಕ್ಷರಗಳಿರಬೇಕು.",
+      "placementMin": "ಸಿಂಥೆಟಿಕ್ ಡಿಕಾಯ್ ಎಲ್ಲಿ ಇರಿಸಲಾಗಿದೆ ಎಂದು ತಿಳಿಸಿ.",
+      "descMin": "ಈ ಕ್ಯಾನರಿ ಏನು ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡುತ್ತದೆ ಎಂದು ಸಂಕ್ಷಿಪ್ತವಾಗಿ ಬರೆಯಿರಿ."
+    },
+    "feedback": {
+      "created": "ಶೂನ್ಯ ನಿಜವಾದ ಅನುಮತಿಗಳೊಂದಿಗೆ ಸಿಂಥೆಟಿಕ್ ಡಿಕಾಯ್ '{{name}}' ರಚಿಸಲಾಗಿದೆ."
+    },
+    "errors": {
+      "createFailed": "ಸಿಂಥೆಟಿಕ್ ಹನಿ ಗುರುತನ್ನು ರಚಿಸಲಾಗಲಿಲ್ಲ."
+    }
+  },
+  "responses": {
+    "title": "ಪ್ರತಿಕ್ರಿಯೆ ಕೇಂದ್ರ",
+    "subtitle": "ಮಾನವ-ಅನುಮೋದಿತ ಘಟನಾ ಪ್ರತಿಕ್ರಿಯೆಗಳು. ನಿಯಂತ್ರಣ ಸಿಮ್ಯುಲೇಶನ್ ಮೋಡ್‌ನಲ್ಲಿ ಮಾತ್ರ ನಡೆಯುತ್ತದೆ — ನಿಜವಾದ AWS IAM ನೀತಿಗಳು ಬದಲಾಗುವುದಿಲ್ಲ.",
+    "summary": {
+      "pendingReview": "ಪರಿಶೀಲನೆ ಬಾಕಿ",
+      "approvedSimulated": "ಅನುಮೋದಿತ (Sim)",
+      "rejected": "ತಿರಸ್ಕೃತ"
+    },
+    "pending": {
+      "title": "ಬಾಕಿ ಮಾನವ ಅನುಮೋದನೆಗಳು",
+      "awaitingCount": "{{total}} ರಲ್ಲಿ {{filtered}} ಪರಿಶೀಲನೆಗೆ ಕಾಯುತ್ತಿದೆ",
+      "emptyTitle": "ಬಾಕಿ ನಿಯಂತ್ರಣ ಅನುಮೋದನೆಗಳಿಲ್ಲ",
+      "emptyDesc": "ಹೆಚ್ಚಿನ ಅಪಾಯದ ಘಟನೆಗಳು ಬಂದಾಗ ಸುರಕ್ಷಿತ ಪ್ರತಿಕ್ರಿಯೆ ಶಿಫಾರಸುಗಳು ಇಲ್ಲಿ ಸೇರುತ್ತವೆ.",
+      "filteredEmpty": "ಆಯ್ಕೆಮಾಡಿದ ತೀವ್ರತೆಗೆ ಬಾಕಿ ಕ್ರಿಯೆಗಳಿಲ್ಲ.",
+      "showAll": "ಎಲ್ಲಾ ಬಾಕಿ ತೋರಿಸಿ",
+      "inspectIncident": "ಸಂಬಂಧಿತ ಘಟನೆ ಪರಿಶೀಲಿಸಿ ({{id}})",
+      "noteAria": "{{title}} ಪರಿಶೀಲನಾ ಟಿಪ್ಪಣಿ",
+      "notePlaceholder": "ಐಚ್ಛಿಕ ಅನುಮೋದನೆ ಅಥವಾ ತಿರಸ್ಕರಣೆ ಕಾರಣ…",
+      "reject": "ತಿರಸ್ಕರಿಸಿ",
+      "approve": "ಅನುಮೋದಿಸಿ (ಸಿಮ್ಯುಲೇಟ್)"
+    },
+    "quickRationales": {
+      "confirmed": "ಅನುಮಾನಾಸ್ಪದ ಚಟುವಟಿಕೆ ದೃಢಪಟ್ಟಿದೆ",
+      "maintenance": "ಯೋಜಿತ ನಿರ್ವಹಣೆ / ತಪ್ಪು ಎಚ್ಚರಿಕೆ",
+      "escalated": "ಇನ್ಸಿಡೆಂಟ್ ಲೀಡ್‌ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ"
+    },
+    "history": {
+      "title": "ಪ್ರತಿಕ್ರಿಯೆ ಆಡಿಟ್ ಇತಿಹಾಸ",
+      "decidedCount": "{{count}} ನಿರ್ಧರಿಸಲಾಗಿದೆ",
+      "emptyAll": "ಇನ್ನೂ ಯಾವುದೇ ಕ್ರಿಯೆಯನ್ನು ಅನುಮೋದಿಸಲಾಗಿಲ್ಲ ಅಥವಾ ತಿರಸ್ಕರಿಸಲಾಗಿಲ್ಲ.",
+      "emptyFiltered": "ಯಾವುದೇ {{filter}} ಕ್ರಿಯೆ ದಾಖಲಾಗಿಲ್ಲ.",
+      "reviewer": "ಪರಿಶೀಲಕ",
+      "outcome": "ಸಿಮ್ಯುಲೇಟೆಡ್ ಫಲಿತಾಂಶ"
+    },
+    "feedback": {
+      "approved": "ಸಿಮ್ಯುಲೇಟೆಡ್ ನಿಯಂತ್ರಣ ಕ್ರಿಯೆ ಅನುಮೋದಿಸಿ ಆಡಿಟ್ ಇತಿಹಾಸದಲ್ಲಿ ದಾಖಲಿಸಲಾಗಿದೆ.",
+      "rejected": "ಶಿಫಾರಸನ್ನು ತಿರಸ್ಕರಿಸಿ ಆಡಿಟ್ ಇತಿಹಾಸದಲ್ಲಿ ದಾಖಲಿಸಲಾಗಿದೆ."
+    },
+    "errors": {
+      "decisionFailed": "ನಿರ್ಧಾರವನ್ನು ದಾಖಲಿಸಲಾಗಲಿಲ್ಲ."
+    }
+  },
+  "settings": {
+    "title": "ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+    "subtitle": "ನೋಟ, ಪತ್ತೆ ಮಿತಿಗಳು, ಪರಿಸರ ಸ್ಥಿತಿ, DynamoDB ಕೋಷ್ಟಕ ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಮಾನದಂಡಗಳನ್ನು ಕಾನ್ಫಿಗರ್ ಮಾಡಿ.",
+    "appearance": {
+      "title": "ಇಂಟರ್‌ಫೇಸ್ ನೋಟ",
+      "subtitle": "ಎಲ್ಲಾ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್‌ಗಳು ಮತ್ತು ಅಟ್ಯಾಕ್ ಗ್ರಾಫ್‌ಗಳಲ್ಲಿ Obsidian Dark ಮತ್ತು Slate Light ನಡುವೆ ಬದಲಾಯಿಸಿ.",
+      "dark": "ಡಾರ್ಕ್ Obsidian",
+      "light": "ಲೈಟ್ Slate"
+    },
+    "thresholds": {
+      "title": "ಪತ್ತೆ ಮಿತಿಗಳು & ಸ್ಕೋರಿಂಗ್",
+      "subtitle": "ಬದಲಾವಣೆಗಳು ಹೊಸ ಘಟನೆ ಮೌಲ್ಯಮಾಪನಗಳಿಗೆ ತಕ್ಷಣ ಅನ್ವಯಿಸುತ್ತವೆ.",
+      "loading": "ಮಿತಿಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…",
+      "zScore": "Z-Score ವೈಪರೀತ್ಯ ಮಿತಿ",
+      "window": "ಕೋರಿಲೇಷನ್ ವಿಂಡೋ (ನಿಮಿ)",
+      "offHours": "ಆಫ್-ಅವರ್ಸ್ ಅಪಾಯ ಬೋನಸ್",
+      "decoyFloor": "ಡಿಕಾಯ್ ಎಚ್ಚರಿಕೆ ಕನಿಷ್ಠ ಸ್ಕೋರ್",
+      "high": "ಹೆಚ್ಚಿನ ತೀವ್ರತೆ ಮಿತಿ",
+      "critical": "ಗಂಭೀರ ತೀವ್ರತೆ ಮಿತಿ",
+      "autoRecommend": "ಹೆಚ್ಚು ಮತ್ತು ಗಂಭೀರ ಘಟನೆಗಳಿಗೆ ಮಾನವ-ಅನುಮೋದಿತ ಪ್ರತಿಕ್ರಿಯೆ ಶಿಫಾರಸುಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಸಿದ್ಧಪಡಿಸಿ",
+      "saving": "ಉಳಿಸಲಾಗುತ್ತಿದೆ…",
+      "save": "ಮಿತಿಗಳನ್ನು ಉಳಿಸಿ",
+      "confirmReset": "ಮರುಹೊಂದಿಸಲು ದೃಢೀಕರಿಸಲು ಮತ್ತೆ ಕ್ಲಿಕ್ ಮಾಡಿ",
+      "resetDb": "ಲ್ಯಾಬ್ ಡೇಟಾಬೇಸ್ ಮರುಹೊಂದಿಸಿ"
+    },
+    "runtime": {
+      "title": "ರನ್‌ಟೈಮ್ & AWS ಏಕೀಕರಣ ಸಿದ್ಧತೆ",
+      "copySpec": "ಸ್ಪೆಕ್ ನಕಲಿಸಿ",
+      "hideSpec": "OpenAPI ಸ್ಪೆಕ್ ಮರೆಮಾಡಿ",
+      "previewSpec": "OpenAPI ಸ್ಪೆಕ್ ನೋಡಿ",
+      "loadingSpec": "OpenAPI ವಿವರಣೆ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+      "specError": "/api/v1/openapi.json ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.",
+      "modeLabel": "ಸಕ್ರಿಯ ರನ್‌ಟೈಮ್ ಮೋಡ್",
+      "modeValue": "local_synthetic (AWS ಆಧಾರಗಳು ಬೇಕಿಲ್ಲ)",
+      "authLabel": "ದೃಢೀಕರಣ ಗಡಿ",
+      "authCognito": "Amazon Cognito JWT",
+      "authLocal": "ಸ್ಥಳೀಯ Bearer ಸೆಷನ್ ಎಮ್ಯುಲೇಟರ್",
+      "aiLabel": "AI ವಿವರಣೆಗಳು (ಐಚ್ಛಿಕ)",
+      "aiBedrock": "Amazon Bedrock ಸಕ್ರಿಯ",
+      "aiFallback": "ಡಿಟರ್ಮಿನಿಸ್ಟಿಕ್ ಎಂಜಿನ್ ಫಾಲ್‌ಬ್ಯಾಕ್",
+      "bucketLabel": "ಸಾಕ್ಷ್ಯ ಬಕೆಟ್ (ಸಿಮ್ಯುಲೇಟೆಡ್ S3)"
+    },
+    "tables": {
+      "title": "ಲಾಜಿಕಲ್ DynamoDB ಕೋಷ್ಟಕ ದಾಖಲೆ ಸಂಖ್ಯೆಗಳು"
+    },
+    "evaluation": {
+      "title": "ಅಳೆದ ಮೌಲ್ಯಮಾಪನ ಮೆಟ್ರಿಕ್ಸ್",
+      "sampleMeta": "{{total}} ಮಾದರಿಗಳು ({{malicious}} ಹಾನಿಕಾರಕ / {{benign}} ಸುರಕ್ಷಿತ)",
+      "precision": "ನಿಖರತೆ",
+      "recall": "ರೀಕಾಲ್",
+      "f1Score": "F1 ಸ್ಕೋರ್",
+      "falsePositiveRate": "ತಪ್ಪು ಪಾಸಿಟಿವ್ ದರ",
+      "correlationAccuracy": "ಕೋರಿಲೇಷನ್ ನಿಖರತೆ",
+      "avgLatency": "ಸರಾಸರಿ ವಿಳಂಬ"
+    },
+    "feedback": {
+      "saved": "ಪತ್ತೆ ಮಿತಿಗಳನ್ನು ಉಳಿಸಿ ಅನ್ವಯಿಸಲಾಗಿದೆ."
+    },
+    "errors": {
+      "loadFailed": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.",
+      "thresholdOrder": "ಹೆಚ್ಚಿನ ತೀವ್ರತೆ ಮಿತಿ ಗಂಭೀರ ಮಿತಿಗಿಂತ ಕಡಿಮೆಯಿರಬೇಕು.",
+      "saveFailed": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಲಿಲ್ಲ."
+    }
+  },
+  "toasts": {
+    "stepIngested": "ಹಂತ ಸೇರಿಸಲಾಗಿದೆ: {{title}} ({{stage}}).",
+    "scenarioCompleted": "ಸನ್ನಿವೇಶ ಪೂರ್ಣಗೊಂಡಿದೆ: {{name}}.",
+    "simulationFailed": "ಸಿಮ್ಯುಲೇಶನ್ ವಿಫಲವಾಗಿದೆ.",
+    "labReset": "ಲ್ಯಾಬ್ ಶುದ್ಧ ಬೇಸ್‌ಲೈನ್‌ಗೆ ಮರುಹೊಂದಿಸಲಾಗಿದೆ.",
+    "resetFailed": "ಮರುಹೊಂದಿಕೆ ವಿಫಲವಾಗಿದೆ.",
+    "baselineUpdated": "Identity DNA ಬೇಸ್‌ಲೈನ್ ನವೀಕರಿಸಲಾಗಿದೆ.",
+    "thresholdsSaved": "ಪತ್ತೆ ಮಿತಿಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ.",
+    "eventsExported": "{{count}} ಭದ್ರತಾ ಘಟನೆಗಳನ್ನು CSV ಆಗಿ ರಫ್ತು ಮಾಡಲಾಗಿದೆ.",
+    "dossierExported": "{{id}} ವರದಿಯನ್ನು ರಫ್ತು ಮಾಡಲಾಗಿದೆ.",
+    "auditExported": "{{count}} ಆಡಿಟ್ ದಾಖಲೆಗಳನ್ನು CSV ಆಗಿ ರಫ್ತು ಮಾಡಲಾಗಿದೆ.",
+    "decoyArnCopied": "ಸಿಂಥೆಟಿಕ್ ಡಿಕಾಯ್ ARN ನಕಲಿಸಲಾಗಿದೆ.",
+    "languageChanged": "ಭಾಷೆಯನ್ನು {{language}} ಗೆ ಬದಲಾಯಿಸಲಾಗಿದೆ."
+  },
+  "errors": {
+    "apiUnreachable": "Sentinel X ಬ್ಯಾಕ್‌ಎಂಡ್ API ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ."
+  }
+}

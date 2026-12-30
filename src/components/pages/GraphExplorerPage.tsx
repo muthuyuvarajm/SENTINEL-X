@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Check, Copy, Search, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { EdgeConfidence, EvidenceObject, GraphNode, IncidentRecord } from '../../shared/types';
 import { api, type IncidentGraphResponse } from '../../lib/api';
 import { copyText } from '../../lib/download';
@@ -24,6 +25,7 @@ export function GraphExplorerPage({
   onInspectIdentityByName,
   theme,
 }: GraphExplorerPageProps) {
+  const { t } = useTranslation();
   const activeId = selectedIncidentId ?? incidents[0]?.id ?? null;
   const [graph, setGraph] = useState<IncidentGraphResponse | null>(null);
   const [edgeFilter, setEdgeFilter] = useState<'all' | EdgeConfidence>('all');
@@ -52,7 +54,7 @@ export function GraphExplorerPage({
         if (mounted) setGraph(res);
       })
       .catch((err) => {
-        if (mounted) setError(err instanceof Error ? err.message : 'Unable to load attack graph.');
+        if (mounted) setError(err instanceof Error ? err.message : t('graph.errors.loadFailed'));
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -114,14 +116,14 @@ export function GraphExplorerPage({
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">Attack Graph Explorer</h1>
+          <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">{t('graph.title')}</h1>
           <p className="text-sm text-[var(--sx-text-muted)] mt-1">
-            ShadowTrace correlates identities, API operations, permission changes, resources, and decoy triggers into chronological attack paths.
+            {t('graph.subtitle')}
           </p>
         </div>
         <div className="flex flex-wrap lg:flex-nowrap items-center gap-2.5 shrink-0">
           <label htmlFor="graph-incident-select" className="sr-only">
-            Select incident graph
+            {t('graph.selectAria')}
           </label>
           <select
             id="graph-incident-select"
@@ -131,7 +133,7 @@ export function GraphExplorerPage({
             className="sx-input px-3 py-2 text-xs w-full sm:w-auto sm:max-w-[230px] min-h-[38px]"
           >
             {incidents.length === 0 ? (
-              <option value="">No correlated incidents</option>
+              <option value="">{t('graph.noIncidents')}</option>
             ) : (
               incidents.map((inc) => (
                 <option key={inc.id} value={inc.id}>
@@ -153,7 +155,11 @@ export function GraphExplorerPage({
                     : 'text-[var(--sx-text-muted)] hover:text-[var(--sx-text)]'
                 }`}
               >
-                {mode === 'all' ? 'All Edges' : mode === 'observed' ? 'Observed' : 'Inferred'}
+                {mode === 'all'
+                  ? t('graph.edgesAll')
+                  : mode === 'observed'
+                    ? t('graph.edgesObserved')
+                    : t('graph.edgesInferred')}
               </button>
             ))}
           </div>
@@ -165,26 +171,26 @@ export function GraphExplorerPage({
         <div className="flex flex-wrap items-center gap-5">
           <span className="inline-flex items-center gap-2">
             <span className="w-6 h-0.5 bg-[var(--sx-accent)] inline-block" aria-hidden="true" />
-            <span>Observed fact</span>
+            <span>{t('graph.legendObserved')}</span>
           </span>
           <span className="inline-flex items-center gap-2">
             <span className="w-6 border-t-2 border-dashed border-[#D97706] inline-block" aria-hidden="true" />
-            <span>Inferred sequence</span>
+            <span>{t('graph.legendInferred')}</span>
           </span>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative">
             <Search className="w-3.5 h-3.5 text-[var(--sx-text-muted)] absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <label htmlFor="graph-node-search" className="sr-only">
-              Find node in graph
+              {t('graph.searchAria')}
             </label>
             <input
               id="graph-node-search"
               type="search"
               value={nodeQuery}
               onChange={(e) => setNodeQuery(e.target.value)}
-              placeholder="Locate node (e.g. honey, IAM)…"
-              className="sx-input pl-8 pr-2.5 py-1 text-xs w-52 min-h-[32px]"
+              placeholder={t('graph.searchPlaceholder')}
+              className="sx-input pl-8 pr-2.5 py-1 text-xs w-64 max-w-full min-h-[32px]"
             />
           </div>
           {activeId && (
@@ -193,7 +199,7 @@ export function GraphExplorerPage({
               onClick={() => onOpenInvestigation(activeId)}
               className="inline-flex items-center gap-1 text-[var(--sx-accent)] hover:opacity-80 font-medium whitespace-nowrap transition-opacity"
             >
-              <span>Open Full Investigation</span>
+              <span>{t('graph.openFullInvestigation')}</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
           )}
@@ -202,7 +208,7 @@ export function GraphExplorerPage({
 
       {matchingNodes.length > 0 && (
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-[var(--sx-text-muted)]">Matches:</span>
+          <span className="text-[var(--sx-text-muted)]">{t('graph.matches')}</span>
           {matchingNodes.map((n) => (
             <button
               key={n.id}
@@ -230,7 +236,7 @@ export function GraphExplorerPage({
         <div className="xl:col-span-8">
           {loading ? (
             <div className="h-[560px] sx-panel flex items-center justify-center text-xs text-[var(--sx-text-muted)]">
-              Reconstructing ShadowTrace attack graph…
+              {t('graph.loading')}
             </div>
           ) : (
             <AttackGraphCanvas
@@ -248,16 +254,16 @@ export function GraphExplorerPage({
         <aside className="xl:col-span-4 sx-panel p-5 space-y-5 min-h-[340px]">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--sx-text)]">Node & Evidence Inspector</h2>
+              <h2 className="text-sm font-semibold text-[var(--sx-text)]">{t('graph.inspector.title')}</h2>
               <p className="text-xs text-[var(--sx-text-muted)] mt-0.5">
-                Select any node to inspect attributes and simulated S3 evidence metadata.
+                {t('graph.inspector.subtitle')}
               </p>
             </div>
             {selectedNode && (
               <button
                 type="button"
                 onClick={() => setSelectedNode(null)}
-                aria-label="Clear selected node"
+                aria-label={t('graph.inspector.clearAria')}
                 className="p-1 rounded-md text-[var(--sx-text-muted)] hover:text-[var(--sx-text)] hover:bg-[var(--sx-elevated)] shrink-0"
               >
                 <X className="w-3.5 h-3.5" aria-hidden="true" />
@@ -270,19 +276,22 @@ export function GraphExplorerPage({
               {graph ? (
                 <>
                   <div>
-                    <p className="text-[var(--sx-text-muted)] font-medium">Root-Cause Hypothesis</p>
+                    <p className="text-[var(--sx-text-muted)] font-medium">{t('graph.inspector.rootCause')}</p>
                     <p className="text-[var(--sx-text-secondary)] leading-relaxed mt-1">
                       {graph.rootCauseHypothesis}
                     </p>
                   </div>
                   <div className="pt-3 border-t border-[var(--sx-border)] flex items-center justify-between">
-                    <span className="text-[var(--sx-text-muted)]">Graph Topology</span>
+                    <span className="text-[var(--sx-text-muted)]">{t('graph.inspector.topology')}</span>
                     <span className="font-mono text-[var(--sx-text)] tabular-nums">
-                      {graph.nodes.length} nodes · {graph.edges.length} edges
+                      {t('graph.inspector.topologyValue', {
+                        nodes: graph.nodes.length,
+                        edges: graph.edges.length,
+                      })}
                     </span>
                   </div>
                   <div className="pt-3 border-t border-[var(--sx-border)]">
-                    <p className="text-[var(--sx-text-muted)] font-medium mb-1.5">Observed Attack Stages</p>
+                    <p className="text-[var(--sx-text-muted)] font-medium mb-1.5">{t('graph.inspector.attackStages')}</p>
                     <ol className="space-y-1.5 text-[var(--sx-text-secondary)]">
                       {graph.attackStages.map((stage, i) => (
                         <li key={stage} className="flex items-baseline gap-2">
@@ -296,22 +305,26 @@ export function GraphExplorerPage({
                   </div>
                 </>
               ) : (
-                <p className="text-[var(--sx-text-muted)]">No incident graph selected.</p>
+                <p className="text-[var(--sx-text-muted)]">{t('graph.inspector.noSelection')}</p>
               )}
             </div>
           ) : (
             <div className="space-y-4 pt-4 border-t border-[var(--sx-border)] text-xs">
               <div>
-                <p className="text-[var(--sx-text-muted)] capitalize">
-                  {selectedNode.data.entityType.replace('_', ' ')}
+                <p className="text-[var(--sx-text-muted)]">
+                  {t(`entityType.${selectedNode.data.entityType}`, {
+                    defaultValue: selectedNode.data.entityType.replace('_', ' '),
+                  })}
                 </p>
                 <p className="font-mono text-sm font-semibold text-[var(--sx-text)] mt-0.5 break-all">
                   {selectedNode.data.label}
                 </p>
                 {selectedNode.data.severity && (
                   <p className={`font-medium mt-1 ${severityColorClass(selectedNode.data.severity)}`}>
-                    {severityLabel(selectedNode.data.severity)}
-                    {selectedNode.data.riskScore ? ` · Risk ${selectedNode.data.riskScore}/100` : ''}
+                    {severityLabel(selectedNode.data.severity, t)}
+                    {selectedNode.data.riskScore
+                      ? ` · ${t('graphCanvas.riskValue', { score: selectedNode.data.riskScore })}`
+                      : ''}
                   </p>
                 )}
                 {selectedNode.data.entityType === 'identity' && onInspectIdentityByName && (
@@ -320,7 +333,7 @@ export function GraphExplorerPage({
                     onClick={() => onInspectIdentityByName(selectedNode.data.label)}
                     className="inline-flex items-center gap-1 text-xs text-[var(--sx-accent)] hover:opacity-80 font-medium mt-2"
                   >
-                    <span>Inspect Identity DNA</span>
+                    <span>{t('graph.inspector.inspectDna')}</span>
                     <ArrowRight className="w-3 h-3" aria-hidden="true" />
                   </button>
                 )}
@@ -328,7 +341,7 @@ export function GraphExplorerPage({
 
               {selectedNode.data.timestamp && (
                 <div>
-                  <p className="text-[var(--sx-text-muted)]">Timestamp</p>
+                  <p className="text-[var(--sx-text-muted)]">{t('common.timestamp')}</p>
                   <p className="font-mono text-[var(--sx-text-secondary)] mt-0.5 tabular-nums">
                     {formatUtcTime(selectedNode.data.timestamp)}
                   </p>
@@ -349,7 +362,7 @@ export function GraphExplorerPage({
               {evidence && (
                 <div className="border-t border-[var(--sx-border)] pt-3 space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <p className="font-semibold text-[var(--sx-text)]">Evidence Object (Simulated S3)</p>
+                    <p className="font-semibold text-[var(--sx-text)]">{t('graph.inspector.evidenceTitle')}</p>
                     <div className="flex items-center gap-2.5">
                       <button
                         type="button"
@@ -359,12 +372,12 @@ export function GraphExplorerPage({
                         {copiedHash ? (
                           <>
                             <Check className="w-3 h-3" aria-hidden="true" />
-                            <span>Copied</span>
+                            <span>{t('common.copied')}</span>
                           </>
                         ) : (
                           <>
                             <Copy className="w-3 h-3" aria-hidden="true" />
-                            <span>SHA-256</span>
+                            <span>{t('common.copySha256')}</span>
                           </>
                         )}
                       </button>
@@ -376,12 +389,12 @@ export function GraphExplorerPage({
                         {copiedJson ? (
                           <>
                             <Check className="w-3 h-3" aria-hidden="true" />
-                            <span>Copied</span>
+                            <span>{t('common.copied')}</span>
                           </>
                         ) : (
                           <>
                             <Copy className="w-3 h-3" aria-hidden="true" />
-                            <span>JSON</span>
+                            <span>{t('common.copyJson')}</span>
                           </>
                         )}
                       </button>

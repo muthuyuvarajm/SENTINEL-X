@@ -1,0 +1,622 @@
+{
+  "common": {
+    "all": "Todo",
+    "cancel": "Cancelar",
+    "clear": "Limpiar",
+    "close": "Cerrar",
+    "copied": "Copiado",
+    "copyArn": "Copiar ARN",
+    "copyJson": "JSON",
+    "copySha256": "SHA-256",
+    "exportCsv": "Exportar CSV",
+    "exportJson": "Exportar JSON",
+    "guide": "Guía",
+    "loading": "Cargando…",
+    "reset": "Restablecer",
+    "resetFilters": "Restablecer filtros",
+    "retry": "Reintentar",
+    "running": "Ejecutando…",
+    "simulatedOnly": "Solo simulación",
+    "startSimulation": "Iniciar simulación",
+    "stepEvent": "Siguiente evento",
+    "runScenario": "Ejecutar escenario",
+    "dismissNotification": "Cerrar notificación",
+    "utc": "UTC",
+    "time": "Hora",
+    "timeUtc": "Hora (UTC)",
+    "status": "Estado",
+    "severity": "Severidad",
+    "risk": "Riesgo",
+    "action": "Acción",
+    "actions": "Acciones",
+    "identity": "Identidad",
+    "incident": "Incidente",
+    "events": "eventos",
+    "findings": "hallazgos",
+    "roles": "roles",
+    "decoys": "señuelos",
+    "region": "Región",
+    "sourceIp": "IP origen",
+    "origin": "Origen",
+    "operation": "Operación",
+    "timestamp": "Marca de tiempo",
+    "team": "Equipo",
+    "type": "Tipo",
+    "sort": "Ordenar"
+  },
+  "language": {
+    "label": "Idioma",
+    "selectAria": "Seleccionar idioma del sitio web",
+    "menuAria": "Idiomas disponibles",
+    "searchPlaceholder": "Buscar idioma…",
+    "noResults": "No se encontraron idiomas coincidentes.",
+    "current": "Activo",
+    "hint": "Preferencia guardada localmente en el navegador"
+  },
+  "nav": {
+    "brand": "Sentinel X",
+    "mainNavAria": "Navegación principal",
+    "mobileNavAria": "Navegación móvil",
+    "openMenu": "Abrir menú de navegación",
+    "closeMenu": "Cerrar menú de navegación",
+    "quickJump": "Salto rápido…",
+    "howToUse": "Cómo usar",
+    "howToUseTitle": "Cómo usar Sentinel X",
+    "resetLab": "Restablecer laboratorio",
+    "switchToLight": "Cambiar a modo claro",
+    "switchToDark": "Cambiar a modo oscuro",
+    "lightMode": "Modo claro",
+    "darkMode": "Modo oscuro",
+    "switchToLightFull": "Cambiar a modo claro",
+    "switchToDarkFull": "Cambiar a modo oscuro",
+    "roleSocLead": "Líder SOC",
+    "roleAnalyst": "Analista",
+    "roleLab": "Lab",
+    "groups": {
+      "Operations": "Operaciones",
+      "Detection": "Detección",
+      "Investigation": "Investigación",
+      "Platform": "Plataforma"
+    },
+    "pages": {
+      "overview": "Resumen de seguridad",
+      "identities": "Inteligencia de identidades",
+      "graph": "Explorador de grafo",
+      "investigation": "Investigación de incidentes",
+      "deception": "Centro de engaño",
+      "responses": "Centro de respuesta",
+      "settings": "Configuración del sistema"
+    },
+    "short": {
+      "overview": "Resumen",
+      "identities": "Identidades",
+      "graph": "Grafo",
+      "investigation": "Incidentes",
+      "deception": "Engaño",
+      "responses": "Respuestas",
+      "settings": "Ajustes"
+    }
+  },
+  "severity": {
+    "critical": "Crítica",
+    "high": "Alta",
+    "moderate": "Moderada",
+    "low": "Baja"
+  },
+  "category": {
+    "behavioral_anomaly": "Anomalía conductual",
+    "permission_drift": "Desviación de permisos",
+    "honey_interaction": "Interacción con señuelo",
+    "attack_path": "Ruta de ataque"
+  },
+  "decoyType": {
+    "iam_role_canary": "Canario de rol IAM",
+    "service_account_canary": "Canario de cuenta de servicio",
+    "secret_alias_canary": "Canario alias de secreto"
+  },
+  "identityType": {
+    "iam_role": "Rol IAM",
+    "lambda_role": "Rol Lambda",
+    "service_user": "Usuario de servicio",
+    "ci_runner": "Runner CI",
+    "ecs_task": "Tarea ECS"
+  },
+  "responseAction": {
+    "restrict_identity": "Restringir identidad",
+    "review_permissions": "Revisar permisos",
+    "revoke_session": "Revocar sesión",
+    "investigate_resource": "Investigar recurso"
+  },
+  "status": {
+    "pending": "Pendiente",
+    "approved": "Aprobado",
+    "rejected": "Rechazado",
+    "open": "Abierto",
+    "investigating": "En investigación",
+    "contained": "Contenido",
+    "resolved": "Resuelto",
+    "armed": "Armado",
+    "triggered": "Activado",
+    "active": "Activo",
+    "restricted_sim": "Restringido (Sim)",
+    "completed": "Completado",
+    "idle": "Inactivo",
+    "running": "Ejecutando",
+    "allowed": "Permitido",
+    "denied": "Denegado",
+    "observed": "Observado",
+    "inferred": "Inferido",
+    "high": "Alta",
+    "medium": "Media",
+    "low": "Baja"
+  },
+  "origin": {
+    "all": "Todo",
+    "simulated": "Simulado",
+    "simulatedAttack": "Ataque simulado",
+    "baseline": "Línea base",
+    "ingested": "Ingerido"
+  },
+  "entityType": {
+    "identity": "Identidad",
+    "api_operation": "Operación API",
+    "permission_change": "Cambio IAM",
+    "resource": "Recurso",
+    "honey_identity": "Señuelo Honey",
+    "finding": "Hallazgo",
+    "incident": "Incidente",
+    "event": "Evento"
+  },
+  "resetDialog": {
+    "title": "¿Restablecer la base de datos del laboratorio simulado?",
+    "description": "Esto borra eventos de ataque simulados, incidentes correlacionados, registros de señuelos y respuestas pendientes, restaurando el conjunto base.",
+    "confirm": "Restablecer datos"
+  },
+  "commandPalette": {
+    "ariaLabel": "Búsqueda rápida",
+    "placeholder": "Ejecutar acción o ir a página, identidad o incidente…",
+    "noResults": "No hay acciones, páginas, identidades o incidentes coincidentes.",
+    "footerHint": "Usa ↑↓ para navegar y Enter para ejecutar",
+    "groups": {
+      "quickActions": "Acciones rápidas",
+      "navigation": "Navegación",
+      "incidents": "Incidentes",
+      "identities": "Identidades"
+    },
+    "actions": {
+      "runSimulation": "Ejecutar escenario de simulación",
+      "runSimulationMeta": "Simular",
+      "stepSimulation": "Avanzar siguiente evento simulado",
+      "stepSimulationMeta": "Incremental",
+      "switchToLight": "Cambiar al tema claro Slate",
+      "switchToDark": "Cambiar al tema oscuro Obsidian",
+      "appearanceMeta": "Apariencia",
+      "openGuide": "Abrir guía de uso",
+      "helpMeta": "Ayuda",
+      "resetLab": "Restablecer laboratorio",
+      "confirmMeta": "Confirmar"
+    }
+  },
+  "howToUse": {
+    "title": "Cómo usar Sentinel X",
+    "subtitle": "Guía rápida para detectar desviaciones, reconstruir rutas de ataque y revisar respuestas simuladas.",
+    "closeAria": "Cerrar guía",
+    "shortcutsTitle": "Atajos y consejos",
+    "shortcutPalette": "Salto rápido y acciones",
+    "shortcutClose": "Cerrar cualquier ventana",
+    "historyHint": "Atrás/Adelante del navegador y las recargas conservan tu página mediante el hash de URL.",
+    "safetyTitle": "Modo de simulación segura",
+    "safetyDescription": "Toda la telemetría, señuelos y aprobaciones se ejecutan localmente con datos sintéticos. Ningún rol IAM real de AWS se modifica.",
+    "safetyResetPrefix": "Usa",
+    "safetyResetSuffix": "en cualquier momento para volver a la línea base limpia.",
+    "gotIt": "Entendido",
+    "runDemo": "Ejecutar escenario demo",
+    "steps": {
+      "s1Title": "Genera un ataque cloud simulado",
+      "s1Desc": "Haz clic en Iniciar simulación arriba o elige un escenario en Resumen de seguridad.",
+      "s2Title": "Filtra por nivel de severidad",
+      "s2Desc": "Usa la barra Severidad (Crítica, Alta, Moderada, Baja) para sincronizar el enfoque entre páginas.",
+      "s3Title": "Inspecciona Identity DNA y permisos",
+      "s3Desc": "Haz clic en un rol para ver su baseline UTC, diff IAM (= / +) y copiar su ARN.",
+      "s4Title": "Traza el grafo ShadowTrace",
+      "s4Desc": "Alterna entre relaciones Observadas e Inferidas, busca nodos y copia hashes SHA-256 o JSON de S3.",
+      "s5Title": "Investiga la causa raíz y exporta",
+      "s5Desc": "Pulsa etiquetas de riesgo (B, P, A, D, C), despliega la cronología y descarga JSON o CSV.",
+      "s6Title": "Gestiona señuelos y respuestas",
+      "s6Desc": "Revisa alertas canario sin privilegios y aprueba o rechaza la contención simulada."
+    }
+  },
+  "severityFilter": {
+    "ariaLabel": "Filtrar incidentes e identidades por severidad",
+    "groupAria": "Niveles de severidad de riesgo",
+    "label": "Severidad",
+    "showing": "Mostrando",
+    "incidentsWord": "incidentes",
+    "identitiesWord": "identidades",
+    "unitHint": "(inc/id)",
+    "tooltip": "{{severity}}: {{incidents}} incidente(s), {{identities}} identidad(es)"
+  },
+  "graphCanvas": {
+    "riskValue": "Riesgo {{score}}/100",
+    "emptyTitle": "Aún no hay grafo de ataque correlacionado",
+    "emptyDesc": "Ejecuta un escenario de simulación para correlacionar eventos en ShadowTrace."
+  },
+  "overview": {
+    "eyebrow": "Sentinel X · Laboratorio simulado (Telemetría CloudTrail sintética)",
+    "headline": "Detecta la desviación. Reconstruye el ataque. Recomienda la respuesta.",
+    "subheadline": "Correlación unificada de identidad a incidente con baselines conductuales, deriva IAM, señuelos y aprobaciones humanas.",
+    "scenarioLabel": "Escenario de simulación",
+    "scenarioMeta": "{{steps}} pasos · Objetivo:",
+    "kpi": {
+      "monitoredIdentities": "Identidades supervisadas",
+      "highRiskSub": "{{count}} de alto riesgo",
+      "activeIncidents": "Incidentes activos",
+      "awaitingApprovalSub": "{{count}} pendientes de aprobación",
+      "criticalFindings": "Hallazgos críticos",
+      "totalFindingsSub": "{{count}} hallazgos totales",
+      "decoyInteractions": "Interacciones con señuelos",
+      "syntheticEventsSub": "{{count}} eventos sintéticos"
+    },
+    "progress": {
+      "lastScenario": "Último escenario: {{name}}",
+      "summary": "Progreso {{current}}/{{total}} pasos · Estado:",
+      "target": "Objetivo: {{name}}",
+      "exploreGraph": "Explorar grafo de ataque"
+    },
+    "charts": {
+      "riskDistribution": "Distribución de riesgo por identidad",
+      "rolesCount": "{{count}} roles",
+      "eventVolume": "Volumen de eventos de seguridad",
+      "eventVolumeSub": "Línea base vs detecciones sospechosas (UTC)",
+      "normalSeries": "Base / Normal",
+      "suspiciousSeries": "Marcado sospechoso"
+    },
+    "incidents": {
+      "title": "Incidentes correlacionados",
+      "openInvestigation": "Abrir vista de investigación",
+      "emptyTitle": "Sin incidentes activos",
+      "emptyDesc": "Todas las identidades coinciden con su baseline Identity DNA.",
+      "filteredEmptyTitle": "Ningún incidente coincide con las severidades elegidas",
+      "filteredEmptyDesc": "Ajusta o limpia el filtro superior para ver otros incidentes.",
+      "runSelected": "Ejecutar escenario seleccionado",
+      "clearFilter": "Limpiar filtro",
+      "investigate": "Investigar",
+      "inspectIdentityTitle": "Inspeccionar Identity DNA de {{name}}",
+      "metaLine": "{{events}} eventos · {{findings}} hallazgos ·"
+    },
+    "identities": {
+      "title": "Identidades supervisadas",
+      "shownCount": "{{shown}} de {{total}} roles mostrados",
+      "openIntelligence": "Abrir Inteligencia de identidades",
+      "emptyFiltered": "Ninguna identidad coincide con las severidades elegidas"
+    },
+    "signalMix": {
+      "title": "Hallazgos por señal",
+      "subtitle": "Distribución entre Identity DNA, deriva IAM y señuelos."
+    },
+    "benchmarks": {
+      "title": "Métricas de detección medidas",
+      "subtitle": "Evaluación en vivo sobre {{count}} eventos sintéticos etiquetados.",
+      "precisionRecall": "Precisión / Exhaustividad",
+      "f1Score": "Puntuación F1",
+      "falsePositiveRate": "Tasa de falsos positivos",
+      "avgLatency": "Latencia media",
+      "loading": "Cargando métricas…"
+    },
+    "recentEvents": {
+      "title": "Eventos de seguridad recientes",
+      "shownCount": "{{shown}} de {{total}} eventos recientes",
+      "searchAria": "Filtrar eventos recientes",
+      "searchPlaceholder": "Filtrar identidad, acción, IP…",
+      "empty": "Ningún evento coincide con el filtro activo."
+    }
+  },
+  "identities": {
+    "title": "Inteligencia de identidades",
+    "subtitle": "Huellas conductuales Identity DNA, baselines versionadas y seguimiento de deriva IAM.",
+    "searchAria": "Buscar identidades",
+    "searchPlaceholder": "Buscar roles o equipos…",
+    "filterAll": "Todo",
+    "filterElevated": "Elevado",
+    "filterBaseline": "Base",
+    "inventoryTitle": "Identidades de máquina",
+    "sortHighestRisk": "Mayor riesgo",
+    "sortAZ": "A–Z",
+    "emptyFiltered": "Ninguna identidad coincide con el filtro activo.",
+    "loadingProfile": "Cargando perfil Identity DNA…",
+    "copyArnAria": "Copiar ARN de identidad",
+    "investigateLinked": "Investigar incidente vinculado ({{id}})",
+    "recalculate": "Recalcular baseline",
+    "updating": "Actualizando…",
+    "approveDriftLabel": "Aprobar permisos desviados actuales en la baseline",
+    "stats": {
+      "riskScore": "Puntuación de riesgo",
+      "baselineVersion": "Versión baseline",
+      "meanDailyEvents": "Media eventos/día",
+      "baselineSamples": "Muestras baseline"
+    },
+    "hourly": {
+      "title": "Patrón de actividad por hora (UTC)",
+      "meta": "Pico: {{peak}}:00 UTC · Desv. est.: {{std}} · Regiones: {{regions}}"
+    },
+    "permissions": {
+      "title": "Permisos vs línea base",
+      "driftedCount": "{{count}} permiso(s) desviado(s)",
+      "matchesBaseline": "Coincide con la base",
+      "approvedTitle": "Baseline v{{version}} aprobada",
+      "currentTitle": "Observados actualmente",
+      "unbaselined": "fuera de base"
+    },
+    "history": {
+      "title": "Historial de versiones baseline",
+      "versionCount": "{{count}} versión(es)",
+      "active": "Activa",
+      "samplesPerms": "{{samples}} muestras · {{perms}} permisos"
+    },
+    "findings": {
+      "title": "Hallazgos de identidad",
+      "recorded": "{{count}} registrado(s)",
+      "empty": "Sin desviaciones conductuales, deriva IAM ni alertas de señuelo para esta identidad.",
+      "confidence": "Confianza: {{value}}"
+    },
+    "feedback": {
+      "approved": "Baseline actualizada a v{{version}} con permisos aprobados.",
+      "preserved": "Baseline actualizada a v{{version}}; la deriva no aprobada sigue marcada."
+    },
+    "errors": {
+      "loadFailed": "Error al cargar la identidad",
+      "recalcFailed": "Error al recalcular la baseline."
+    }
+  },
+  "graph": {
+    "title": "Explorador de grafo",
+    "subtitle": "ShadowTrace correlaciona identidades, llamadas API, cambios IAM, recursos y señuelos en rutas cronológicas.",
+    "selectAria": "Seleccionar grafo de incidente",
+    "noIncidents": "Sin incidentes correlacionados",
+    "edgesAll": "Todas las aristas",
+    "edgesObserved": "Observadas",
+    "edgesInferred": "Inferidas",
+    "legendObserved": "Hecho observado",
+    "legendInferred": "Secuencia inferida",
+    "searchAria": "Buscar nodo en el grafo",
+    "searchPlaceholder": "Localizar nodo (ej. honey, IAM)…",
+    "openFullInvestigation": "Abrir investigación completa",
+    "matches": "Coincidencias:",
+    "loading": "Reconstruyendo grafo ShadowTrace…",
+    "inspector": {
+      "title": "Inspector de nodo y evidencia",
+      "subtitle": "Selecciona un nodo para ver atributos y metadatos de evidencia S3 simulada.",
+      "clearAria": "Limpiar nodo seleccionado",
+      "rootCause": "Hipótesis de causa raíz",
+      "topology": "Topología del grafo",
+      "topologyValue": "{{nodes}} nodos · {{edges}} aristas",
+      "attackStages": "Etapas de ataque observadas",
+      "noSelection": "Ningún grafo seleccionado.",
+      "inspectDna": "Inspeccionar Identity DNA",
+      "evidenceTitle": "Objeto de evidencia (S3 simulado)"
+    },
+    "errors": {
+      "loadFailed": "No se pudo cargar el grafo de ataque."
+    }
+  },
+  "investigation": {
+    "title": "Investigación de incidentes",
+    "subtitle": "Hipótesis de causa raíz con evidencia, desglose explicable de riesgo, línea temporal y respuestas vinculadas.",
+    "chooseAria": "Elegir incidente",
+    "noMatching": "Sin incidentes coincidentes",
+    "emptyTitle": "No hay incidentes disponibles",
+    "emptyDesc": "Ejecuta un escenario de simulación para generar un expediente de incidente.",
+    "goToOverview": "Ir al resumen de seguridad",
+    "matchingIdentities": "Identidades por severidad ({{count}})",
+    "viewAllIdentities": "Ver todas las identidades",
+    "noMatchingIdentities": "Ninguna identidad coincide con el filtro de severidad.",
+    "filteredEmptyTitle": "Ningún incidente coincide con las severidades elegidas",
+    "filteredEmptyDesc": "Ajusta o limpia el filtro superior para continuar investigando.",
+    "loading": "Cargando expediente de investigación…",
+    "gaugeAria": "Puntuación de riesgo {{score}} de 100",
+    "explainableRisk": "Riesgo explicable",
+    "decoyFloorActive": "Mínimo señuelo activo",
+    "primaryIdentity": "Identidad principal:",
+    "statusLabel": "Estado:",
+    "attackSequence": "Secuencia de ataque correlacionada",
+    "rootCause": "Hipótesis de causa raíz",
+    "recommendedNext": "Siguiente acción recomendada",
+    "reviewLinkedResponses": "Revisar respuestas vinculadas ({{count}})",
+    "riskCalcTitle": "Cálculo explicable de riesgo",
+    "confidenceLine": "Confianza: {{confidence}} · Fuente: motor determinista de correlación",
+    "limitationPrefix": "Limitación: {{text}}",
+    "timeline": {
+      "title": "Línea temporal de eventos",
+      "subtitle": "Haz clic en un evento para ver detalles",
+      "eventId": "ID de evento",
+      "resources": "Recursos",
+      "userAgent": "User Agent",
+      "fullTimestamp": "Marca de tiempo (UTC completo)"
+    },
+    "graphTitle": "Grafo de ataque correlacionado",
+    "openFullExplorer": "Abrir explorador completo",
+    "evidenceTitle": "Referencias de evidencia (S3 simulado)",
+    "linkedResponsesTitle": "Recomendaciones de respuesta vinculadas",
+    "noLinkedResponses": "Aún no hay recomendaciones vinculadas.",
+    "errors": {
+      "loadFailed": "No se pudo cargar el incidente."
+    }
+  },
+  "deception": {
+    "title": "Centro de engaño",
+    "subtitle": "Identidades señuelo sintéticas sin privilegios para monitoreo controlado. Nunca se otorgan credenciales reales de AWS.",
+    "summary": {
+      "totalDecoys": "Total de señuelos",
+      "armedCanaries": "Canarios armados",
+      "triggeredAlerts": "Alertas activadas",
+      "realPrivileges": "Privilegios reales otorgados"
+    },
+    "form": {
+      "title": "Crear identidad señuelo sintética",
+      "subtitle": "Todos los señuelos están bloqueados con cero privilegios reales.",
+      "nameLabel": "Nombre del señuelo",
+      "namePlaceholder": "ej. prod-root-billing-canary",
+      "nameHint": "Prefijado automáticamente con",
+      "typeLabel": "Tipo de señuelo",
+      "placementLabel": "Contexto de ubicación",
+      "placementPlaceholder": "ej. Catálogo no productivo",
+      "descLabel": "Propósito de monitoreo",
+      "descPlaceholder": "Describe qué interacción sospechosa detecta este señuelo.",
+      "arnPreview": "Vista previa del ARN sintético",
+      "creating": "Creando…",
+      "submit": "Crear identidad señuelo"
+    },
+    "inventory": {
+      "title": "Inventario de señuelos sintéticos",
+      "countMeta": "{{count}} señuelos · 0 permisos reales",
+      "decoyIdentifier": "Identificador señuelo",
+      "hits": "Impactos",
+      "createdBy": "Creado por",
+      "copyArnAria": "Copiar ARN de {{name}}",
+      "copyArnTitle": "Copiar ARN sintético"
+    },
+    "events": {
+      "title": "Eventos de interacción prioritarios",
+      "countMeta": "{{count}} eventos",
+      "emptyTitle": "Sin interacciones con señuelos",
+      "emptyDesc": "Ejecuta un escenario para activar alertas controladas contra un canario.",
+      "decoy": "Señuelo",
+      "actor": "Actor",
+      "openIncident": "Abrir incidente"
+    },
+    "validation": {
+      "nameMin": "El nombre debe tener al menos 3 caracteres.",
+      "placementMin": "Especifica dónde se coloca el señuelo sintético.",
+      "descMin": "Incluye una breve descripción de qué monitorea."
+    },
+    "feedback": {
+      "created": "Señuelo sintético '{{name}}' creado con cero privilegios reales."
+    },
+    "errors": {
+      "createFailed": "No se pudo crear la identidad señuelo."
+    }
+  },
+  "responses": {
+    "title": "Centro de respuesta",
+    "subtitle": "Aprobaciones humanas de respuesta a incidentes. La contención solo se simula — ninguna política IAM real cambia automáticamente.",
+    "summary": {
+      "pendingReview": "Pendientes",
+      "approvedSimulated": "Aprobadas (Simuladas)",
+      "rejected": "Rechazadas"
+    },
+    "pending": {
+      "title": "Aprobaciones humanas pendientes",
+      "awaitingCount": "{{filtered}} de {{total}} en espera de revisión",
+      "emptyTitle": "Sin aprobaciones pendientes",
+      "emptyDesc": "Las recomendaciones seguras aparecerán aquí cuando se correlacione un incidente grave.",
+      "filteredEmpty": "Ninguna acción pendiente coincide con la severidad.",
+      "showAll": "Mostrar todas",
+      "inspectIncident": "Inspeccionar incidente ({{id}})",
+      "noteAria": "Nota del revisor para {{title}}",
+      "notePlaceholder": "Justificación opcional de aprobación o rechazo…",
+      "reject": "Rechazar",
+      "approve": "Aprobar (Simular)"
+    },
+    "quickRationales": {
+      "confirmed": "Actividad sospechosa confirmada",
+      "maintenance": "Mantenimiento planificado / falso positivo",
+      "escalated": "Escalado al líder de incidentes"
+    },
+    "history": {
+      "title": "Historial de auditoría de respuestas",
+      "decidedCount": "{{count}} decididas",
+      "emptyAll": "Aún no se han aprobado ni rechazado acciones.",
+      "emptyFiltered": "No hay acciones {{filter}} registradas.",
+      "reviewer": "Revisor",
+      "outcome": "Resultado simulado"
+    },
+    "feedback": {
+      "approved": "Acción simulada aprobada y registrada en el historial de auditoría.",
+      "rejected": "Recomendación rechazada y registrada en el historial."
+    },
+    "errors": {
+      "decisionFailed": "No se pudo registrar la decisión."
+    }
+  },
+  "settings": {
+    "title": "Configuración del sistema",
+    "subtitle": "Configura apariencia, umbrales de detección, estado del entorno, tablas DynamoDB lógicas y benchmarks.",
+    "appearance": {
+      "title": "Apariencia de la interfaz",
+      "subtitle": "Cambia entre Obsidian Dark y Slate Light en todos los paneles y grafos.",
+      "dark": "Obsidian oscuro",
+      "light": "Slate claro"
+    },
+    "thresholds": {
+      "title": "Umbrales de detección y puntuación",
+      "subtitle": "Los cambios se aplican de inmediato a nuevas evaluaciones.",
+      "loading": "Cargando umbrales…",
+      "zScore": "Umbral de anomalía Z-Score",
+      "window": "Ventana de correlación (min)",
+      "offHours": "Bono de riesgo fuera de horario",
+      "decoyFloor": "Puntuación mínima alerta señuelo",
+      "high": "Umbral de severidad alta",
+      "critical": "Umbral de severidad crítica",
+      "autoRecommend": "Preparar recomendaciones aprobadas por humanos automáticamente en incidentes Altos y Críticos",
+      "saving": "Guardando…",
+      "save": "Guardar umbrales",
+      "confirmReset": "Clic de nuevo para confirmar",
+      "resetDb": "Restablecer base del lab"
+    },
+    "runtime": {
+      "title": "Ejecución y preparación AWS",
+      "copySpec": "Copiar spec",
+      "hideSpec": "Ocultar OpenAPI",
+      "previewSpec": "Ver OpenAPI",
+      "loadingSpec": "Cargando especificación OpenAPI…",
+      "specError": "No se pudo cargar /api/v1/openapi.json.",
+      "modeLabel": "Modo de ejecución activo",
+      "modeValue": "local_synthetic (sin credenciales AWS)",
+      "authLabel": "Límite de autenticación",
+      "authCognito": "Amazon Cognito JWT",
+      "authLocal": "Emulador local de sesión Bearer",
+      "aiLabel": "Explicaciones IA (opcional)",
+      "aiBedrock": "Amazon Bedrock activo",
+      "aiFallback": "Motor determinista de respaldo",
+      "bucketLabel": "Bucket de evidencia (S3 simulado)"
+    },
+    "tables": {
+      "title": "Conteo lógico de tablas DynamoDB"
+    },
+    "evaluation": {
+      "title": "Métricas de evaluación medidas",
+      "sampleMeta": "{{total}} muestras ({{malicious}} maliciosas / {{benign}} benignas)",
+      "precision": "Precisión",
+      "recall": "Exhaustividad",
+      "f1Score": "Puntuación F1",
+      "falsePositiveRate": "Tasa falsos positivos",
+      "correlationAccuracy": "Precisión correlación",
+      "avgLatency": "Latencia media"
+    },
+    "feedback": {
+      "saved": "Umbrales guardados y aplicados en evaluación en vivo."
+    },
+    "errors": {
+      "loadFailed": "No se pudo cargar la configuración.",
+      "thresholdOrder": "El umbral alto debe ser menor que el umbral crítico.",
+      "saveFailed": "Error al guardar la configuración."
+    }
+  },
+  "toasts": {
+    "stepIngested": "Paso ingerido: {{title}} ({{stage}}).",
+    "scenarioCompleted": "Escenario completado: {{name}}.",
+    "simulationFailed": "La simulación falló.",
+    "labReset": "Laboratorio restablecido a línea base limpia.",
+    "resetFailed": "Error al restablecer.",
+    "baselineUpdated": "Baseline Identity DNA actualizada.",
+    "thresholdsSaved": "Umbrales de detección guardados.",
+    "eventsExported": "{{count}} eventos exportados a CSV.",
+    "dossierExported": "Expediente {{id}} exportado.",
+    "auditExported": "{{count}} registro(s) exportado(s) a CSV.",
+    "decoyArnCopied": "ARN del señuelo copiado al portapapeles.",
+    "languageChanged": "Idioma cambiado a {{language}}."
+  },
+  "errors": {
+    "apiUnreachable": "No se pudo conectar con la API backend de Sentinel X."
+  }
+}

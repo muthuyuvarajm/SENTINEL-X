@@ -5,8 +5,8 @@ import type {
   HoneyInteractionEvent,
   IncidentRecord,
   SecurityEvent,
-} from '../types';
-import { severityFromScore } from './identityDna';
+} from '../types.ts';
+import { severityFromScore } from './identityDna.ts';
 
 export interface ReconstructedGraph {
   nodes: GraphNode[];

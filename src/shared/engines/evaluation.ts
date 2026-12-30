@@ -4,8 +4,8 @@ import type {
   HoneyIdentityRecord,
   IdentityRecord,
   SecurityEvent,
-} from '../types';
-import { processSecurityEvent } from './detectionPipeline';
+} from '../types.ts';
+import { processSecurityEvent } from './detectionPipeline.ts';
 
 /**
  * Runs the REAL detection pipeline over a labeled synthetic benchmark dataset

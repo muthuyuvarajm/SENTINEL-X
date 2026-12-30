@@ -7,18 +7,18 @@ import {
   normalizeResourcePattern,
   severityFromScore,
   updateIdentityBaseline,
-} from './identityDna';
-import { evaluatePermissionDrift } from './permissionDrift';
-import { calculateExplainableRisk } from './riskEngine';
-import { buildIncidentAttackGraph } from './correlationEngine';
-import { processSecurityEvent } from './detectionPipeline';
-import { evaluateBenchmarkDataset } from './evaluation';
+} from './identityDna.ts';
+import { evaluatePermissionDrift } from './permissionDrift.ts';
+import { calculateExplainableRisk } from './riskEngine.ts';
+import { buildIncidentAttackGraph } from './correlationEngine.ts';
+import { processSecurityEvent } from './detectionPipeline.ts';
+import { evaluateBenchmarkDataset } from './evaluation.ts';
 import type {
   DetectionSettings,
   HoneyIdentityRecord,
   IdentityRecord,
   SecurityEvent,
-} from '../types';
+} from '../types.ts';
 
 const DEFAULT_SETTINGS: DetectionSettings = {
   zScoreThreshold: 2.0,

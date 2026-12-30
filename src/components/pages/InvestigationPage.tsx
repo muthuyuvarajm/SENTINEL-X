@@ -1,20 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ArrowRight, ChevronDown, ChevronUp, Download } from 'lucide-react';
-import type { IncidentRecord, SeverityLevel } from '../../shared/types';
+import type { IdentityRecord, IncidentRecord, SeverityLevel } from '../../shared/types';
 import { api, type IncidentDetailResponse, type IncidentGraphResponse } from '../../lib/api';
 import { downloadJson } from '../../lib/download';
 import { AttackGraphCanvas } from '../AttackGraphCanvas';
+import { countBySeverity, SeverityFilterBar } from '../SeverityFilterBar';
 import {
   formatUtcTime,
   responseActionLabel,
   severityColorClass,
   severityHex,
   severityLabel,
+  statusLabel,
 } from '../../lib/format';
 import type { PageId, ThemeMode } from '../Layout';
 
 interface InvestigationPageProps {
   incidents: IncidentRecord[];
+  identities: IdentityRecord[];
+  selectedSeverities: SeverityLevel[];
+  onChangeSeverities: (next: SeverityLevel[]) => void;
   selectedIncidentId: string | null;
   onSelectIncident: (id: string) => void;
   onInspectIdentityByName: (identityName: string) => void;
@@ -32,6 +38,7 @@ const FACTOR_COLORS: Record<string, string> = {
 };
 
 function RiskRadialGauge({ score, severity }: { score: number; severity: SeverityLevel }) {
+  const { t } = useTranslation();
   const clamped = Math.max(0, Math.min(100, score));
   const r = 36;
   const circumference = 2 * Math.PI * r;
@@ -39,7 +46,7 @@ function RiskRadialGauge({ score, severity }: { score: number; severity: Severit
   const stroke = severityHex(severity);
 
   return (
-    <div className="relative w-24 h-24 shrink-0 flex items-center justify-center" aria-label={`Risk score ${clamped} out of 100`}>
+    <div className="relative w-24 h-24 shrink-0 flex items-center justify-center" aria-label={t('investigation.gaugeAria', { score: clamped })}>
       <svg viewBox="0 0 88 88" className="w-24 h-24 -rotate-90" aria-hidden="true">
         <circle
           cx="44"
@@ -74,6 +81,9 @@ function RiskRadialGauge({ score, severity }: { score: number; severity: Severit
 
 export function InvestigationPage({
   incidents,
+  identities,
+  selectedSeverities,
+  onChangeSeverities,
   selectedIncidentId,
   onSelectIncident,
   onInspectIdentityByName,
@@ -81,7 +91,30 @@ export function InvestigationPage({
   onNotify,
   theme,
 }: InvestigationPageProps) {
-  const activeId = selectedIncidentId ?? incidents[0]?.id ?? null;
+  const { t } = useTranslation();
+  const incidentSeverityCounts = useMemo(() => countBySeverity(incidents), [incidents]);
+  const identitySeverityCounts = useMemo(() => countBySeverity(identities), [identities]);
+
+  const filteredIncidents = useMemo(
+    () =>
+      selectedSeverities.length === 0
+        ? incidents
+        : incidents.filter((inc) => selectedSeverities.includes(inc.severity)),
+    [incidents, selectedSeverities]
+  );
+
+  const filteredIdentities = useMemo(() => {
+    const list =
+      selectedSeverities.length === 0
+        ? identities
+        : identities.filter((id) => selectedSeverities.includes(id.severity));
+    return [...list].sort((a, b) => b.riskScore - a.riskScore);
+  }, [identities, selectedSeverities]);
+
+  const activeId =
+    selectedIncidentId && filteredIncidents.some((inc) => inc.id === selectedIncidentId)
+      ? selectedIncidentId
+      : (filteredIncidents[0]?.id ?? null);
   const [detail, setDetail] = useState<IncidentDetailResponse | null>(null);
   const [graph, setGraph] = useState<IncidentGraphResponse | null>(null);
   const [expandedEventId, setExpandedEventId] = useState<string | null>(null);
@@ -107,7 +140,7 @@ export function InvestigationPage({
         setGraph(gRes);
       })
       .catch((err) => {
-        if (mounted) setError(err instanceof Error ? err.message : 'Unable to load incident.');
+        if (mounted) setError(err instanceof Error ? err.message : t('investigation.errors.loadFailed'));
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -127,18 +160,18 @@ export function InvestigationPage({
       responses: detail.responses,
       honeyEvents: detail.honeyEvents,
     });
-    onNotify(`Exported dossier for ${detail.incident.id}.`, 'success');
+    onNotify(t('toasts.dossierExported', { id: detail.incident.id }), 'success');
   };
 
   if (incidents.length === 0) {
     return (
       <div className="space-y-6">
-        <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">Incident Investigation</h1>
+        <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">{t('investigation.title')}</h1>
         <div className="sx-panel p-10 text-center space-y-3">
           <div>
-            <p className="text-sm font-medium text-[var(--sx-text)]">No incidents available to investigate</p>
+            <p className="text-sm font-medium text-[var(--sx-text)]">{t('investigation.emptyTitle')}</p>
             <p className="text-xs text-[var(--sx-text-muted)] mt-1">
-              Run a simulation scenario from Security Overview or the top bar to generate a correlated incident dossier.
+              {t('investigation.emptyDesc')}
             </p>
           </div>
           <button
@@ -146,7 +179,7 @@ export function InvestigationPage({
             onClick={() => onNavigate('overview')}
             className="sx-btn-secondary px-4 py-2 text-xs"
           >
-            Go to Security Overview
+            {t('investigation.goToOverview')}
           </button>
         </div>
       </div>
@@ -157,26 +190,31 @@ export function InvestigationPage({
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">Incident Investigation</h1>
+          <h1 className="text-2xl font-bold text-[var(--sx-text)] tracking-tight">{t('investigation.title')}</h1>
           <p className="text-sm text-[var(--sx-text-muted)] mt-1">
-            Evidence-backed root-cause hypothesis, explainable risk formula breakdown, expandable timeline, and linked responses.
+            {t('investigation.subtitle')}
           </p>
         </div>
         <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
           <label htmlFor="inv-select" className="sr-only">
-            Choose incident
+            {t('investigation.chooseAria')}
           </label>
           <select
             id="inv-select"
             value={activeId ?? ''}
             onChange={(e) => onSelectIncident(e.target.value)}
-            className="sx-input px-3 py-2 text-xs min-h-[38px]"
+            disabled={filteredIncidents.length === 0}
+            className="sx-input px-3 py-2 text-xs min-h-[38px] disabled:opacity-50"
           >
-            {incidents.map((inc) => (
-              <option key={inc.id} value={inc.id}>
-                {inc.title} · {inc.riskScore}/100
-              </option>
-            ))}
+            {filteredIncidents.length === 0 ? (
+              <option value="">{t('investigation.noMatching')}</option>
+            ) : (
+              filteredIncidents.map((inc) => (
+                <option key={inc.id} value={inc.id}>
+                  {inc.title} · {inc.riskScore}/100
+                </option>
+              ))
+            )}
           </select>
           <button
             type="button"
@@ -185,10 +223,64 @@ export function InvestigationPage({
             className="sx-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs disabled:opacity-50 whitespace-nowrap min-h-[38px]"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Export JSON</span>
+            <span>{t('common.exportJson')}</span>
           </button>
         </div>
       </div>
+
+      {/* Multi-Select Risk Severity Filter Bar */}
+      <SeverityFilterBar
+        selected={selectedSeverities}
+        onChange={onChangeSeverities}
+        incidentCounts={incidentSeverityCounts}
+        identityCounts={identitySeverityCounts}
+        filteredIncidentsCount={filteredIncidents.length}
+        filteredIdentitiesCount={filteredIdentities.length}
+        totalIncidentsCount={incidents.length}
+        totalIdentitiesCount={identities.length}
+      />
+
+      {/* Compact Matching Identities Strip */}
+      <section className="sx-panel px-5 py-4 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-xs font-semibold text-[var(--sx-text)]">
+            {t('investigation.matchingIdentities', { count: filteredIdentities.length })}
+          </h2>
+          <button
+            type="button"
+            onClick={() => onNavigate('identities')}
+            className="text-xs text-[var(--sx-accent)] hover:opacity-80 font-medium whitespace-nowrap transition-opacity"
+          >
+            {t('investigation.viewAllIdentities')}
+          </button>
+        </div>
+        {filteredIdentities.length === 0 ? (
+          <p className="text-xs text-[var(--sx-text-muted)]">
+            {t('investigation.noMatchingIdentities')}
+          </p>
+        ) : (
+          <div className="flex flex-wrap gap-2">
+            {filteredIdentities.map((identity) => (
+              <button
+                key={identity.id}
+                type="button"
+                onClick={() => onInspectIdentityByName(identity.name)}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-[var(--sx-border)] bg-[var(--sx-elevated)]/50 hover:border-[var(--sx-border-strong)] hover:bg-[var(--sx-hover)] transition-colors text-xs"
+              >
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: severityHex(identity.severity) }}
+                  aria-hidden="true"
+                />
+                <span className="font-mono text-[var(--sx-text)]">{identity.name}</span>
+                <span className={`font-mono text-[11px] tabular-nums ${severityColorClass(identity.severity)}`}>
+                  {identity.riskScore}
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
 
       {error && (
         <div role="alert" className="px-4 py-3 rounded-lg bg-[#EF4444]/10 border border-[#EF4444]/30 text-xs text-[#DC2626] dark:text-[#FCA5A5]">
@@ -196,9 +288,25 @@ export function InvestigationPage({
         </div>
       )}
 
-      {loading && !detail ? (
+      {filteredIncidents.length === 0 ? (
+        <div className="sx-panel p-10 text-center space-y-3">
+          <div>
+            <p className="text-sm font-medium text-[var(--sx-text)]">{t('investigation.filteredEmptyTitle')}</p>
+            <p className="text-xs text-[var(--sx-text-muted)] mt-1">
+              {t('investigation.filteredEmptyDesc')}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onChangeSeverities([])}
+            className="sx-btn-secondary px-4 py-2 text-xs"
+          >
+            {t('overview.incidents.clearFilter')}
+          </button>
+        </div>
+      ) : loading && !detail ? (
         <div className="sx-panel p-8 text-xs text-[var(--sx-text-muted)]">
-          Loading investigation dossier…
+          {t('investigation.loading')}
         </div>
       ) : detail ? (
         <>
@@ -207,8 +315,8 @@ export function InvestigationPage({
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
               <div className="space-y-1.5 max-w-3xl">
                 <p className="text-xs text-[var(--sx-text-muted)]">
-                  <span className="font-mono">{detail.incident.id}</span> · Status:{' '}
-                  <span className="capitalize text-[var(--sx-text)]">{detail.incident.status}</span> · Primary Identity:{' '}
+                  <span className="font-mono">{detail.incident.id}</span> · {t('investigation.statusLabel')}{' '}
+                  <span className="text-[var(--sx-text)]">{statusLabel(detail.incident.status, t)}</span> · {t('investigation.primaryIdentity')}{' '}
                   <button
                     type="button"
                     onClick={() => onInspectIdentityByName(detail.incident.primaryIdentityName)}
@@ -226,13 +334,13 @@ export function InvestigationPage({
                   severity={detail.incident.severity}
                 />
                 <div className="text-left">
-                  <p className="text-xs text-[var(--sx-text-muted)]">Explainable Risk</p>
+                  <p className="text-xs text-[var(--sx-text-muted)]">{t('investigation.explainableRisk')}</p>
                   <p className={`text-sm font-semibold mt-0.5 ${severityColorClass(detail.incident.severity)}`}>
-                    {severityLabel(detail.incident.severity)}
+                    {severityLabel(detail.incident.severity, t)}
                   </p>
                   {detail.incident.riskAssessment.decoyOverrideTriggered && (
                     <p className="text-[11px] text-[var(--sx-text-muted)] mt-0.5">
-                      Decoy floor active
+                      {t('investigation.decoyFloorActive')}
                     </p>
                   )}
                 </div>
@@ -243,7 +351,7 @@ export function InvestigationPage({
             {detail.incident.attackStages.length > 0 && (
               <div className="pt-4 border-t border-[var(--sx-border)]">
                 <p className="text-[11px] text-[var(--sx-text-muted)] font-medium mb-2">
-                  Correlated Attack Sequence
+                  {t('investigation.attackSequence')}
                 </p>
                 <ol className="flex flex-wrap items-center gap-y-2 gap-x-2 text-xs text-[var(--sx-text)]">
                   {detail.incident.attackStages.map((stage, idx) => (
@@ -263,13 +371,13 @@ export function InvestigationPage({
 
             <div className="pt-4 border-t border-[var(--sx-border)] grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs">
               <div className="space-y-1.5">
-                <h3 className="font-semibold text-[var(--sx-text)]">Root-Cause Hypothesis</h3>
+                <h3 className="font-semibold text-[var(--sx-text)]">{t('investigation.rootCause')}</h3>
                 <p className="text-[var(--sx-text-secondary)] leading-relaxed">
                   {detail.incident.rootCauseHypothesis}
                 </p>
               </div>
               <div className="space-y-1.5">
-                <h3 className="font-semibold text-[var(--sx-text)]">Recommended Next Action</h3>
+                <h3 className="font-semibold text-[var(--sx-text)]">{t('investigation.recommendedNext')}</h3>
                 <p className="text-[var(--sx-text-secondary)] leading-relaxed">
                   {detail.incident.riskAssessment.recommendedNextAction}
                 </p>
@@ -278,7 +386,7 @@ export function InvestigationPage({
                   onClick={() => onNavigate('responses')}
                   className="inline-flex items-center gap-1 text-[var(--sx-accent)] hover:opacity-80 font-medium pt-1 transition-opacity"
                 >
-                  <span>Review Linked Responses ({detail.responses.length})</span>
+                  <span>{t('investigation.reviewLinkedResponses', { count: detail.responses.length })}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>
@@ -290,7 +398,7 @@ export function InvestigationPage({
             <div className="lg:col-span-7 sx-panel p-6 space-y-5">
               <div className="space-y-3">
                 <div>
-                  <h3 className="text-sm font-semibold text-[var(--sx-text)]">Explainable Risk Calculation</h3>
+                  <h3 className="text-sm font-semibold text-[var(--sx-text)]">{t('investigation.riskCalcTitle')}</h3>
                   <p className="font-mono text-xs text-[var(--sx-accent)] mt-1">
                     {detail.incident.riskAssessment.formula}
                   </p>
@@ -382,11 +490,13 @@ export function InvestigationPage({
 
               <div className="pt-4 border-t border-[var(--sx-border)] space-y-1.5 text-[11px] text-[var(--sx-text-muted)]">
                 <p className="font-medium text-[var(--sx-text-secondary)]">
-                  Confidence: <span className="capitalize">{detail.incident.riskAssessment.confidence}</span> · Source: deterministic correlation engine
+                  {t('investigation.confidenceLine', {
+                    confidence: statusLabel(detail.incident.riskAssessment.confidence, t),
+                  })}
                 </p>
                 <p>{detail.incident.riskAssessment.explanation}</p>
                 {detail.incident.riskAssessment.limitations.map((lim) => (
-                  <p key={lim}>Limitation: {lim}</p>
+                  <p key={lim}>{t('investigation.limitationPrefix', { text: lim })}</p>
                 ))}
               </div>
             </div>
@@ -395,11 +505,11 @@ export function InvestigationPage({
             <div className="lg:col-span-5 sx-panel p-6 space-y-4">
               <div className="flex items-baseline justify-between">
                 <div>
-                  <h3 className="text-sm font-semibold text-[var(--sx-text)]">Chronological Event Timeline</h3>
-                  <p className="text-[11px] text-[var(--sx-text-muted)] mt-0.5">Click any event to inspect details</p>
+                  <h3 className="text-sm font-semibold text-[var(--sx-text)]">{t('investigation.timeline.title')}</h3>
+                  <p className="text-[11px] text-[var(--sx-text-muted)] mt-0.5">{t('investigation.timeline.subtitle')}</p>
                 </div>
                 <span className="text-xs text-[var(--sx-text-muted)] tabular-nums">
-                  {detail.events.length} events
+                  {detail.events.length} {t('common.events')}
                 </span>
               </div>
               <ol className="relative space-y-3 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-px before:bg-[var(--sx-border)]">
@@ -439,7 +549,7 @@ export function InvestigationPage({
                           <p className="text-[11px] text-[var(--sx-text-muted)]">
                             {ev.sourceIp} · {ev.awsRegion} ·{' '}
                             <span className={ev.outcome === 'denied' ? 'text-[#B45309] dark:text-[#FBBF24] font-medium' : 'text-[var(--sx-text-secondary)]'}>
-                              {ev.outcome}
+                              {statusLabel(ev.outcome, t)}
                             </span>
                           </p>
                         </button>
@@ -447,23 +557,23 @@ export function InvestigationPage({
                         {isOpen && (
                           <dl className="mt-2.5 p-3 rounded-lg bg-[var(--sx-code-bg)] border border-[var(--sx-border)] space-y-1.5 text-[11px]">
                             <div>
-                              <dt className="text-[var(--sx-text-muted)]">Event ID</dt>
+                              <dt className="text-[var(--sx-text-muted)]">{t('investigation.timeline.eventId')}</dt>
                               <dd className="font-mono text-[var(--sx-text-secondary)] break-all">{ev.eventId}</dd>
                             </div>
                             <div>
-                              <dt className="text-[var(--sx-text-muted)]">Resources</dt>
+                              <dt className="text-[var(--sx-text-muted)]">{t('investigation.timeline.resources')}</dt>
                               <dd className="font-mono text-[var(--sx-text-secondary)] break-all">
                                 {ev.resources.join(', ')}
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[var(--sx-text-muted)]">User Agent</dt>
+                              <dt className="text-[var(--sx-text-muted)]">{t('investigation.timeline.userAgent')}</dt>
                               <dd className="font-mono text-[var(--sx-text-secondary)] break-all">
                                 {ev.userAgent}
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[var(--sx-text-muted)]">Timestamp (Full UTC)</dt>
+                              <dt className="text-[var(--sx-text-muted)]">{t('investigation.timeline.fullTimestamp')}</dt>
                               <dd className="font-mono text-[var(--sx-text-secondary)]">
                                 {formatUtcTime(ev.eventTime)}
                               </dd>
@@ -481,13 +591,13 @@ export function InvestigationPage({
           {/* Embedded ShadowTrace Graph Preview */}
           <section className="space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-[var(--sx-text)]">Correlated Attack Graph</h3>
+              <h3 className="text-sm font-semibold text-[var(--sx-text)]">{t('investigation.graphTitle')}</h3>
               <button
                 type="button"
                 onClick={() => onNavigate('graph')}
                 className="text-xs text-[var(--sx-accent)] hover:opacity-80 font-medium transition-opacity"
               >
-                Open Full Explorer
+                {t('investigation.openFullExplorer')}
               </button>
             </div>
             <AttackGraphCanvas
@@ -502,7 +612,7 @@ export function InvestigationPage({
           {/* Evidence & Responses Row */}
           <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="sx-panel p-5 space-y-3">
-              <h3 className="text-sm font-semibold text-[var(--sx-text)]">Evidence References (Simulated S3)</h3>
+              <h3 className="text-sm font-semibold text-[var(--sx-text)]">{t('investigation.evidenceTitle')}</h3>
               <ul className="divide-y divide-[var(--sx-border)] font-mono text-[11px] text-[var(--sx-text-secondary)] break-all">
                 {detail.incident.evidenceRefs.map((ref) => (
                   <li key={ref} className="py-2 first:pt-0 last:pb-0">
@@ -513,18 +623,18 @@ export function InvestigationPage({
             </div>
 
             <div className="sx-panel p-5 space-y-3">
-              <h3 className="text-sm font-semibold text-[var(--sx-text)]">Linked Response Recommendations</h3>
+              <h3 className="text-sm font-semibold text-[var(--sx-text)]">{t('investigation.linkedResponsesTitle')}</h3>
               {detail.responses.length === 0 ? (
-                <p className="text-xs text-[var(--sx-text-muted)]">No response recommendations linked yet.</p>
+                <p className="text-xs text-[var(--sx-text-muted)]">{t('investigation.noLinkedResponses')}</p>
               ) : (
                 <ul className="divide-y divide-[var(--sx-border)] text-xs">
                   {detail.responses.map((r) => (
                     <li key={r.id} className="py-2.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-3">
                       <span className="text-[var(--sx-text-secondary)]">
-                        {responseActionLabel(r.actionType)} — {r.title}
+                        {responseActionLabel(r.actionType, t)} — {r.title}
                       </span>
                       <span
-                        className={`font-mono shrink-0 capitalize ${
+                        className={`font-mono shrink-0 ${
                           r.status === 'approved'
                             ? 'text-[#15803D] dark:text-[#4ADE80]'
                             : r.status === 'rejected'
@@ -532,7 +642,7 @@ export function InvestigationPage({
                               : 'text-[#B45309] dark:text-[#FBBF24]'
                         }`}
                       >
-                        {r.status}
+                        {statusLabel(r.status, t)}
                       </span>
                     </li>
                   ))}

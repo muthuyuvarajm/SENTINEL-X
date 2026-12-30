@@ -7,12 +7,12 @@ import type {
   IncidentRecord,
   ResponseActionRecord,
   SecurityEvent,
-} from '../types';
+} from '../types.ts';
 import { randomUUID } from 'node:crypto';
-import { evaluateIdentityBehavior, severityFromScore } from './identityDna';
-import { evaluatePermissionDrift } from './permissionDrift';
-import { buildIncidentAttackGraph, deriveIncidentStatusFromRisk } from './correlationEngine';
-import { calculateExplainableRisk } from './riskEngine';
+import { evaluateIdentityBehavior, severityFromScore } from './identityDna.ts';
+import { evaluatePermissionDrift } from './permissionDrift.ts';
+import { buildIncidentAttackGraph, deriveIncidentStatusFromRisk } from './correlationEngine.ts';
+import { calculateExplainableRisk } from './riskEngine.ts';
 
 export interface PipelineContext {
   identities: IdentityRecord[];

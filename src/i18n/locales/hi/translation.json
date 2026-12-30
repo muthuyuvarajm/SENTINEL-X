@@ -1,0 +1,622 @@
+{
+  "common": {
+    "all": "सभी",
+    "cancel": "रद्द करें",
+    "clear": "साफ़ करें",
+    "close": "बंद करें",
+    "copied": "कॉपी हो गया",
+    "copyArn": "ARN कॉपी करें",
+    "copyJson": "JSON",
+    "copySha256": "SHA-256",
+    "exportCsv": "CSV निर्यात",
+    "exportJson": "JSON निर्यात",
+    "guide": "मार्गदर्शिका",
+    "loading": "लोड हो रहा है…",
+    "reset": "रीसेट करें",
+    "resetFilters": "फ़िल्टर रीसेट करें",
+    "retry": "पुनः प्रयास करें",
+    "running": "चल रहा है…",
+    "simulatedOnly": "केवल सिमुलेशन",
+    "startSimulation": "सिमुलेशन शुरू करें",
+    "stepEvent": "चरण घटना",
+    "runScenario": "परिदृश्य चलाएँ",
+    "dismissNotification": "सूचना बंद करें",
+    "utc": "UTC",
+    "time": "समय",
+    "timeUtc": "समय (UTC)",
+    "status": "स्थिति",
+    "severity": "गंभीरता",
+    "risk": "जोखिम",
+    "action": "कार्रवाई",
+    "actions": "कार्रवाइयाँ",
+    "identity": "पहचान",
+    "incident": "घटना",
+    "events": "घटनाएँ",
+    "findings": "निष्कर्ष",
+    "roles": "रोल",
+    "decoys": "हनी डिकॉय",
+    "region": "क्षेत्र",
+    "sourceIp": "स्रोत IP",
+    "origin": "स्रोत",
+    "operation": "ऑपरेशन",
+    "timestamp": "टाइमस्टैम्प",
+    "team": "टीम",
+    "type": "प्रकार",
+    "sort": "क्रमबद्ध करें"
+  },
+  "language": {
+    "label": "भाषा",
+    "selectAria": "वेबसाइट भाषा चुनें",
+    "menuAria": "उपलब्ध भाषाएँ",
+    "searchPlaceholder": "भाषा खोजें…",
+    "noResults": "कोई मेल खाती भाषा नहीं मिली।",
+    "current": "सक्रिय",
+    "hint": "प्राथमिकता ब्राउज़र में स्थानीय रूप से सहेजी जाती है"
+  },
+  "nav": {
+    "brand": "Sentinel X",
+    "mainNavAria": "मुख्य नेविगेशन",
+    "mobileNavAria": "मोबाइल नेविगेशन",
+    "openMenu": "नेविगेशन मेनू खोलें",
+    "closeMenu": "नेविगेशन मेनू बंद करें",
+    "quickJump": "त्वरित खोज…",
+    "howToUse": "उपयोग कैसे करें",
+    "howToUseTitle": "Sentinel X का उपयोग कैसे करें",
+    "resetLab": "लैब रीसेट करें",
+    "switchToLight": "लाइट मोड पर स्विच करें",
+    "switchToDark": "डार्क मोड पर स्विच करें",
+    "lightMode": "लाइट मोड",
+    "darkMode": "डार्क मोड",
+    "switchToLightFull": "लाइट मोड पर जाएँ",
+    "switchToDarkFull": "डार्क मोड पर जाएँ",
+    "roleSocLead": "SOC लीड",
+    "roleAnalyst": "विश्लेषक",
+    "roleLab": "लैब",
+    "groups": {
+      "Operations": "संचालन",
+      "Detection": "पहचान",
+      "Investigation": "जाँच",
+      "Platform": "प्लेटफ़ॉर्म"
+    },
+    "pages": {
+      "overview": "सुरक्षा अवलोकन",
+      "identities": "पहचान बुद्धिमत्ता",
+      "graph": "अटैक ग्राफ़ एक्सप्लोरर",
+      "investigation": "घटना जाँच",
+      "deception": "डिसेप्शन सेंटर",
+      "responses": "प्रतिक्रिया केंद्र",
+      "settings": "सिस्टम सेटिंग्स"
+    },
+    "short": {
+      "overview": "अवलोकन",
+      "identities": "पहचान",
+      "graph": "अटैक ग्राफ़",
+      "investigation": "घटनाएँ",
+      "deception": "डिसेप्शन",
+      "responses": "प्रतिक्रियाएँ",
+      "settings": "सेटिंग्स"
+    }
+  },
+  "severity": {
+    "critical": "गंभीर",
+    "high": "उच्च",
+    "moderate": "मध्यम",
+    "low": "निम्न"
+  },
+  "category": {
+    "behavioral_anomaly": "व्यवहारिक विसंगति",
+    "permission_drift": "अनुमति विचलन",
+    "honey_interaction": "हनी डिकॉय इंटरैक्शन",
+    "attack_path": "अटैक पथ"
+  },
+  "decoyType": {
+    "iam_role_canary": "IAM Role कैनरी",
+    "service_account_canary": "सेवा खाता कैनरी",
+    "secret_alias_canary": "सीक्रेट एलियस कैनरी"
+  },
+  "identityType": {
+    "iam_role": "IAM Role",
+    "lambda_role": "Lambda Role",
+    "service_user": "सर्विस यूज़र",
+    "ci_runner": "CI Runner",
+    "ecs_task": "ECS Task"
+  },
+  "responseAction": {
+    "restrict_identity": "पहचान प्रतिबंधित करें",
+    "review_permissions": "अनुमतियों की समीक्षा करें",
+    "revoke_session": "सत्र रद्द करें",
+    "investigate_resource": "संसाधन की जाँच करें"
+  },
+  "status": {
+    "pending": "लंबित",
+    "approved": "स्वीकृत",
+    "rejected": "अस्वीकृत",
+    "open": "खुला",
+    "investigating": "जाँच जारी",
+    "contained": "नियंत्रित",
+    "resolved": "समाधान हो गया",
+    "armed": "सक्रिय कैनरी",
+    "triggered": "ट्रिगर हुआ",
+    "active": "सक्रिय",
+    "restricted_sim": "प्रतिबंधित (Sim)",
+    "completed": "पूर्ण",
+    "idle": "निष्क्रिय",
+    "running": "चल रहा है",
+    "allowed": "अनुमत",
+    "denied": "अस्वीकृत",
+    "observed": "देखा गया",
+    "inferred": "अनुमानित",
+    "high": "उच्च",
+    "medium": "मध्यम",
+    "low": "निम्न"
+  },
+  "origin": {
+    "all": "सभी",
+    "simulated": "सिमुलेटेड",
+    "simulatedAttack": "सिमुलेटेड हमला",
+    "baseline": "बेसलाइन",
+    "ingested": "प्राप्त"
+  },
+  "entityType": {
+    "identity": "पहचान",
+    "api_operation": "API ऑपरेशन",
+    "permission_change": "IAM परिवर्तन",
+    "resource": "संसाधन",
+    "honey_identity": "हनी डिकॉय",
+    "finding": "निष्कर्ष",
+    "incident": "घटना",
+    "event": "इवेंट"
+  },
+  "resetDialog": {
+    "title": "सिमुलेटेड लैब डेटाबेस रीसेट करें?",
+    "description": "यह सिमुलेटेड हमले की घटनाओं, संबंधित घटनाओं, डिकॉय लॉग और लंबित प्रतिक्रियाओं को हटाकर साफ़ बेसलाइन डेटासेट पुनर्स्थापित कर देगा।",
+    "confirm": "लैब डेटा रीसेट करें"
+  },
+  "commandPalette": {
+    "ariaLabel": "त्वरित खोज पैलेट",
+    "placeholder": "कार्रवाई चलाएँ या पृष्ठ, पहचान अथवा घटना पर जाएँ…",
+    "noResults": "कोई मेल खाती कार्रवाई, पृष्ठ, पहचान या घटना नहीं मिली।",
+    "footerHint": "नेविगेट करने के लिए ↑↓ तीर और चलाने के लिए Enter दबाएँ",
+    "groups": {
+      "quickActions": "त्वरित कार्रवाइयाँ",
+      "navigation": "नेविगेशन",
+      "incidents": "घटनाएँ",
+      "identities": "पहचान"
+    },
+    "actions": {
+      "runSimulation": "अटैक सिमुलेशन परिदृश्य चलाएँ",
+      "runSimulationMeta": "सिमुलेट",
+      "stepSimulation": "अगली सिमुलेशन घटना चलाएँ",
+      "stepSimulationMeta": "क्रमिक",
+      "switchToLight": "लाइट Slate थीम पर जाएँ",
+      "switchToDark": "डार्क Obsidian थीम पर जाएँ",
+      "appearanceMeta": "दिखावट",
+      "openGuide": "उपयोग मार्गदर्शिका खोलें",
+      "helpMeta": "सहायता",
+      "resetLab": "लैब डेटाबेस रीसेट करें",
+      "confirmMeta": "पुष्टि"
+    }
+  },
+  "howToUse": {
+    "title": "Sentinel X का उपयोग कैसे करें",
+    "subtitle": "विसंगतियों का पता लगाने, अटैक पथ पुनर्निर्मित करने और सिमुलेटेड प्रतिक्रियाओं की समीक्षा के लिए त्वरित मार्गदर्शिका।",
+    "closeAria": "मार्गदर्शिका बंद करें",
+    "shortcutsTitle": "शॉर्टकट और सुझाव",
+    "shortcutPalette": "त्वरित खोज और कार्रवाइयाँ",
+    "shortcutClose": "कोई भी विंडो बंद करें",
+    "historyHint": "ब्राउज़र Back/Forward और रीफ़्रेश URL hash द्वारा आपका पृष्ठ और चयनित इकाई सुरक्षित रखते हैं।",
+    "safetyTitle": "सुरक्षित सिमुलेशन मोड",
+    "safetyDescription": "सभी टेलीमेट्री, हनी पहचान और रोकथाम स्वीकृतियाँ सिंथेटिक डेटा के साथ स्थानीय रूप से चलती हैं। कोई भी वास्तविक AWS IAM रोल कभी संशोधित नहीं होता।",
+    "safetyResetPrefix": "साफ़ बेसलाइन डेटासेट पर वापस लौटने के लिए कभी भी",
+    "safetyResetSuffix": "का उपयोग करें।",
+    "gotIt": "समझ गया",
+    "runDemo": "डेमो परिदृश्य चलाएँ",
+    "steps": {
+      "s1Title": "सिमुलेटेड क्लाउड अटैक उत्पन्न करें",
+      "s1Desc": "शीर्ष बार में सिमुलेशन शुरू करें क्लिक करें—या अवलोकन पृष्ठ पर परिदृश्य चुनकर परिदृश्य चलाएँ या चरण घटना क्लिक करें।",
+      "s2Title": "गंभीरता के अनुसार फ़िल्टर करें",
+      "s2Desc": "अवलोकन या जाँच पृष्ठ पर बहु-चयन गंभीरता फ़िल्टर (गंभीर, उच्च, मध्यम, निम्न) का उपयोग करके तालिकाओं को सिंक करें।",
+      "s3Title": "Identity DNA और अनुमति विचलन देखें",
+      "s3Desc": "किसी भी रोल नाम पर क्लिक करके उसकी UTC बेसलाइन, IAM अनुमति अंतर (= / +) देखें, ARN कॉपी करें या पुनः गणना करें।",
+      "s4Title": "ShadowTrace अटैक ग्राफ़ ट्रेस करें",
+      "s4Desc": "देखे गए बनाम अनुमानित संबंध बदलें, नोड खोजें, मेटाडेटा देखें और सिमुलेटेड S3 SHA-256 हैश या JSON कॉपी करें।",
+      "s5Title": "मूल कारण जाँचें और साक्ष्य निर्यात करें",
+      "s5Desc": "जोखिम कारक (B, P, A, D, C) क्लिक करें, टाइमलाइन पंक्तियाँ विस्तारित करें और JSON डॉज़ियर या CSV डाउनलोड करें।",
+      "s6Title": "डिकॉय प्रबंधित करें और प्रतिक्रियाएँ स्वीकृत करें",
+      "s6Desc": "डिसेप्शन सेंटर में ज़ीरो-प्रिविलेज कैनरी अलर्ट देखें, फिर प्रतिक्रिया केंद्र में सिमुलेटेड रोकथाम स्वीकृत या अस्वीकृत करें।"
+    }
+  },
+  "severityFilter": {
+    "ariaLabel": "जोखिम गंभीरता के अनुसार घटनाओं और पहचान को फ़िल्टर करें",
+    "groupAria": "जोखिम गंभीरता स्तर",
+    "label": "गंभीरता",
+    "showing": "दिखाया जा रहा है",
+    "incidentsWord": "घटनाएँ",
+    "identitiesWord": "पहचान",
+    "unitHint": "(घटना/पहचान)",
+    "tooltip": "{{severity}}: {{incidents}} घटना, {{identities}} पहचान"
+  },
+  "graphCanvas": {
+    "riskValue": "जोखिम {{score}}/100",
+    "emptyTitle": "अभी कोई सहसंबद्ध अटैक ग्राफ़ नहीं है",
+    "emptyDesc": "ShadowTrace अटैक ग्राफ़ बनाने के लिए एक सिमुलेशन परिदृश्य चलाएँ।"
+  },
+  "overview": {
+    "eyebrow": "Sentinel X · सिमुलेटेड लैब वातावरण (सिंथेटिक CloudTrail टेलीमेट्री)",
+    "headline": "विसंगति पहचानें। हमले का पुनर्निर्माण करें। प्रतिक्रिया सुझाएँ।",
+    "subheadline": "व्यवहारिक बेसलाइन, IAM अनुमति विचलन, सिंथेटिक हनी पहचान और मानव-स्वीकृत प्रतिक्रिया वर्कफ़्लो में एकीकृत सहसंबंध।",
+    "scenarioLabel": "सिमुलेशन परिदृश्य",
+    "scenarioMeta": "{{steps}} चरण · लक्ष्य:",
+    "kpi": {
+      "monitoredIdentities": "निगरानी में पहचान",
+      "highRiskSub": "{{count}} उच्च जोखिम",
+      "activeIncidents": "सक्रिय घटनाएँ",
+      "awaitingApprovalSub": "{{count}} स्वीकृति की प्रतीक्षा में",
+      "criticalFindings": "गंभीर निष्कर्ष",
+      "totalFindingsSub": "कुल {{count}} निष्कर्ष",
+      "decoyInteractions": "डिकॉय इंटरैक्शन",
+      "syntheticEventsSub": "{{count}} सिंथेटिक घटनाएँ"
+    },
+    "progress": {
+      "lastScenario": "अंतिम परिदृश्य: {{name}}",
+      "summary": "प्रगति {{current}}/{{total}} चरण · स्थिति:",
+      "target": "लक्ष्य: {{name}}",
+      "exploreGraph": "अटैक ग्राफ़ देखें"
+    },
+    "charts": {
+      "riskDistribution": "पहचान जोखिम वितरण",
+      "rolesCount": "{{count}} रोल",
+      "eventVolume": "सुरक्षा घटना मात्रा",
+      "eventVolumeSub": "बेसलाइन बनाम संदिग्ध पहचान (UTC)",
+      "normalSeries": "बेसलाइन / सामान्य",
+      "suspiciousSeries": "संदिग्ध चिह्नित"
+    },
+    "incidents": {
+      "title": "सहसंबद्ध घटनाएँ",
+      "openInvestigation": "जाँच दृश्य खोलें",
+      "emptyTitle": "कोई सक्रिय घटना नहीं",
+      "emptyDesc": "सभी निगरानी की गई पहचान अपनी Identity DNA बेसलाइन से मेल खाती हैं।",
+      "filteredEmptyTitle": "चयनित गंभीरता से कोई घटना मेल नहीं खाती",
+      "filteredEmptyDesc": "अन्य घटनाएँ देखने के लिए ऊपर गंभीरता फ़िल्टर बदलें या साफ़ करें।",
+      "runSelected": "चयनित परिदृश्य चलाएँ",
+      "clearFilter": "गंभीरता फ़िल्टर साफ़ करें",
+      "investigate": "जाँच करें",
+      "inspectIdentityTitle": "{{name}} की Identity DNA देखें",
+      "metaLine": "{{events}} घटनाएँ · {{findings}} निष्कर्ष ·"
+    },
+    "identities": {
+      "title": "निगरानी में पहचान",
+      "shownCount": "{{total}} में से {{shown}} रोल दिखाए गए",
+      "openIntelligence": "पहचान बुद्धिमत्ता खोलें",
+      "emptyFiltered": "चयनित गंभीरता से कोई पहचान मेल नहीं खाती"
+    },
+    "signalMix": {
+      "title": "सिग्नल के अनुसार निष्कर्ष",
+      "subtitle": "Identity DNA, IAM विचलन और हनी डिकॉय में वितरण।"
+    },
+    "benchmarks": {
+      "title": "मापित पहचान बेंचमार्क",
+      "subtitle": "{{count}} लेबल किए गए सिंथेटिक इवेंट्स पर लाइव मूल्यांकन।",
+      "precisionRecall": "सटीकता / रिकॉल",
+      "f1Score": "F1 स्कोर",
+      "falsePositiveRate": "गलत सकारात्मक दर",
+      "avgLatency": "औसत विलंब",
+      "loading": "बेंचमार्क लोड हो रहे हैं…"
+    },
+    "recentEvents": {
+      "title": "हालिया सुरक्षा घटनाएँ",
+      "shownCount": "{{total}} में से {{shown}} हालिया घटनाएँ",
+      "searchAria": "हालिया घटनाएँ फ़िल्टर करें",
+      "searchPlaceholder": "पहचान, कार्रवाई, IP फ़िल्टर करें…",
+      "empty": "सक्रिय फ़िल्टर से कोई घटना मेल नहीं खाती।"
+    }
+  },
+  "identities": {
+    "title": "पहचान बुद्धिमत्ता",
+    "subtitle": "Identity DNA व्यवहारिक फिंगरप्रिंट, संस्करणित बेसलाइन और IAM अनुमति विचलन ट्रैकिंग।",
+    "searchAria": "पहचान खोजें",
+    "searchPlaceholder": "रोल या टीम खोजें…",
+    "filterAll": "सभी",
+    "filterElevated": "उच्च जोखिम",
+    "filterBaseline": "बेसलाइन",
+    "inventoryTitle": "मशीन पहचान",
+    "sortHighestRisk": "उच्चतम जोखिम",
+    "sortAZ": "A–Z",
+    "emptyFiltered": "सक्रिय फ़िल्टर से कोई पहचान मेल नहीं खाती।",
+    "loadingProfile": "Identity DNA प्रोफ़ाइल लोड हो रही है…",
+    "copyArnAria": "पहचान ARN कॉपी करें",
+    "investigateLinked": "संबंधित घटना की जाँच करें ({{id}})",
+    "recalculate": "बेसलाइन पुनः गणना",
+    "updating": "अपडेट हो रहा है…",
+    "approveDriftLabel": "वर्तमान विचलित अनुमतियों को बेसलाइन में स्वीकृत करें",
+    "stats": {
+      "riskScore": "जोखिम स्कोर",
+      "baselineVersion": "बेसलाइन संस्करण",
+      "meanDailyEvents": "औसत दैनिक घटनाएँ",
+      "baselineSamples": "बेसलाइन नमूने"
+    },
+    "hourly": {
+      "title": "सीखा गया प्रति घंटा गतिविधि पैटर्न (UTC)",
+      "meta": "पीक: {{peak}}:00 UTC · मानक विचलन: {{std}} · क्षेत्र: {{regions}}"
+    },
+    "permissions": {
+      "title": "अनुमतियाँ बनाम बेसलाइन",
+      "driftedCount": "{{count}} विचलित अनुमति(याँ)",
+      "matchesBaseline": "बेसलाइन से मेल खाती है",
+      "approvedTitle": "बेसलाइन v{{version}} स्वीकृत",
+      "currentTitle": "वर्तमान देखी गई",
+      "unbaselined": "गैर-बेसलाइन"
+    },
+    "history": {
+      "title": "बेसलाइन संस्करण इतिहास",
+      "versionCount": "{{count}} संस्करण",
+      "active": "सक्रिय",
+      "samplesPerms": "{{samples}} नमूने · {{perms}} अनुमतियाँ"
+    },
+    "findings": {
+      "title": "पहचान निष्कर्ष",
+      "recorded": "{{count}} दर्ज",
+      "empty": "इस पहचान के लिए कोई व्यवहारिक विसंगति, अनुमति विचलन या डिकॉय अलर्ट दर्ज नहीं है।",
+      "confidence": "विश्वसनीयता: {{value}}"
+    },
+    "feedback": {
+      "approved": "वर्तमान अनुमतियों की स्वीकृति के साथ बेसलाइन v{{version}} पर अपडेट की गई।",
+      "preserved": "बेसलाइन v{{version}} पर अपडेट की गई; अस्वीकृत विचलन चिह्नित रहता है।"
+    },
+    "errors": {
+      "loadFailed": "पहचान लोड करने में विफल",
+      "recalcFailed": "बेसलाइन पुनः गणना विफल रही।"
+    }
+  },
+  "graph": {
+    "title": "अटैक ग्राफ़ एक्सप्लोरर",
+    "subtitle": "ShadowTrace पहचान, API ऑपरेशन, अनुमति परिवर्तन, संसाधन और डिकॉय ट्रिगर को कालानुक्रमिक अटैक पथों में जोड़ता है।",
+    "selectAria": "घटना ग्राफ़ चुनें",
+    "noIncidents": "कोई सहसंबद्ध घटना नहीं",
+    "edgesAll": "सभी किनारे",
+    "edgesObserved": "देखे गए",
+    "edgesInferred": "अनुमानित",
+    "legendObserved": "देखा गया तथ्य",
+    "legendInferred": "अनुमानित अनुक्रम",
+    "searchAria": "ग्राफ़ में नोड खोजें",
+    "searchPlaceholder": "नोड खोजें (जैसे honey, IAM)…",
+    "openFullInvestigation": "पूर्ण जाँच खोलें",
+    "matches": "मिलान:",
+    "loading": "ShadowTrace अटैक ग्राफ़ बनाया जा रहा है…",
+    "inspector": {
+      "title": "नोड और साक्ष्य निरीक्षक",
+      "subtitle": "विशेषताओं और सिमुलेटेड S3 साक्ष्य मेटाडेटा के लिए किसी भी नोड का चयन करें।",
+      "clearAria": "चयनित नोड हटाएँ",
+      "rootCause": "मूल कारण परिकल्पना",
+      "topology": "ग्राफ़ टोपोलॉजी",
+      "topologyValue": "{{nodes}} नोड्स · {{edges}} किनारे",
+      "attackStages": "देखे गए हमले के चरण",
+      "noSelection": "कोई घटना ग्राफ़ चयनित नहीं है।",
+      "inspectDna": "Identity DNA देखें",
+      "evidenceTitle": "साक्ष्य ऑब्जेक्ट (सिमुलेटेड S3)"
+    },
+    "errors": {
+      "loadFailed": "अटैक ग्राफ़ लोड करने में असमर्थ।"
+    }
+  },
+  "investigation": {
+    "title": "घटना जाँच",
+    "subtitle": "साक्ष्य-आधारित मूल कारण परिकल्पना, व्याख्यायोग्य जोखिम सूत्र, विस्तार योग्य टाइमलाइन और जुड़ी प्रतिक्रियाएँ।",
+    "chooseAria": "घटना चुनें",
+    "noMatching": "कोई मेल खाती घटना नहीं",
+    "emptyTitle": "जाँच के लिए कोई घटना उपलब्ध नहीं है",
+    "emptyDesc": "सहसंबद्ध घटना डॉज़ियर बनाने के लिए सिमुलेशन परिदृश्य चलाएँ।",
+    "goToOverview": "सुरक्षा अवलोकन पर जाएँ",
+    "matchingIdentities": "गंभीरता से मेल खाती पहचान ({{count}})",
+    "viewAllIdentities": "सभी पहचान देखें",
+    "noMatchingIdentities": "चयनित गंभीरता फ़िल्टर से कोई पहचान मेल नहीं खाती।",
+    "filteredEmptyTitle": "चयनित गंभीरता से कोई घटना मेल नहीं खाती",
+    "filteredEmptyDesc": "जाँच जारी रखने के लिए ऊपर गंभीरता फ़िल्टर बदलें या साफ़ करें।",
+    "loading": "जाँच डॉज़ियर लोड हो रहा है…",
+    "gaugeAria": "जोखिम स्कोर 100 में से {{score}}",
+    "explainableRisk": "व्याख्यायोग्य जोखिम",
+    "decoyFloorActive": "डिकॉय न्यूनतम सक्रिय",
+    "primaryIdentity": "प्राथमिक पहचान:",
+    "statusLabel": "स्थिति:",
+    "attackSequence": "सहसंबद्ध हमला अनुक्रम",
+    "rootCause": "मूल कारण परिकल्पना",
+    "recommendedNext": "सुझाई गई अगली कार्रवाई",
+    "reviewLinkedResponses": "संबंधित प्रतिक्रियाएँ देखें ({{count}})",
+    "riskCalcTitle": "व्याख्यायोग्य जोखिम गणना",
+    "confidenceLine": "विश्वसनीयता: {{confidence}} · स्रोत: नियतात्मक सहसंबंध इंजन",
+    "limitationPrefix": "सीमा: {{text}}",
+    "timeline": {
+      "title": "कालानुक्रमिक घटना समयरेखा",
+      "subtitle": "विवरण देखने के लिए किसी भी घटना पर क्लिक करें",
+      "eventId": "इवेंट ID",
+      "resources": "संसाधन",
+      "userAgent": "User Agent",
+      "fullTimestamp": "टाइमस्टैम्प (पूर्ण UTC)"
+    },
+    "graphTitle": "सहसंबद्ध अटैक ग्राफ़",
+    "openFullExplorer": "पूर्ण एक्सप्लोरर खोलें",
+    "evidenceTitle": "साक्ष्य संदर्भ (सिमुलेटेड S3)",
+    "linkedResponsesTitle": "संबंधित प्रतिक्रिया अनुशंसाएँ",
+    "noLinkedResponses": "अभी तक कोई प्रतिक्रिया अनुशंसा जुड़ी नहीं है।",
+    "errors": {
+      "loadFailed": "घटना लोड करने में असमर्थ।"
+    }
+  },
+  "deception": {
+    "title": "डिसेप्शन सेंटर",
+    "subtitle": "नियंत्रित डिकॉय निगरानी के लिए गैर-विशेषाधिकार प्राप्त सिंथेटिक हनी पहचान। वास्तविक AWS क्रेडेंशियल या IAM अनुमतियाँ कभी नहीं दी जातीं।",
+    "summary": {
+      "totalDecoys": "कुल डिकॉय",
+      "armedCanaries": "सक्रिय कैनरी",
+      "triggeredAlerts": "ट्रिगर अलर्ट",
+      "realPrivileges": "दी गई वास्तविक अनुमतियाँ"
+    },
+    "form": {
+      "title": "सिंथेटिक हनी पहचान बनाएँ",
+      "subtitle": "सभी डिकॉय शून्य वास्तविक अनुमतियों पर लॉक हैं (केवल सिमुलेटेड कैनरी ARN)।",
+      "nameLabel": "डिकॉय नाम",
+      "namePlaceholder": "जैसे prod-root-billing-canary",
+      "nameHint": "स्वतः उपसर्ग जोड़ा जाएगा:",
+      "typeLabel": "डिकॉय प्रकार",
+      "placementLabel": "प्लेसमेंट संदर्भ",
+      "placementPlaceholder": "जैसे गैर-प्रोडक्शन रोल कैटलॉग",
+      "descLabel": "निगरानी उद्देश्य",
+      "descPlaceholder": "बताएँ कि यह डिकॉय किस संदिग्ध गतिविधि का पता लगाता है।",
+      "arnPreview": "जेनरेट किया गया सिंथेटिक ARN पूर्वावलोकन",
+      "creating": "बनाया जा रहा है…",
+      "submit": "हनी पहचान बनाएँ"
+    },
+    "inventory": {
+      "title": "सिंथेटिक डिकॉय इन्वेंट्री",
+      "countMeta": "{{count}} डिकॉय · 0 वास्तविक अनुमतियाँ",
+      "decoyIdentifier": "डिकॉय पहचानकर्ता",
+      "hits": "हिट्स",
+      "createdBy": "निर्माता",
+      "copyArnAria": "{{name}} के लिए ARN कॉपी करें",
+      "copyArnTitle": "सिंथेटिक ARN कॉपी करें"
+    },
+    "events": {
+      "title": "उच्च-प्राथमिकता डिकॉय इंटरैक्शन घटनाएँ",
+      "countMeta": "{{count}} घटनाएँ",
+      "emptyTitle": "कोई डिकॉय इंटरैक्शन दर्ज नहीं",
+      "emptyDesc": "सिंथेटिक कैनरी के विरुद्ध नियंत्रित अलर्ट ट्रिगर करने के लिए सिमुलेशन चलाएँ।",
+      "decoy": "डिकॉय",
+      "actor": "एक्टर",
+      "openIncident": "घटना खोलें"
+    },
+    "validation": {
+      "nameMin": "डिकॉय नाम कम से कम 3 अक्षरों का होना चाहिए।",
+      "placementMin": "बताएँ कि सिंथेटिक डिकॉय कहाँ रखा गया है।",
+      "descMin": "यह कैनरी क्या निगरानी करती है, इसका संक्षिप्त विवरण दें।"
+    },
+    "feedback": {
+      "created": "शून्य वास्तविक अनुमतियों के साथ सिंथेटिक डिकॉय '{{name}}' बनाया गया।"
+    },
+    "errors": {
+      "createFailed": "सिंथेटिक हनी पहचान बनाने में असमर्थ।"
+    }
+  },
+  "responses": {
+    "title": "प्रतिक्रिया केंद्र",
+    "subtitle": "मानव-इन-द-लूप घटना प्रतिक्रिया स्वीकृतियाँ। रोकथाम केवल सिमुलेशन मोड में होती है — कोई लाइव AWS IAM नीति कभी स्वचालित रूप से नहीं बदलती।",
+    "summary": {
+      "pendingReview": "समीक्षा लंबित",
+      "approvedSimulated": "स्वीकृत (Sim)",
+      "rejected": "अस्वीकृत"
+    },
+    "pending": {
+      "title": "लंबित मानव स्वीकृतियाँ",
+      "awaitingCount": "{{total}} में से {{filtered}} समीक्षा की प्रतीक्षा में",
+      "emptyTitle": "कोई लंबित रोकथाम स्वीकृति नहीं",
+      "emptyDesc": "जब उच्च-जोखिम घटनाएँ बनेंगी, सुरक्षित प्रतिक्रिया सुझाव यहाँ मानव स्वीकृति के लिए कतारबद्ध होंगे।",
+      "filteredEmpty": "चयनित गंभीरता से कोई लंबित कार्रवाई मेल नहीं खाती।",
+      "showAll": "सभी लंबित दिखाएँ",
+      "inspectIncident": "सहसंबद्ध घटना देखें ({{id}})",
+      "noteAria": "{{title}} के लिए समीक्षक नोट",
+      "notePlaceholder": "वैकल्पिक स्वीकृति या अस्वीकृति कारण…",
+      "reject": "अस्वीकार करें",
+      "approve": "स्वीकृत करें (सिमुलेट)"
+    },
+    "quickRationales": {
+      "confirmed": "संदिग्ध गतिविधि की पुष्टि हुई",
+      "maintenance": "नियोजित रखरखाव / गलत सकारात्मक",
+      "escalated": "इंसिडेंट रिस्पॉन्स लीड को भेजा गया"
+    },
+    "history": {
+      "title": "प्रतिक्रिया ऑडिट इतिहास",
+      "decidedCount": "{{count}} निर्णीत",
+      "emptyAll": "अभी तक कोई रोकथाम कार्रवाई स्वीकृत या अस्वीकृत नहीं हुई है।",
+      "emptyFiltered": "कोई {{filter}} कार्रवाई दर्ज नहीं है।",
+      "reviewer": "समीक्षक",
+      "outcome": "सिमुलेटेड परिणाम"
+    },
+    "feedback": {
+      "approved": "सिमुलेटेड रोकथाम कार्रवाई स्वीकृत कर ऑडिट इतिहास में दर्ज की गई।",
+      "rejected": "अनुशंसा अस्वीकृत कर ऑडिट इतिहास में दर्ज की गई।"
+    },
+    "errors": {
+      "decisionFailed": "निर्णय दर्ज करने में असमर्थ।"
+    }
+  },
+  "settings": {
+    "title": "सिस्टम सेटिंग्स",
+    "subtitle": "दिखावट, डिटेक्शन थ्रेशोल्ड, वातावरण स्थिति, लॉजिकल DynamoDB तालिका गणना और लाइव बेंचमार्क कॉन्फ़िगर करें।",
+    "appearance": {
+      "title": "इंटरफ़ेस दिखावट",
+      "subtitle": "सभी डैशबोर्ड और अटैक ग्राफ़ पर डार्क Obsidian और लाइट Slate के बीच स्विच करें।",
+      "dark": "डार्क Obsidian",
+      "light": "लाइट Slate"
+    },
+    "thresholds": {
+      "title": "डिटेक्शन थ्रेशोल्ड और स्कोरिंग",
+      "subtitle": "परिवर्तन नई घटनाओं के मूल्यांकन पर तुरंत लागू होते हैं।",
+      "loading": "थ्रेशोल्ड लोड हो रहे हैं…",
+      "zScore": "Z-Score विसंगति सीमा",
+      "window": "सहसंबंध विंडो (मिनट)",
+      "offHours": "ऑफ-ऑवर्स जोखिम बोनस",
+      "decoyFloor": "डिकॉय अलर्ट न्यूनतम स्कोर",
+      "high": "उच्च गंभीरता सीमा",
+      "critical": "गंभीर स्तर सीमा",
+      "autoRecommend": "उच्च और गंभीर घटनाओं पर मानव-स्वीकृत प्रतिक्रिया सुझाव स्वतः चरणबद्ध करें",
+      "saving": "सहेजा जा रहा है…",
+      "save": "थ्रेशोल्ड सहेजें",
+      "confirmReset": "रीसेट की पुष्टि के लिए फिर क्लिक करें",
+      "resetDb": "लैब डेटाबेस रीसेट करें"
+    },
+    "runtime": {
+      "title": "रनटाइम और AWS एकीकरण तत्परता",
+      "copySpec": "स्पेक कॉपी करें",
+      "hideSpec": "OpenAPI स्पेक छिपाएँ",
+      "previewSpec": "OpenAPI स्पेक देखें",
+      "loadingSpec": "OpenAPI विनिर्देश लोड हो रहा है…",
+      "specError": "/api/v1/openapi.json लोड नहीं हो सका।",
+      "modeLabel": "सक्रिय रनटाइम मोड",
+      "modeValue": "local_synthetic (AWS क्रेडेंशियल आवश्यक नहीं)",
+      "authLabel": "प्रमाणीकरण सीमा",
+      "authCognito": "Amazon Cognito JWT",
+      "authLocal": "स्थानीय Bearer सत्र एमुलेटर",
+      "aiLabel": "AI व्याख्या (वैकल्पिक)",
+      "aiBedrock": "Amazon Bedrock सक्रिय",
+      "aiFallback": "नियतात्मक इंजन फ़ॉलबैक",
+      "bucketLabel": "साक्ष्य बकेट (सिमुलेटेड S3)"
+    },
+    "tables": {
+      "title": "लॉजिकल DynamoDB तालिका रिकॉर्ड गणना"
+    },
+    "evaluation": {
+      "title": "मापित मूल्यांकन मेट्रिक्स",
+      "sampleMeta": "{{total}} लेबल किए गए नमूने ({{malicious}} दुर्भावनापूर्ण / {{benign}} सुरक्षित)",
+      "precision": "सटीकता",
+      "recall": "रिकॉल",
+      "f1Score": "F1 स्कोर",
+      "falsePositiveRate": "गलत सकारात्मक दर",
+      "correlationAccuracy": "सहसंबंध सटीकता",
+      "avgLatency": "औसत विलंब"
+    },
+    "feedback": {
+      "saved": "डिटेक्शन थ्रेशोल्ड सहेजे गए और लाइव मूल्यांकन में लागू हुए।"
+    },
+    "errors": {
+      "loadFailed": "प्लेटफ़ॉर्म सेटिंग्स लोड करने में असमर्थ।",
+      "thresholdOrder": "उच्च गंभीरता सीमा गंभीर स्तर सीमा से कम होनी चाहिए।",
+      "saveFailed": "सेटिंग्स सहेजने में विफल।"
+    }
+  },
+  "toasts": {
+    "stepIngested": "चरण जोड़ा गया: {{title}} ({{stage}})।",
+    "scenarioCompleted": "परिदृश्य पूर्ण: {{name}}।",
+    "simulationFailed": "सिमुलेशन विफल रहा।",
+    "labReset": "लैब को साफ़ बेसलाइन डेटा पर रीसेट किया गया।",
+    "resetFailed": "रीसेट विफल रहा।",
+    "baselineUpdated": "Identity DNA बेसलाइन अपडेट हुई।",
+    "thresholdsSaved": "डिटेक्शन थ्रेशोल्ड सहेजे गए।",
+    "eventsExported": "{{count}} सुरक्षा घटनाएँ CSV में निर्यात की गईं।",
+    "dossierExported": "{{id}} का डॉज़ियर निर्यात किया गया।",
+    "auditExported": "{{count}} ऑडिट रिकॉर्ड CSV में निर्यात किए गए।",
+    "decoyArnCopied": "सिंथेटिक डिकॉय ARN कॉपी हो गया।",
+    "languageChanged": "भाषा {{language}} में बदल दी गई।"
+  },
+  "errors": {
+    "apiUnreachable": "Sentinel X बैकएंड API तक नहीं पहुँचा जा सका।"
+  }
+}

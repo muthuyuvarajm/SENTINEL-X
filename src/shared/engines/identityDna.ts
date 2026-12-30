@@ -4,7 +4,7 @@ import type {
   IdentityRecord,
   SecurityEvent,
   SeverityLevel,
-} from '../types';
+} from '../types.ts';
 
 export interface ZScoreResult {
   zScore: number;
